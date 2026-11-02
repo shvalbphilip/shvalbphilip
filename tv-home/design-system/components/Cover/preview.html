@@ -1,0 +1,48 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Philip's Room TV</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--night); color: var(--ink); font-family: var(--font-ui); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .band { position: absolute; top: 0; left: 0; width: 960px; height: 120px; }
+  .band svg { display: block; width: 960px; height: 120px; }
+  .ink { fill: var(--ink); }
+  .console { fill: var(--console); }
+  .idle { fill: var(--aurora-idle); }
+  .live { fill: var(--signal-live); }
+  .tile { rx: var(--radius-tile); }
+  .pill { rx: 28px; }
+  .words { position: absolute; left: var(--space-7); right: var(--space-7); bottom: var(--space-7); }
+  .name { margin: 0; font-family: var(--font-display); font-size: 64px; line-height: .95; font-weight: 750; letter-spacing: -.035em; color: var(--ink); }
+  .tag { margin: var(--space-3) 0 0 2px; font-size: 14px; line-height: 20px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="band" aria-hidden="true">
+    <svg viewBox="0 0 960 120" width="960" height="120">
+      <!--
+        blocks      ink 162×97 (the one focused tile, largest) · console 140×84 tile + 226×56 two-wide pill · aurora-idle ×2 140×84 tiles · signal-live dot r7 once — about a quarter of 960×288
+        arrangement top band: the dock itself, one tile lifted and scaled by tile-scale, ending in the two-wide console pill; name beneath because it is wider than 440px at 64px
+        pattern     "geometric, modular, dense UI": 5:3 tiles cut by radius-tile with one merged two-wide pill, from the README's "One focus" and the dock of nine tiles
+        scales      tiles 5:3 (tile-ratio); gaps space-6; insets space-7; lift tile-lift (scaled); corners radius-tile, pill rx = half its height
+      -->
+      <rect class="idle tile"    x="28"  y="22" width="140" height="84" rx="16"/>
+      <rect class="ink tile"     x="192" y="6"  width="162" height="97" rx="16"/>
+      <rect class="idle tile"    x="378" y="22" width="140" height="84" rx="16"/>
+      <rect class="console tile" x="542" y="22" width="140" height="84" rx="16"/>
+      <rect class="console pill" x="706" y="36" width="226" height="56" rx="28"/>
+      <circle class="live" cx="738" cy="64" r="7"/>
+    </svg>
+  </div>
+  <div class="words">
+    <h1 class="name">Philip's Room TV</h1>
+    <p class="tag">A calm, focus-first home screen for the Haier in Philip's room.</p>
+  </div>
+</div>
+</body>
+</html>

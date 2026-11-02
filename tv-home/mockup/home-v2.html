@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philip's Room TV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a 16:9 TV screen built like tvOS — Top Shelf hero above a dock of layered app tiles,
+   quick actions below; everything sized in container units so it scales from phone to desktop.
+   Single committed dark look; the colour comes from the focused app. */
+:root {
+  color-scheme: dark;
+  --room: #08080b;
+  --night: #0b0b10;           /* screen base */
+  --glass: rgba(255,255,255,.07);
+  --glass-edge: rgba(255,255,255,.14);
+  --ink: #f4f2ee;
+  --soft: rgba(244,242,238,.62);
+  --faint: rgba(244,242,238,.38);
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --ui: "Manrope", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --spring: cubic-bezier(.34, 1.5, .64, 1);
+}
+@property --g1 { syntax: "<color>"; inherits: true; initial-value: #e50914; }
+@property --g2 { syntax: "<color>"; inherits: true; initial-value: #3a0006; }
+
+html, body { background: var(--room); color: var(--ink); }
+body {
+  font-family: var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 28px; }
+
+/* ---------- TV ---------- */
+.bezel { background: #030304; border-radius: 16px; padding: 9px; box-shadow: 0 40px 90px -40px #000, inset 0 0 0 1px #1a1a1f; }
+.screen {
+  position: relative; aspect-ratio: 16 / 9; width: 100%; max-width: 100%;
+  container-type: inline-size; overflow: hidden; border-radius: 7px; background: var(--night);
+  transition: --g1 900ms ease, --g2 900ms ease;
+}
+/* Aurora: three slow blobs lit by the focused app's colours */
+.aurora { position: absolute; inset: 0; pointer-events: none; }
+.aurora i { position: absolute; border-radius: 50%; filter: blur(7cqw); opacity: .55; }
+.aurora i:nth-child(1) { width: 60cqw; height: 34cqw; left: 32cqw; top: -8cqw; background: var(--g1); animation: drift1 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(2) { width: 46cqw; height: 30cqw; left: -10cqw; top: 6cqw; background: var(--g2); opacity: .7; animation: drift2 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(3) { width: 40cqw; height: 22cqw; left: 60cqw; top: 22cqw; background: color-mix(in oklab, var(--g1) 50%, #6a5cff); opacity: .28; animation: drift1 30s ease-in-out infinite alternate-reverse; }
+@keyframes drift1 { to { transform: translate(-8cqw, 4cqw) scale(1.12); } }
+@keyframes drift2 { to { transform: translate(9cqw, -3cqw) scale(.92); } }
+.vignette { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8,8,11,.15) 0%, rgba(8,8,11,.25) 45%, rgba(8,8,11,.88) 78%, #08080b 100%); }
+
+/* tvOS safe area: ~4% sides, ~3% top/bottom */
+.ui { position: absolute; inset: 0; padding: 2.6cqw 4.2cqw 2.2cqw; display: grid; grid-template-rows: auto 1fr auto auto; z-index: 2; }
+
+.top { display: flex; justify-content: space-between; align-items: center; }
+.hello { font-size: 1.15cqw; color: var(--soft); font-weight: 500; letter-spacing: .01em; }
+.hello b { color: var(--ink); font-weight: 600; }
+.right { display: flex; gap: 1.2cqw; align-items: center; }
+.pill { display: flex; align-items: center; gap: .7cqw; padding: .55cqw 1.1cqw; border-radius: 99px;
+  background: var(--glass); border: 1px solid var(--glass-edge); backdrop-filter: blur(1.5cqw); font-size: 1.05cqw; color: var(--soft); white-space: nowrap; }
+.pill strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.pill svg { width: 1.6cqw; height: 1.6cqw; }
+.clock { font-family: var(--display); font-size: 2.3cqw; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+
+/* Top Shelf */
+.shelf { display: grid; grid-template-columns: 1fr 40cqw; gap: 3cqw; align-items: center; min-height: 0; }
+.shelf-text > * { animation: rise 600ms var(--spring) both; }
+.shelf-text > :nth-child(2) { animation-delay: 40ms; } .shelf-text > :nth-child(3) { animation-delay: 80ms; } .shelf-text > :nth-child(4) { animation-delay: 120ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(1.2cqw); } }
+.eyebrow { font-size: 1cqw; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: color-mix(in oklab, var(--g1) 55%, white); }
+.title { font-family: var(--display); font-weight: 750; font-size: 6.4cqw; line-height: .92; letter-spacing: -.035em; margin: .6cqw 0 .9cqw; text-wrap: balance; }
+.tag { font-size: 1.45cqw; color: var(--soft); max-width: 34cqw; line-height: 1.35; }
+.keys { display: flex; gap: .8cqw; margin-top: 1.6cqw; }
+.key { display: flex; align-items: center; gap: .6cqw; font-size: .95cqw; color: var(--soft); }
+.key kbd { font-family: var(--ui); font-weight: 700; font-size: .85cqw; color: var(--night); background: var(--ink); border-radius: .4cqw; padding: .2cqw .55cqw; }
+
+.hero { position: relative; aspect-ratio: 16 / 9; border-radius: 1.2cqw; overflow: hidden;
+  box-shadow: 0 2.4cqw 5cqw -1.5cqw rgba(0,0,0,.8), 0 0 0 1px var(--glass-edge);
+  transform: perspective(80cqw) rotateY(-7deg) rotateX(2deg); transition: transform 700ms var(--spring); animation: heroIn 700ms var(--spring) both; }
+@keyframes heroIn { from { opacity: 0; transform: perspective(80cqw) rotateY(-14deg) translateX(2cqw) scale(.96); } }
+
+/* Layered artwork (shared by hero and tiles): back → mid → front, like tvOS layered images */
+.art { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.art .l { position: absolute; inset: -8%; transition: transform 500ms var(--spring); }
+.art .l0 { background: linear-gradient(135deg, var(--a), var(--b)); }
+.art .l1 { mix-blend-mode: screen; opacity: .9; }
+.art .l2 { inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 800; color: #fff; letter-spacing: -.04em; text-shadow: 0 .4em 1.2em rgba(0,0,0,.35); }
+.art .shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 46%, transparent 58%); transform: translateX(-120%); }
+/* mid-layer patterns */
+.p-rings  .l1 { background: repeating-radial-gradient(circle at 78% 30%, rgba(255,255,255,.22) 0 1.2%, transparent 1.2% 6%); }
+.p-orb    .l1 { background: radial-gradient(circle at 70% 35%, rgba(255,255,255,.75), rgba(255,255,255,.1) 22%, transparent 45%); }
+.p-waves  .l1 { background: repeating-linear-gradient(160deg, rgba(255,255,255,.16) 0 2%, transparent 2% 7%); }
+.p-grid   .l1 { background: linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px) 0 0 / 9% 16%, linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px) 0 0 / 9% 16%; }
+.p-sun    .l1 { background: conic-gradient(from 200deg at 75% 110%, transparent 0 10%, rgba(255,255,255,.25) 12%, transparent 16% 22%, rgba(255,255,255,.18) 25%, transparent 30%); }
+.p-bars   .l1 { background: repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 1.5%, transparent 1.5% 4%); -webkit-mask: linear-gradient(0deg, #000 10%, transparent 75%); mask: linear-gradient(0deg, #000 10%, transparent 75%); }
+
+/* Dock */
+.dock { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1.15cqw; margin-top: 1.4cqw; }
+.tile { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; gap: .55cqw; }
+.tile .card { position: relative; aspect-ratio: 5 / 3; border-radius: .9cqw; box-shadow: 0 .4cqw 1cqw -.4cqw rgba(0,0,0,.6);
+  transition: transform 450ms var(--spring), box-shadow 450ms ease; transform-style: preserve-3d; }
+.tile .card .l2 { font-size: 2.1cqw; }
+.tile .name { font-size: .95cqw; font-weight: 600; text-align: center; color: transparent; transition: color 250ms ease; white-space: nowrap; }
+.tile.is-focus .card { transform: translateY(-.7cqw) scale(1.16) rotateX(calc(var(--ty, 0) * -6deg)) rotateY(calc(var(--tx, 0) * 7deg));
+  box-shadow: 0 1.8cqw 2.6cqw -1cqw rgba(0,0,0,.85); }
+.tile.is-focus .name { color: var(--ink); }
+.tile.is-focus .l0 { transform: translate(calc(var(--tx, 0) * -2%), calc(var(--ty, 0) * -2%)); }
+.tile.is-focus .l1 { transform: translate(calc(var(--tx, 0) * 4%), calc(var(--ty, 0) * 4%)); }
+.tile.is-focus .l2 { transform: translate(calc(var(--tx, 0) * 7%), calc(var(--ty, 0) * 7%)) scale(1.05); }
+.tile.is-focus .shine { animation: shine 900ms ease-out; }
+@keyframes shine { to { transform: translateX(120%); } }
+
+/* Quick actions */
+.actions { display: flex; gap: 1cqw; margin-top: 1.5cqw; flex-wrap: nowrap; }
+.act { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: .8cqw; height: 4cqw; padding: 0 1.4cqw;
+  border-radius: 99px; background: var(--glass); border: 1px solid var(--glass-edge); backdrop-filter: blur(1.5cqw);
+  font-size: 1.1cqw; font-weight: 600; color: var(--soft); white-space: nowrap; transition: transform 380ms var(--spring), background 250ms ease, color 250ms ease; }
+.act svg { width: 1.7cqw; height: 1.7cqw; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.act small { font-weight: 500; font-size: .85cqw; color: var(--faint); }
+.act.ps { background: linear-gradient(120deg, rgba(0,67,156,.55), rgba(0,112,209,.25)); border-color: rgba(120,170,255,.35); color: var(--ink); }
+.act.is-focus { transform: scale(1.1); background: var(--ink); color: var(--night); border-color: transparent; }
+.act.is-focus small { color: rgba(11,11,16,.6); }
+.dot { width: .7cqw; height: .7cqw; border-radius: 50%; background: #4ade80; box-shadow: 0 0 .8cqw #4ade80; }
+
+.toast { position: absolute; left: 50%; top: 4.6cqw; transform: translate(-50%, -1cqw); z-index: 3; opacity: 0; pointer-events: none;
+  padding: .8cqw 1.8cqw; border-radius: 99px; background: rgba(11,11,16,.75); border: 1px solid var(--glass-edge); backdrop-filter: blur(2cqw);
+  font-size: 1.2cqw; font-weight: 600; transition: opacity 250ms ease, transform 300ms var(--spring); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- notes ---------- */
+.below { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; }
+.below > * { min-width: 0; }
+h1 { font-family: var(--display); font-weight: 750; letter-spacing: -.03em; font-size: clamp(30px, 4.4vw, 46px); margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--soft); line-height: 1.6; font-size: 15.5px; margin: 0 0 20px; max-width: 64ch; }
+h2 { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--faint); margin: 0 0 12px; }
+.list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; font-size: 14.5px; line-height: 1.55; color: var(--soft); }
+.list b { color: var(--ink); font-weight: 600; }
+.card-note { border: 1px solid var(--glass-edge); background: rgba(255,255,255,.03); border-radius: 14px; padding: 20px; align-self: start; }
+kbd.k { font-family: var(--ui); font-size: 12px; border: 1px solid var(--glass-edge); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
+
+@media (max-width: 780px) { .below { grid-template-columns: 1fr; } .bezel { padding: 5px; border-radius: 9px; } }
+@media (prefers-reduced-motion: reduce) {
+  .aurora i, .shelf-text > *, .hero, .tile.is-focus .shine { animation: none; }
+  .screen, .tile .card, .art .l, .act, .hero { transition: none; }
+}
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="bezel">
+    <div class="screen" id="screen">
+      <div class="aurora"><i></i><i></i><i></i></div>
+      <div class="vignette"></div>
+      <div class="ui">
+        <div class="top">
+          <div class="hello" id="hello">Good evening, <b>Philip</b></div>
+          <div class="right">
+            <div class="pill" title="Sample weather">
+              <svg viewBox="0 0 24 24" id="wicon"></svg>
+              <strong id="temp">19°</strong><span>Tel Aviv · H 24° L 17°</span>
+            </div>
+            <div class="clock" id="clock">21:47</div>
+          </div>
+        </div>
+
+        <div class="shelf">
+          <div class="shelf-text" id="shelfText"></div>
+          <div class="hero" id="hero"></div>
+        </div>
+
+        <div class="dock" id="dock"></div>
+        <div class="actions" id="actions"></div>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </div>
+
+  <div class="below">
+    <div>
+      <h1>Philip's Room TV</h1>
+      <p class="lede">Version 2, built on how Apple TV's interface works. Use the arrow keys and Enter, hover the focused tile with a mouse to tilt it, or tap tiles on a phone.</p>
+      <h2>Borrowed from tvOS</h2>
+      <ul class="list">
+        <li><b>Top Shelf.</b> The big area above the dock belongs to whichever app is focused, with its artwork and a line about it.</li>
+        <li><b>Layered tiles.</b> Each tile is three layers (background, pattern, name). On focus they lift and shift by different amounts, which gives depth.</li>
+        <li><b>One clear focus.</b> Only the focused item grows and shows its name; everything else stays quiet.</li>
+        <li><b>Safe area and big type.</b> Nothing touches the screen edges, and text is sized for a sofa three metres away.</li>
+      </ul>
+    </div>
+    <div class="card-note">
+      <h2>On the real TV</h2>
+      <ul class="list">
+        <li><b>Artwork:</b> generated per app from its colours (no logos here). On the TV each tile can use the app's own banner.</li>
+        <li><b>Weather:</b> sample numbers. The real one would update for your city.</li>
+        <li><b>PlayStation:</b> switches to HDMI 1; waking the PS5 depends on HDMI-CEC.</li>
+        <li><b>Mirror Mac:</b> opens your AirPlay receiver so the Mac can find the TV.</li>
+      </ul>
+      <p class="lede" style="margin:0;font-size:13.5px"><kbd class="k">←</kbd> <kbd class="k">→</kbd> <kbd class="k">↑</kbd> <kbd class="k">↓</kbd> move · <kbd class="k">Enter</kbd> open</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const apps = [
+    { n: 'Netflix',     m: 'N',   a: '#e50914', b: '#2b0004', p: 'rings', e: 'Series & films',        t: 'Pick up where you left off.' },
+    { n: 'YouTube',     m: '▶',   a: '#ff2a2a', b: '#3a0610', p: 'bars',  e: 'Video',                 t: 'Subscriptions, music videos and live.' },
+    { n: 'Disney+',     m: 'D+',  a: '#1f4fe0', b: '#06103d', p: 'orb',   e: 'Disney · Pixar · Marvel', t: 'Every story, from Star Wars to Pixar.' },
+    { n: 'Prime Video', m: 'P',   a: '#00a8e1', b: '#00213d', p: 'waves', e: 'Films & series',        t: 'Originals, films and sport.' },
+    { n: 'Max',         m: 'max', a: '#5b2bd8', b: '#0d0730', p: 'grid',  e: 'HBO originals',         t: 'HBO series and big films.' },
+    { n: 'Spotify',     m: 'S',   a: '#1ed760', b: '#032113', p: 'bars',  e: 'Music & podcasts',      t: 'Your playlists, on the big speakers.' },
+    { n: '12+',         m: '12',  a: '#ff6a13', b: '#3a1200', p: 'sun',   e: 'Keshet 12',             t: 'Shows and news from Channel 12.' },
+    { n: '13',          m: '13',  a: '#8a3dff', b: '#1a0840', p: 'rings', e: 'Reshet 13',             t: 'Shows and news from Channel 13.' },
+    { n: 'Kan Box',     m: 'kan', a: '#12b5f0', b: '#04263a', p: 'orb',   e: 'Kan',                   t: "Israel's public broadcaster, on demand." }
+  ];
+  const ico = {
+    ps:   '<svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M7.5 6.2a7 7 0 1 0 9 0"/></svg>',
+    mac:  '<svg viewBox="0 0 24 24"><path d="M4 16V6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v10"/><path d="M8 20l4-4 4 4z"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg>',
+    mic:  '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+    in:   '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M9 21h6"/></svg>',
+    set:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'
+  };
+  const actions = [
+    { k: 'ps',   n: 'PlayStation', s: 'HDMI 1', cls: 'ps', dot: true, msg: 'Switching to HDMI 1 · PlayStation',
+      e: 'HDMI 1', t: 'One press switches to the PS5. With HDMI-CEC on, it wakes the console too.', a: '#0070d1', b: '#001a3d', p: 'grid', m: 'PS5' },
+    { k: 'mac',  n: 'Mirror Mac', s: 'AirPlay', msg: 'Opening AirPlay receiver · pick this TV on your Mac',
+      e: 'AirPlay', t: 'Opens the receiver, then pick "Philip’s room TV" in Screen Mirroring on your Mac.', a: '#9aa3b5', b: '#151821', p: 'waves', m: '⌘' },
+    { k: 'mic',  n: 'Voice', msg: 'Listening…', e: 'Google voice', t: 'Or just hold the mic button on the remote.', a: '#4285f4', b: '#0a1633', p: 'orb', m: 'G' },
+    { k: 'play', n: 'Play Store', msg: 'Opening Google Play', e: 'Get more apps', t: 'Add anything new; it appears in the dock.', a: '#01875f', b: '#022a1c', p: 'sun', m: '+' },
+    { k: 'in',   n: 'Inputs', msg: 'Opening inputs', e: 'HDMI & Live TV', t: 'Every HDMI port and the antenna.', a: '#8b8f99', b: '#16171b', p: 'grid', m: 'IN' },
+    { k: 'set',  n: 'Settings', msg: 'Opening TV settings', e: 'TV settings', t: 'Picture, sound, network and more.', a: '#8b8f99', b: '#16171b', p: 'rings', m: '⚙' }
+  ];
+
+  const art = (x, size) =>
+    `<div class="art p-${x.p}" style="--a:${x.a};--b:${x.b}"><div class="l l0"></div><div class="l l1"></div>` +
+    `<div class="l l2" style="font-size:${size}">${x.m}</div><div class="shine"></div></div>`;
+
+  const dock = document.getElementById('dock'), actsEl = document.getElementById('actions');
+  apps.forEach(x => {
+    const b = document.createElement('button'); b.className = 'tile'; b._d = x;
+    b.innerHTML = `<div class="card">${art(x, '')}</div><div class="name">${x.n}</div>`;
+    dock.appendChild(b);
+  });
+  actions.forEach(x => {
+    const b = document.createElement('button'); b.className = 'act ' + (x.cls || ''); b._d = x;
+    b.innerHTML = `${x.dot ? '<span class="dot"></span>' : ''}${ico[x.k]}<span>${x.n}</span>${x.s ? `<small>${x.s}</small>` : ''}`;
+    actsEl.appendChild(b);
+  });
+
+  const rows = [[...dock.children], [...actsEl.children]];
+  const screen = document.getElementById('screen'), shelf = document.getElementById('shelfText'), hero = document.getElementById('hero');
+  const toast = document.getElementById('toast');
+  let cur = rows[0][0], tt;
+
+  function show(el, dx = 0, dy = 0) {
+    cur.classList.remove('is-focus'); cur.style.removeProperty('--tx'); cur.style.removeProperty('--ty');
+    cur = el; el.classList.add('is-focus');
+    el.style.setProperty('--tx', dx); el.style.setProperty('--ty', dy);
+    setTimeout(() => { if (cur === el) { el.style.setProperty('--tx', 0); el.style.setProperty('--ty', 0); } }, 380);
+    const d = el._d;
+    screen.style.setProperty('--g1', d.a); screen.style.setProperty('--g2', d.b);
+    shelf.innerHTML = `<div class="eyebrow">${d.e}</div><div class="title">${d.n}</div><div class="tag">${d.t}</div>` +
+      `<div class="keys"><span class="key"><kbd>OK</kbd> Open</span><span class="key"><kbd>Hold OK</kbd> Move or remove</span></div>`;
+    hero.style.animation = 'none'; void hero.offsetWidth; hero.style.animation = '';
+    hero.innerHTML = art(d, '7cqw');
+  }
+  function open(el) {
+    toast.textContent = el._d.msg || ('Opening ' + el._d.n);
+    toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1700);
+  }
+  const cx = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+  function move(dx, dy) {
+    const ri = rows.findIndex(r => r.includes(cur)), ci = rows[ri].indexOf(cur);
+    if (dx) { const n = rows[ri][ci + dx]; if (n) show(n, dx, 0); return; }
+    const tr = rows[ri + dy]; if (!tr) return;
+    const x = cx(cur); show(tr.reduce((a, b) => Math.abs(cx(b) - x) < Math.abs(cx(a) - x) ? b : a), 0, dy);
+  }
+  rows.flat().forEach(el => {
+    el.addEventListener('click', () => { show(el); open(el); });
+    el.addEventListener('pointermove', e => { // like touching the Siri Remote surface: tilt follows you
+      if (el !== cur || !el.classList.contains('tile')) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--tx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(2));
+      el.style.setProperty('--ty', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(2));
+    });
+    el.addEventListener('pointerleave', () => { el.style.setProperty('--tx', 0); el.style.setProperty('--ty', 0); });
+  });
+  document.addEventListener('keydown', e => {
+    const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (k) { e.preventDefault(); move(...k); } else if (e.key === 'Enter') { e.preventDefault(); open(cur); }
+  });
+
+  // Clock, greeting, and a sun or moon for the (sample) weather
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const d = new Date(), h = d.getHours();
+    document.getElementById('clock').textContent = pad(h) + ':' + pad(d.getMinutes());
+    const part = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+    document.getElementById('hello').innerHTML = `${part}, <b>Philip</b>`;
+    const night = h < 6 || h >= 18;
+    document.getElementById('wicon').innerHTML = night
+      ? '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="#e9e4d4"/><circle cx="18" cy="5" r=".9" fill="#e9e4d4"/><circle cx="21" cy="9" r=".6" fill="#e9e4d4"/>'
+      : '<circle cx="12" cy="12" r="4.5" fill="#ffc94a"/><g stroke="#ffc94a" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g>';
+  }
+  tick(); setInterval(tick, 15000);
+  show(cur);
+})();
+</script>
+
+</body></html>

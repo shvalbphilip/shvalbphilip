@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Manrope:wght@400;500;600;700&display=swap");
+
+/* Philip's Room TV — component styles. Every value comes from tokens.css; app hues arrive as --app-a / --app-b. */
+.rtv { background: var(--night); color: var(--ink); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+.rtv * { box-sizing: border-box; }
+.rtv-eyebrow { text-transform: uppercase; }
+.rtv-num { font-variant-numeric: tabular-nums; }
+
+/* Backdrop: night ground, two blurred glows in the focused app's hues, a vignette under the dock */
+.rtv-backdrop { position: relative; overflow: hidden; background: var(--night); }
+.rtv-backdrop .glow { position: absolute; border-radius: 50%; filter: blur(var(--aurora-blur)); opacity: .55; pointer-events: none; }
+.rtv-backdrop .glow.a { background: var(--app-a, var(--aurora-idle)); }
+.rtv-backdrop .glow.b { background: var(--app-b, var(--night-deep)); opacity: .7; }
+.rtv-backdrop .vignette { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, transparent 45%, var(--night-scrim) 78%, var(--night-deep) 100%); }
+
+/* App art: three layers, back to front (tvOS layered image) */
+.rtv-art { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--night-raised); }
+.rtv-art .l { position: absolute; inset: -8%; }
+.rtv-art .l0 { background: linear-gradient(135deg, var(--app-a), var(--app-b)); }
+.rtv-art .l1 { mix-blend-mode: screen; }
+.rtv-art .l2 { inset: 0; display: grid; place-items: center; color: var(--ink); text-shadow: 0 .4em 1.2em var(--art-shade); }
+.rtv-art.p-rings .l1 { background: repeating-radial-gradient(circle at 78% 30%, var(--art-line) 0 1.2%, transparent 1.2% 6%); }
+.rtv-art.p-orb   .l1 { background: radial-gradient(circle at 70% 35%, var(--art-glint), transparent 45%); }
+.rtv-art.p-waves .l1 { background: repeating-linear-gradient(160deg, var(--art-line) 0 2%, transparent 2% 7%); }
+.rtv-art.p-grid  .l1 { background: linear-gradient(var(--art-line) 1px, transparent 1px) 0 0 / 9% 16%, linear-gradient(90deg, var(--art-line) 1px, transparent 1px) 0 0 / 9% 16%; }
+.rtv-art.p-bars  .l1 { background: repeating-linear-gradient(90deg, var(--art-line) 0 1.5%, transparent 1.5% 4%); -webkit-mask: linear-gradient(0deg, #000 10%, transparent 75%); mask: linear-gradient(0deg, #000 10%, transparent 75%); }
+
+/* App tile */
+.rtv-tile { display: grid; gap: var(--space-3); width: var(--tile-width); justify-items: center; }
+.rtv-tile .card { position: relative; width: 100%; aspect-ratio: var(--tile-ratio); border-radius: var(--radius-tile); box-shadow: var(--shadow-tile); transition: transform 450ms cubic-bezier(.34, 1.5, .64, 1), box-shadow 450ms ease; }
+.rtv-tile .label { position: relative; height: 22px; width: 100%; text-align: center; white-space: nowrap; }
+.rtv-tile .label > * { position: absolute; inset: 0; transition: opacity 250ms ease; }
+.rtv-tile .num { color: var(--ink-faint); }
+.rtv-tile .name { color: var(--ink); opacity: 0; }
+.rtv-tile.is-focus .card { transform: translateY(var(--tile-lift)) scale(var(--tile-scale)); box-shadow: var(--shadow-tile-focus); }
+.rtv-tile.is-focus .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 30%, var(--art-shine) 46%, transparent 58%); }
+.rtv-tile.is-focus .num { opacity: 0; }
+.rtv-tile.is-focus .name { opacity: 1; }
+.rtv-tile.is-empty .card { background: var(--night-raised); box-shadow: none; }
+
+/* Action pill */
+.rtv-act { display: inline-flex; align-items: center; gap: var(--space-3); height: var(--action-height); padding: 0 var(--space-7);
+  border-radius: var(--radius-pill); background: var(--glass); border: 1px solid var(--glass-edge); backdrop-filter: blur(var(--glass-blur));
+  color: var(--ink-soft); white-space: nowrap; transition: transform 380ms cubic-bezier(.34, 1.5, .64, 1), background 250ms ease, color 250ms ease; }
+.rtv-act svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rtv-act .sub { color: var(--ink-faint); }
+.rtv-act .key { width: 22px; height: 7px; border-radius: var(--radius-pill); }
+.rtv-act .key.red { background: var(--key-red); } .rtv-act .key.green { background: var(--key-green); }
+.rtv-act .key.yellow { background: var(--key-yellow); } .rtv-act .key.blue { background: var(--key-blue); }
+.rtv-act .live { width: 13px; height: 13px; border-radius: 50%; background: var(--signal-live); }
+.rtv-act.console { background: var(--console-fill); border-color: var(--console-edge); color: var(--ink); }
+.rtv-act.is-focus { transform: scale(var(--action-scale)); background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.rtv-act.is-focus .sub { color: var(--on-ink-soft); }
+
+/* Status pill and status bar */
+.rtv-status { display: flex; justify-content: space-between; align-items: center; }
+.rtv-status .greeting { color: var(--ink-soft); } .rtv-status .greeting b { color: var(--ink); font-weight: 600; }
+.rtv-status .right { display: flex; align-items: center; gap: var(--space-5); }
+.rtv-pill { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-radius: var(--radius-pill);
+  background: var(--glass); border: 1px solid var(--glass-edge); backdrop-filter: blur(var(--glass-blur)); color: var(--ink-soft); white-space: nowrap; }
+.rtv-pill strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.rtv-pill svg { width: 30px; height: 30px; }
+
+/* Key hint */
+.rtv-keys { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.rtv-key { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink-soft); }
+.rtv-key kbd { font: inherit; display: inline-flex; align-items: center; gap: var(--space-1); background: var(--ink); color: var(--on-ink); border-radius: var(--radius-s); padding: var(--space-1) var(--space-2); }
+
+/* Top Shelf */
+.rtv-shelf { display: grid; grid-template-columns: 1fr var(--shelf-art-width); gap: var(--space-14); align-items: center; }
+.rtv-shelf .text { display: grid; gap: var(--space-4); min-width: 0; }
+.rtv-shelf .eyebrow-c { color: var(--app-text, var(--ink-soft)); }
+.rtv-shelf .tag { color: var(--ink-soft); max-width: 650px; }
+.rtv-shelf .hero { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-hero); box-shadow: var(--shadow-hero), 0 0 0 1px var(--glass-edge); transform: var(--hero-tilt); }
+
+/* Toast */
+.rtv-toast { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-9); border-radius: var(--radius-pill);
+  background: var(--scrim); border: 1px solid var(--glass-edge); backdrop-filter: blur(var(--glass-blur)); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { .rtv-tile .card, .rtv-act, .rtv-tile .label > * { transition: none; } }
