@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320×180 TV banner: the Mountains scene from the design, simplified. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="1920"
+    android:viewportHeight="1080">
+    <path android:fillColor="#31466E" android:pathData="M0,0h1920v1080h-1920z" />
+    <path android:fillColor="#7A7F9A" android:pathData="M0 590 C 120 560 170 515 240 505 C 320 495 370 560 450 545 C 530 530 570 440 660 425 C 760 410 800 530 900 540 C 1000 550 1050 470 1130 445 C 1220 418 1270 400 1340 430 C 1420 465 1470 545 1570 530 C 1660 516 1720 470 1790 490 C 1850 508 1890 535 1920 530 V1080 H0Z" />
+    <path android:fillColor="#4B5575" android:pathData="M0 680 C 130 640 220 610 330 625 C 450 642 500 690 620 680 C 740 670 790 600 900 600 C 1020 600 1080 680 1200 675 C 1320 670 1370 595 1490 605 C 1610 615 1680 670 1780 655 C 1840 646 1890 650 1920 655 V1080 H0Z" />
+    <path android:fillColor="#2A3450" android:pathData="M0 760 C 150 720 260 700 390 720 C 520 740 610 770 740 745 C 860 722 960 700 1090 725 C 1220 750 1310 770 1450 740 C 1590 710 1740 720 1920 745 V1080 H0Z" />
+    <path android:fillColor="#161F33" android:pathData="M0 850 C 300 790 520 830 760 810 C 1040 788 1280 845 1520 815 C 1680 795 1810 815 1920 800 V1080 H0Z" />
+    <path android:fillColor="#0C1321" android:pathData="M0 950 C 400 900 800 960 1200 925 C 1500 900 1760 930 1920 915 V1080 H0Z" />
+</vector>
