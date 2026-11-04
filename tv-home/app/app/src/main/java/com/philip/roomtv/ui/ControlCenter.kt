@@ -17,6 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -30,6 +31,7 @@ import com.philip.roomtv.RoomTv
 import com.philip.roomtv.controlItems
 
 private val ICONS = mapOf(
+    "film" to "M3 5h18v14H3zM7.5 5v14M16.5 5v14M3 9h4.5M3 12h4.5M3 15h4.5M16.5 9H21M16.5 12H21M16.5 15H21",
     "wifi" to "M3 9a14 14 0 0 1 18 0M6.5 12.5a9 9 0 0 1 11 0M10 16a4 4 0 0 1 4 0M12 19.5h.01",
     "bt" to "M7 7l10 10-5 5V2l5 5L7 17",
     "send" to "M3 18a3 3 0 0 1 3 3M3 13a8 8 0 0 1 8 8M3 8V5h18v14h-6",
@@ -73,14 +75,15 @@ fun BoxScope.ControlCenterScreen(s: RoomTv) {
         val bg = animateColorAsState(if (on) Nt.Focus else if (t.on) Nt.Lit else Nt.CcTile, tween(150), label = "cc").value
         val ink = if (on) Nt.OnFocus else Nt.Ink
         val pct = t.slider?.let { s.ti(it) }
-        Box(Modifier.offset(x, y).size(w, h).zIndex(if (on) 3f else 1f).scale(focusScale(on, 1.05f, 220)).surface(38.dp, bg)) {
+        Box(Modifier.offset(x, y).size(w, h).zIndex(if (on) 3f else 1f).scale(focusScale(on, 1.05f, 220)).clip(androidx.compose.foundation.shape.RoundedCornerShape(38.dp)).surface(38.dp, bg)) {
             if (pct != null) {
                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(pct / 100f).background(if (on) Color(16, 22, 34, 51) else Color(246, 244, 238, 77)))
             }
             Column(Modifier.fillMaxHeight().padding(22.dp)) {
                 LineIcon(t.icon, ink, Modifier.size(48.dp))
                 Box(Modifier.weight(1f))
-                Txt(t.label, if (t.wide) 34 else 25, weight = 700, ls = -.01f, lh = 1.1f, color = ink)
+                // Long one-word labels ("Notifications") step down a size so they never break mid-word.
+                Txt(t.label, if (t.wide) 34 else if (t.label.length > 11) 21 else 25, weight = 700, ls = -.01f, lh = 1.1f, color = ink)
                 val sub = pct?.toString() ?: t.sub
                 if (sub.isNotEmpty()) Txt(sub, if (t.wide) 24 else 22, weight = 500, lh = 1.15f, color = ink, modifier = Modifier.padding(top = 4.dp).alpha(.82f))
             }

@@ -24,6 +24,12 @@ class TvSystem(private val ctx: Context) {
     private val inputs = ctx.getSystemService(TvInputManager::class.java)
     private val banners = mutableMapOf<String, ImageBitmap?>()
 
+    /** Every app with a TV launcher entry, as package to label. Read-only. */
+    fun launcherApps(): Map<String, String> = runCatching {
+        pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER), 0)
+            .associate { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+    }.getOrDefault(emptyMap())
+
     fun isInstalled(pkg: String): Boolean = runCatching { pm.getApplicationInfo(pkg, 0); true }.getOrDefault(false)
 
     private fun launchIntent(pkg: String): Intent? = pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg)
@@ -43,6 +49,11 @@ class TvSystem(private val ctx: Context) {
 
     /** Opens one of Android's or the TV's own settings pages, falling back to the main settings page. */
     fun openSettings(action: String): Boolean = start(Intent(action)) || start(Intent(Settings.ACTION_SETTINGS))
+
+    /** Opens an app's Play Store page, or its web page if the Store can't be opened. */
+    fun openStore(pkg: String): Boolean =
+        start(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")).setPackage("com.android.vending")) ||
+            start(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$pkg")))
 
     fun openAppDetails(pkg: String): Boolean =
         start(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null)))

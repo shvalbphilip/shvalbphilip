@@ -5,6 +5,9 @@
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 
+    <!-- Only for the weather: Open-Meteo, free and keyless. Nothing else goes online. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Lists every installed app for the dock and All apps. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />

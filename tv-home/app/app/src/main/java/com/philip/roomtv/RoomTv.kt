@@ -30,18 +30,35 @@ data class Wx(
     val hum: String, val wind: String, val hours: List<Hour>, val days: List<Day>
 )
 
+/** Home switches to the daily photo once, when the photos first arrive; picking an illustration later sticks. */
+private fun withPhotos(store: Store): String {
+    if (store.bool("photosAdded", false)) return store.str("scene", "photo")
+    store.save(mapOf("photosAdded" to true, "scene" to "photo"), emptyMap(), emptyMap())
+    return "photo"
+}
+
+/** A dock saved before the Movies tile existed gets it added once; removing it later sticks. */
+private fun withMovies(store: Store): List<String> {
+    val saved = store.list("dock", DEFAULT_DOCK)
+    if (store.bool("moviesAdded", false)) return saved
+    store.save(mapOf("moviesAdded" to true), emptyMap(), emptyMap())
+    return if ("movies" in saved || saved.size >= DOCK_SLOTS) saved else saved + "movies"
+}
+
 /** The whole home screen's state, ported from the prototype's Component class. */
 class RoomTv(val sys: TvSystem, private val store: Store, private val scope: CoroutineScope) {
     var screen by mutableStateOf("home")
     var zone by mutableStateOf("apps")
     var ai by mutableIntStateOf(0)
+    /** Which way focus last moved along the dock (-1 left, 1 right), so the new card can tilt in from that side. */
+    var dockDir by mutableIntStateOf(1)
     var pi by mutableIntStateOf(0)
     var gi by mutableIntStateOf(0)
     var li by mutableIntStateOf(0)
     var ci by mutableIntStateOf(0)
     var ri by mutableIntStateOf(0)
     var col by mutableStateOf("nav")
-    var scene by mutableStateOf(store.str("scene", "mountains"))
+    var scene by mutableStateOf(withPhotos(store))
     var city by mutableIntStateOf(store.int("city", 0))
     var celsius by mutableStateOf(store.bool("celsius", true))
     var h24 by mutableStateOf(store.bool("h24", true))
@@ -69,7 +86,7 @@ class RoomTv(val sys: TvSystem, private val store: Store, private val scope: Cor
     var infoId by mutableStateOf<String?>(null)
     var infoBack by mutableStateOf<String?>(null)
     var ia by mutableIntStateOf(0)
-    var dock by mutableStateOf(store.list("dock", DEFAULT_DOCK))
+    var dock by mutableStateOf(withMovies(store))
     var sheet by mutableStateOf<String?>(null)
     var si by mutableIntStateOf(0)
     var moving by mutableStateOf(false)
@@ -113,6 +130,8 @@ class RoomTv(val sys: TvSystem, private val store: Store, private val scope: Cor
     fun refreshFromTv() {
         tv["volume"] = sys.volumePercent()
         hdmiStates = (1..4).map { sys.hdmiState(it) }
+        loadApps(sys)
+        gi = gi.coerceIn(0, maxOf(0, APPS.size - 1))
     }
 
     fun save() = store.save(
@@ -131,11 +150,66 @@ class RoomTv(val sys: TvSystem, private val store: Store, private val scope: Cor
 
     fun deg(c: Int) = (if (celsius) c else Math.round(c * 9 / 5.0 + 32).toInt()).toString() + "°"
 
-    fun clockText(): String = SimpleDateFormat(if (h24) "HH:mm" else "h:mm a", Locale.ENGLISH).format(now)
+    private val fmt24 = SimpleDateFormat("HH:mm", Locale.ENGLISH)
+    private val fmt12 = SimpleDateFormat("h:mm a", Locale.ENGLISH)
+    private val fmtDate = SimpleDateFormat("EEEE, d MMMM", Locale.ENGLISH)
 
-    fun dateText(): String = SimpleDateFormat("EEEE, d MMMM", Locale.ENGLISH).format(now)
+    fun clockText(): String = (if (h24) fmt24 else fmt12).format(now)
+
+    fun dateText(): String = fmtDate.format(now)
+
+    // Built once per minute and setting, not on every frame: each screen asks for it several times.
+    private var wxKey = ""
+    private var wxCache: Wx? = null
 
     fun weather(): Wx {
+        val key = "$city|$celsius|$h24|${now / 60_000}|${live?.at}"
+        wxCache?.let { if (key == wxKey) return it }
+        return buildWeather().also { wxCache = it; wxKey = key }
+    }
+
+    /** The latest Open-Meteo reading. Null until the first one arrives (or with no internet): then the sample shows. */
+    var live by mutableStateOf<LiveWx?>(null)
+    private var lastTry = 0L
+
+    /** Checks once a minute; asks Open-Meteo every 30 minutes, at once when the city changes, and retries after 5 minutes. */
+    private val weatherJob = scope.launch {
+        while (true) {
+            val l = live
+            val t = System.currentTimeMillis()
+            val due = l == null || l.city != city || t - l.at > 30 * 60_000
+            if (due && (t - lastTry > 5 * 60_000 || (l != null && l.city != city))) {
+                lastTry = t
+                val want = city
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { fetchWeather(want) }?.let { live = it }
+            }
+            delay(60_000)
+        }
+    }
+
+    private fun liveWeather(l: LiveWx): Wx {
+        val c = CITIES[city]
+        val r = { v: Double -> deg(Math.round(v).toInt()) }
+        val nowHour = SimpleDateFormat("yyyy-MM-dd'T'HH:00", Locale.ENGLISH).format(now)
+        val start = l.hourTimes.indexOf(nowHour).let { if (it < 0) 0 else it + 1 }
+        val inFmt = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.ENGLISH)
+        val hourFmt = SimpleDateFormat(if (h24) "HH:mm" else "h a", Locale.ENGLISH)
+        val hours = (start until minOf(start + 8, l.hourTimes.size)).map { i ->
+            val label = runCatching { hourFmt.format(inFmt.parse(l.hourTimes[i])!!) }.getOrDefault(l.hourTimes[i].takeLast(5))
+            Hour(label, r(l.hourTemps[i]), moon = !l.hourDay[i] && !cloudy(l.hourCodes[i]), cloud = cloudy(l.hourCodes[i]))
+        }
+        val dFmt = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH)
+        val dayFmt = SimpleDateFormat("EEE", Locale.ENGLISH)
+        val days = (1 until minOf(7, l.dayDates.size)).map { i ->
+            Day(runCatching { dayFmt.format(dFmt.parse(l.dayDates[i])!!) }.getOrDefault(l.dayDates[i]), r(l.dayHi[i]), r(l.dayLo[i]))
+        }
+        val hi = l.dayHi.firstOrNull() ?: l.temp
+        val lo = l.dayLo.firstOrNull() ?: l.temp
+        return Wx(c.city, condition(l.code, l.day), r(l.temp), "H ${r(hi)} L ${r(lo)}", r(l.feels), "${l.hum}%", "${Math.round(l.wind)} km/h", hours, days)
+    }
+
+    private fun buildWeather(): Wx {
+        live?.let { if (it.city == city && System.currentTimeMillis() - it.at < 3 * 3600_000) return liveWeather(it) }
         val c = CITIES[city]
         val cal = Calendar.getInstance().apply { timeInMillis = now; add(Calendar.HOUR_OF_DAY, 1); set(Calendar.MINUTE, 0) }
         val hourFmt = SimpleDateFormat(if (h24) "HH:mm" else "h a", Locale.ENGLISH)
@@ -173,7 +247,17 @@ class RoomTv(val sys: TvSystem, private val store: Store, private val scope: Cor
         if (id == "all") { screen = "apps"; gi = 0; return }
         if (id == "chrome" || id == "tcl") { openBrowser(); return }
         if (id == "gtv") { tell("Opening Google TV"); sys.openGoogleHome(); return }
+        if (id == "movies" && !sys.isInstalled(MOVIES_PKG)) { openMovieSetup(); return }
         launchApp(id)
+    }
+
+    /** Shown instead of doing nothing when the movie app isn't installed yet. */
+    private fun openMovieSetup() {
+        val options = listOf("Open $MOVIES_NAME in the Play Store", "Not now")
+        pick = Pick("Set up your movie library", "Your movies play through $MOVIES_NAME. Install it, then add your server in the app.", options, "") { v ->
+            if (v == options[0]) { if (sys.openStore(MOVIES_PKG)) tell("Opening the Play Store") else tell("Couldn’t open the Play Store") }
+        }
+        pi2 = 0
     }
 
     private fun launchApp(id: String) {
@@ -292,7 +376,7 @@ class RoomTv(val sys: TvSystem, private val store: Store, private val scope: Cor
             row.go != null -> openScreen(row.go)
             row.on != null -> adv[row.on] = !(adv[row.on] as? Boolean ?: row.d)
             row.opts != null -> { val key = "o:" + row.l; adv[key] = ((adv[key] as? Int ?: 0) + 1) % row.opts.size }
-            row.v != null -> tell("Simulated: opens ${row.l} in Android")
+            row.v != null -> openPage("Opening Android settings", android.provider.Settings.ACTION_SETTINGS)
         }
     }
 
@@ -309,14 +393,14 @@ class RoomTv(val sys: TvSystem, private val store: Store, private val scope: Cor
 
     fun openReset() {
         pick = Pick("Reset the TV?", "This erases your apps, accounts and settings. It can’t be undone.", listOf("Cancel", "Erase everything"), "") { v ->
-            if (v != "Cancel") tell("Simulated: the TV would erase itself now")
+            if (v != "Cancel") openPage("Reset is in the TV’s own settings", android.provider.Settings.ACTION_SETTINGS)
         }
         pi2 = 0
     }
 
     fun confirmRestart() {
         pick = Pick("Restart the TV?", "Your apps and settings stay as they are.", listOf("Cancel", "Restart"), "") { v ->
-            if (v != "Cancel") tell("Simulated: the TV would restart now")
+            if (v != "Cancel") tell("Restart from the TV’s power menu: hold the power button")
         }
         pi2 = 0
     }

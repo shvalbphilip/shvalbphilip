@@ -32,8 +32,7 @@ import com.philip.roomtv.win
 
 /** Sound centre, Send to TV, Notifications and the Game bar share one layout: rows on one side, a note on the other. */
 @Composable
-fun BoxScope.PanelScreen(s: RoomTv) {
-    val id = s.screen
+fun BoxScope.PanelScreen(s: RoomTv, id: String) {
     val game = id == "game"
     if (game) {
         Box(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF132A4A), Color(0xFF07101F))))) {
@@ -104,6 +103,6 @@ fun BoxScope.PanelScreen(s: RoomTv) {
             if (reversed) { sideBox(); rowsBox() } else { rowsBox(); sideBox() }
         }
     }
-    BackBar("▲ ▼" to "Move", "OK" to "Choose", "Back" to "Home", null to "Simulated")
+    BackBar("▲ ▼" to "Move", "OK" to "Choose", "Back" to "Home")
     Spacer(Modifier)
 }

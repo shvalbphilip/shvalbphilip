@@ -17,8 +17,13 @@ android {
     }
 
     buildTypes {
+        // The release build is what makes it smooth: a debuggable app runs Compose far slower on this TV.
+        // It is signed with the local debug key so it installs over the existing app without a new keystore.
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

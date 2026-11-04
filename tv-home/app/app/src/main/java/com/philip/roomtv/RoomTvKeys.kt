@@ -71,11 +71,12 @@ fun RoomTv.onKey(k: String) {
     if (screen == "home") {
         val items = dockItems()
         val acts = homeActs()
-        if (k == "ArrowUp") zone = if (zone == "acts") "apps" else if (showWx && !offline) "wx" else "apps"
-        if (k == "ArrowDown") zone = if (zone == "wx") "apps" else "acts"
+        // The shortcut icons sit at the top, beside the weather: Up from the dock reaches them, Left from the first one reaches the weather.
+        if (k == "ArrowUp" && zone == "apps") zone = "acts"
+        if (k == "ArrowDown" && (zone == "acts" || zone == "wx")) zone = "apps"
         if (zone == "apps") {
-            if (k == "ArrowLeft") ai = maxOf(0, ai - 1)
-            if (k == "ArrowRight") ai = minOf(items.size - 1, ai + 1)
+            if (k == "ArrowLeft") { dockDir = -1; ai = maxOf(0, ai - 1) }
+            if (k == "ArrowRight") { dockDir = 1; ai = minOf(items.size - 1, ai + 1) }
             if (k == "Enter") pressDock(items[ai])
             if (k == "m" && items[ai] != "all") { sheet = items[ai]; si = 0 }
         }
@@ -86,11 +87,14 @@ fun RoomTv.onKey(k: String) {
         if (k == "q") openScreen("quick")
         if (k == "g") openScreen("game")
         if (zone == "acts") {
-            if (k == "ArrowLeft") pi = maxOf(0, pi - 1)
+            if (k == "ArrowLeft") { if (pi == 0 && showWx && !offline) zone = "wx" else pi = maxOf(0, pi - 1) }
             if (k == "ArrowRight") pi = minOf(acts.size - 1, pi + 1)
             if (k == "Enter") pressAct(acts[minOf(pi, acts.size - 1)])
         }
-        if (zone == "wx" && k == "Enter") screen = "weather"
+        if (zone == "wx") {
+            if (k == "ArrowRight") { zone = "acts"; pi = 0 }
+            if (k == "Enter") screen = "weather"
+        }
         return
     }
 

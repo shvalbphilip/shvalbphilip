@@ -4,7 +4,12 @@ package com.philip.roomtv
 
 data class App(val id: String, val name: String, val mono: String, val where: String, val pkg: String)
 
-val APPS: List<App> = listOf(
+/** The app the Movies tile opens: Jellyfin's Android TV app. Change this one line to use Plex (com.plexapp.android) instead. */
+const val MOVIES_PKG = "org.jellyfin.androidtv"
+const val MOVIES_NAME = "Jellyfin"
+
+/** Names and order for the apps we know. All apps only shows the ones really installed (see [loadApps]). */
+private val CATALOG: List<App> = listOf(
     App("netflix", "Netflix", "N", "Series and films", "com.netflix.ninja"),
     App("youtube", "YouTube", "Y", "Video", "com.google.android.youtube.tv"),
     App("prime", "Prime Video", "P", "Series and films", "com.amazon.amazonvideo.livingroom"),
@@ -22,11 +27,36 @@ val APPS: List<App> = listOf(
     App("appletv", "Apple TV", "TV", "Not chosen yet", "com.apple.atve.androidtv.appletv"),
     App("iqiyi", "iQIYI", "iQ", "Not chosen yet", "com.iqiyi.i18n.tv"),
     App("tcl", "TCL Browser", "TB", "Web, not chosen yet", "com.tcl.browser"),
-    App("gtv", "Google TV", "G", "Original home screen", "com.google.android.apps.tv.launcherx")
+    App("gtv", "Google TV", "G", "Original home screen", "com.google.android.apps.tv.launcherx"),
+    App("movies", "Movies", "M", "Your movie library", MOVIES_PKG)
 )
-val APP_BY_ID: Map<String, App> = APPS.associateBy { it.id }
-val DEFAULT_DOCK = listOf("netflix", "youtube", "prime", "disney", "max", "spotify", "twelve", "thirteen", "kan")
-const val DOCK_SLOTS = 9
+/** Every app the screens can name: the catalogue plus anything else found on the TV. */
+val APP_BY_ID: MutableMap<String, App> = CATALOG.associateBy { it.id }.toMutableMap()
+
+/** All apps, as installed: known apps in catalogue order, then the rest by name. Starts as the catalogue until [loadApps] runs. */
+var APPS: List<App> = CATALOG
+    private set
+
+/** The TV maker's and chip maker's own apps, plus pieces Room TV already covers elsewhere (Settings, Live TV, USB). */
+private val HIDDEN_PREFIXES = listOf("com.haier.", "com.mediatek.", "com.cvte.", "com.telink.", "com.android.tv.settings", "com.philip.roomtv")
+
+/** Reads the TV's launcher apps and rebuilds All apps. Safe to call again whenever Room TV comes back to the front. */
+fun loadApps(sys: TvSystem) {
+    val found = sys.launcherApps().filterKeys { pkg -> HIDDEN_PREFIXES.none { pkg.startsWith(it) } }
+    if (found.isEmpty()) return // the emulator or a failed query: keep the catalogue
+    val known = CATALOG.filter { it.pkg in found }
+    val knownPkgs = known.map { it.pkg }.toSet()
+    val extra = found.filterKeys { it !in knownPkgs }.map { (pkg, label) -> App(pkg, label, monogram(label), "Installed app", pkg) }.sortedBy { it.name.lowercase() }
+    extra.forEach { APP_BY_ID[it.id] = it }
+    APPS = known + extra
+}
+
+private fun monogram(label: String): String {
+    val words = label.split(' ', '-', '_').filter { it.isNotBlank() }
+    return if (words.size >= 2) "${words[0][0]}${words[1][0]}".uppercase() else label.take(2).replaceFirstChar { it.uppercase() }
+}
+val DEFAULT_DOCK = listOf("netflix", "youtube", "prime", "disney", "max", "spotify", "twelve", "thirteen", "kan", "movies")
+const val DOCK_SLOTS = 10
 
 const val AIRPLAY_PKG = "com.boost.airplay.receiver"
 const val TV_CENTRE_PKG = "com.mediatek.tv.oneworld.tvcenter"
@@ -34,7 +64,7 @@ const val USB_PLAYER_PKG = "com.mediatek.wwtv.mediaplayer"
 
 data class City(val city: String, val cond: String, val t: Int, val hi: Int, val lo: Int, val hum: String, val wind: String)
 
-// Sample weather until Philip picks a city and a weather source.
+// Sample weather, shown until the first Open-Meteo reading arrives (see Weather.kt).
 val CITIES = listOf(
     City("Tel Aviv", "Clear night", 19, 24, 17, "62%", "11 km/h"),
     City("Netanya", "Clear night", 18, 23, 16, "66%", "14 km/h"),
@@ -42,8 +72,8 @@ val CITIES = listOf(
     City("Haifa", "Cloudy", 18, 22, 16, "70%", "17 km/h")
 )
 
-val SCENES = listOf("mountains", "sea", "forest")
-val SCENE_NAMES = mapOf("mountains" to "Mountains", "sea" to "Sea", "forest" to "Forest")
+val SCENES = listOf("photo", "mountains", "sea", "forest")
+val SCENE_NAMES = mapOf("photo" to "Daily photo", "mountains" to "Mountains", "sea" to "Sea", "forest" to "Forest")
 
 data class Cat(val id: String, val name: String, val about: String)
 
@@ -246,7 +276,7 @@ val APPINFO_SIZE = mapOf("netflix" to "142 MB", "youtube" to "96 MB", "spotify" 
 val TV_DEFAULTS: Map<String, Any> = mapOf(
     "mode" to "Standard", "backlight" to 60, "brightness" to 50, "contrast" to 50, "colour" to 50, "sharp" to 20,
     "temp" to "Normal", "motion" to false, "hdr" to "Auto",
-    "volume" to 14, "soundMode" to "Standard", "balance" to 50, "dialogue" to false, "output" to "TV speakers", "digital" to "Auto",
+    "volume" to 14, "uiSounds" to true, "soundMode" to "Standard", "balance" to 50, "dialogue" to false, "output" to "TV speakers", "digital" to "Auto",
     "res" to "Auto", "fit" to "Auto", "gameMode" to true, "hdmiFormat" to "Standard",
     "wifi" to true, "network" to "Home Wi-Fi", "wake" to false,
     "hdmi1" to "PlayStation", "cec" to true, "cecOn" to true, "cecOff" to true,

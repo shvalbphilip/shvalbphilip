@@ -61,7 +61,7 @@ fun BoxScope.SettingsScreen(s: RoomTv) {
                 }
             }
         } else {
-            val size = 7
+            val size = 6
             val start = win(s.ri, rows.size, size)
             Column(
                 Modifier.padding(top = 18.dp).width(1320.dp).align(Alignment.CenterHorizontally).surface(32.dp, Nt.GlassStrong).padding(24.dp),
@@ -81,8 +81,7 @@ fun BoxScope.SettingsScreen(s: RoomTv) {
     BackBar(
         (if (hub) "◀ ▲ ▼ ▶" else "▲ ▼") to "Move",
         (if (slider) "◀ ▶" else "OK") to (if (slider) "Adjust" else if (hub) "Open" else "Change"),
-        "Back" to (if (hub && s.hubPage == 0) "Home" else "Settings"),
-        null to "Simulated: nothing changes on the TV"
+        "Back" to (if (hub && s.hubPage == 0) "Home" else "Settings")
     )
 }
 
@@ -128,7 +127,7 @@ fun BoxScope.AndroidScreen(s: RoomTv) {
             if (more.isNotEmpty()) Txt(more, 22, color = Nt.Soft, modifier = Modifier.padding(horizontal = 26.dp, vertical = 6.dp))
         }
     }
-    BackBar("▲ ▼" to "Move", "OK" to "Open or change", "Back" to "Up one level", null to "Simulated: on the TV these open Android’s own pages")
+    BackBar("▲ ▼" to "Move", "OK" to "Open or change", "Back" to "Up one level")
 }
 
 @Composable
@@ -150,7 +149,7 @@ fun BoxScope.InfoScreen(s: RoomTv) {
             info.acts.forEachIndexed { i, a -> PillButton(a, s.ia == i) }
         }
     }
-    BackBar("Back" to "Return", null to "Simulated: real values come from the TV")
+    BackBar("Back" to "Return")
 }
 
 @Composable

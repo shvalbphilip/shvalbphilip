@@ -1,5 +1,11 @@
 package com.philip.roomtv.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -61,7 +67,7 @@ fun BoxScope.WeatherScreen(s: RoomTv) {
                 wx.hours.forEach { h ->
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Txt(h.t, 32, weight = 500, color = Nt.Soft, oneLine = true)
-                        WeatherIcon(if (h.cloud) "cloud" else "moon", Modifier.size(58.dp))
+                        WeatherIcon(if (h.cloud) "cloud" else if (h.moon) "moon" else "sun", Modifier.size(58.dp))
                         Txt(h.v, 32, oneLine = true)
                     }
                 }
@@ -77,7 +83,7 @@ fun BoxScope.WeatherScreen(s: RoomTv) {
             }
         }
     }
-    BackBar("Back" to "Home", null to "Simulated weather")
+    BackBar("Back" to "Home")
     if (!s.offline) {
         Box(Modifier.align(Alignment.BottomEnd).padding(end = 96.dp, bottom = 34.dp).height(66.dp).surface(33.dp, Nt.Focus, edge = false).padding(horizontal = 30.dp), contentAlignment = Alignment.Center) {
             Txt("OK · Change city", 25, weight = 700, color = Nt.OnFocus)
@@ -117,14 +123,39 @@ private fun <T> Grid(items: List<T>, cols: Int, cell: @Composable (T, Int, Modif
     }
 }
 
+// All apps uses the dock's banner tiles: five to a row, the grid gliding up as focus moves down.
+private const val GRID_W = 260
+private const val GRID_H = 156
+private const val GRID_TOP = 56
+private const val GRID_ROW = GRID_TOP + GRID_H + 70
+
 @Composable
 fun BoxScope.AppsScreen(s: RoomTv) {
     Shade()
+    val cols = 5
+    val rows = (APPS.size + cols - 1) / cols
+    val row = s.gi / cols
+    val visible = 3
+    val target = (row - 1).coerceIn(0, maxOf(0, rows - visible)) * GRID_ROW.toFloat()
+    val scroll = animateFloatAsState(target, spring(dampingRatio = 0.85f, stiffness = 200f), label = "appsScroll")
+    val gap = (1728 - cols * GRID_W) / (cols - 1)
     Page {
         Header("All apps", s.clockText())
-        Grid(APPS, 5) { a, i, m ->
-            val banner = remember(a.id) { s.sys.banner(a.pkg) }
-            GridCard(a.mono, a.name, a.where, s.gi == i, banner, m)
+        // 60px of margin either side, so a lifted tile in the first or last column isn't clipped
+        // (an oversized requiredWidth is centred, so the box already reaches 60px past each edge).
+        // …and 24px above, so a lifted tile in the first row isn't cut at its top either.
+        Box(Modifier.offset(y = (-24).dp).requiredWidth((1728 + 120).dp).height((visible * GRID_ROW + 28).dp).clipToBounds()) {
+            APPS.forEachIndexed { i, a ->
+                Box(Modifier.graphicsLayer {
+                    translationX = (60 + (i % cols) * (GRID_W + gap)).dp.toPx()
+                    val y = 24 + (i / cols) * GRID_ROW - scroll.value
+                    translationY = y.dp.toPx()
+                    // Rows gliding off the top fade out, so their names don't show behind the title.
+                    alpha = ((y + GRID_ROW / 2f) / (GRID_ROW / 2f)).coerceIn(0f, 1f)
+                }) {
+                    BannerCard(s, a.id, on = s.gi == i, w = GRID_W.dp, h = GRID_H.dp, top = GRID_TOP.dp, badge = null)
+                }
+            }
         }
     }
     BackBar("OK" to "Open", "≡" to "Options", "Back" to "Home")
@@ -195,7 +226,7 @@ fun BoxScope.ClaudeScreen(s: RoomTv) {
             }
         }
     }
-    BackBar("▲ ▼" to "Choose", "OK" to "Ask", "Back" to "Home", null to "Simulated: these answers are written in advance")
+    BackBar("▲ ▼" to "Choose", "OK" to "Ask", "Back" to "Home", null to "Answers are written in advance for now")
 }
 
 @Suppress("unused")

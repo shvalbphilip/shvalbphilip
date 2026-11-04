@@ -17,6 +17,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -43,12 +45,16 @@ private object ScenePaths {
     val treeC = svgPath("M115 0 L184 160 H150 L214 320 H168 L230 480 V600 H0 V480 L62 320 H16 L80 160 H46Z")
 }
 
-/** A full-screen landscape: "mountains", "sea" or "forest". The mist drifts very slowly, as in nature.css. */
+/**
+ * A full-screen landscape: "mountains", "sea" or "forest". It is drawn once into a texture and then only
+ * composited. The prototype's 70-second mist drift is left out: redrawing the gradients every frame took this
+ * TV to about 14 frames a second, and a 120px drift over 70 seconds is not visible.
+ */
 @Composable
 fun Scene(name: String, modifier: Modifier = Modifier.fillMaxSize()) {
-    val t = rememberInfiniteTransition(label = "mist")
-    val dx by t.animateFloat(0f, -120f, infiniteRepeatable(tween(70_000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "dx")
-    Canvas(modifier) {
+    if (name == "photo") { PhotoScene(photoOfDay(), modifier); return }
+    val dx = 0f
+    Canvas(modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         scale(size.width / 1920f, size.height / 1080f, pivot = Offset.Zero) {
             when (name) {
                 "sea" -> sea(dx)

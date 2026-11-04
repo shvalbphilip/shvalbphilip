@@ -33,7 +33,7 @@ object Nt {
     val Ink = Color(0xFFF6F4EE)
     val Soft = Color(0xFFD6D9DE)
     val Glass = Color(10, 16, 28, 128)              // rgba(10,16,28,.5)
-    val GlassStrong = Color(10, 16, 28, 189)        // rgba(10,16,28,.74)
+    val GlassStrong = Color(10, 16, 28, 122)        // was .74; lighter glass so the landscape shows through (approved 3 Nov)
     val Edge = Color(255, 255, 255, 51)             // rgba(255,255,255,.2)
     val Focus = Color(0xFFF6F4EE)
     val OnFocus = Color(0xFF101622)
@@ -46,8 +46,8 @@ object Nt {
     val SwitchOnFocused = Color(0xFF17693F)
     val SwitchOff = Color(255, 255, 255, 66)        // rgba(255,255,255,.26)
     val SwitchOffFocused = Color(16, 22, 34, 77)    // rgba(16,22,34,.3)
-    val Sheet = Color(0xFF0E1420)
-    val CcTile = Color(18, 24, 38, 199)             // rgba(18,24,38,.78)
+    val Sheet = Color(14, 20, 32, 200)              // was solid #0E1420; now glass
+    val CcTile = Color(18, 24, 38, 130)             // was .78
     val Track = Color(255, 255, 255, 56)            // rgba(255,255,255,.22)
     val TrackFocused = Color(16, 22, 34, 51)        // rgba(16,22,34,.2)
     val Hairline = Color(255, 255, 255, 26)         // rgba(255,255,255,.1)

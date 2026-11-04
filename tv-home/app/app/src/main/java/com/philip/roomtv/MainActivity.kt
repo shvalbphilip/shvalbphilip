@@ -17,6 +17,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var tv: RoomTv
     private var okDownAt = 0L
     private var okHeld = false
+    private val sounds by lazy { UiSounds() }
+    private fun sound(play: UiSounds.() -> Unit) { if (tv.tb("uiSounds")) sounds.play() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,13 +53,17 @@ class MainActivity : ComponentActivity() {
             return true
         }
         if (keyCode == KeyEvent.KEYCODE_BACK && tv.screen == "home" && tv.pick == null && tv.sheet == null && !tv.moving) return true
+        when (keyCode) {
+            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> sound { tick() }
+            KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_DEL -> sound { back() }
+        }
         tv.onKey(name)
         return true
     }
 
     override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean {
         if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER) {
-            if (!okHeld) tv.onKey("Enter")
+            if (!okHeld) { sound { tap() }; tv.onKey("Enter") }
             return true
         }
         return keyName(keyCode) != null || super.onKeyUp(keyCode, event)
@@ -86,6 +92,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        sounds.release()
         super.onDestroy()
         scope.cancel()
     }

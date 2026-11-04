@@ -27,18 +27,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import com.philip.roomtv.RoomTv
-import com.philip.roomtv.SCENES
 
 /**
- * The slideshow. The three landscapes take turns, each one slowly growing a little (the Ken Burns drift from
+ * The slideshow. The 14 photos take turns, each one slowly growing a little (the Ken Burns drift from
  * nature.css), with the clock and weather at the bottom left and the monkey asleep on the right.
  */
 @Composable
 fun BoxScope.SaverScreen(s: RoomTv) {
     val t = rememberInfiniteTransition(label = "kb")
     val zoom by t.animateFloat(1f, 1.1f, infiniteRepeatable(tween(40_000, easing = LinearEasing), RepeatMode.Reverse), label = "zoom")
-    // The slow zoom belongs to real photos only; the illustrated scenes stay still, as in the design.
-    Scene(SCENES[s.slide % SCENES.size])
+    // The photos take turns from today's one, each with the slow zoom (a layer scale, so nothing is redrawn).
+    val shown = (photoOfDay() + s.slide) % PHOTOS.size
+    PhotoScene(shown, Modifier.fillMaxSize().graphicsLayer { scaleX = zoom; scaleY = zoom })
     // Each slide change fades up from black over 1.6 seconds.
     val veil = remember { Animatable(0f) }
     LaunchedEffect(s.slide) { veil.snapTo(1f); veil.animateTo(0f, tween(1600)) }
@@ -52,5 +52,5 @@ fun BoxScope.SaverScreen(s: RoomTv) {
         }
     }
     if (s.tb("saverBuddy")) Monkey(asleep = true, modifier = Modifier.align(Alignment.BottomEnd).padding(end = 96.dp, bottom = 110.dp).size(110.dp))
-    Txt("Illustrations for now. Real nature photos come later.", 22, weight = 500, color = Nt.Soft, modifier = Modifier.align(Alignment.BottomEnd).padding(end = 96.dp, bottom = 54.dp))
+    Txt("Photo: ${PHOTOS[shown].by} on Unsplash", 22, weight = 500, color = Nt.Soft, modifier = Modifier.align(Alignment.BottomEnd).padding(end = 96.dp, bottom = 54.dp))
 }

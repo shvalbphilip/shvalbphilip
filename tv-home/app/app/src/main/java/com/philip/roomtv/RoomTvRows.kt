@@ -10,12 +10,29 @@ data class CcItem(
 data class InfoGroup(val title: String, val items: List<Pair<String, String>>)
 data class InfoPage(val title: String, val sub: String, val groups: List<InfoGroup>, val acts: List<String>)
 
-private fun RoomTv.flip(label: String, key: String, note: String = "") = Row(label, note, toggle = tb(key), run = { flipTv(key) })
+// Settings that really change something today. Every other switch, choice and slider is saved in Room TV only,
+// so its row says so instead of pretending to work.
+private val REAL = setOf(
+    "volume", "brightness", "saver", "saverBuddy", "saverEvery", "saverInfo", "saverSleep",
+    "shelfOn", "claudeHome", "numKeys", "blue", "hdmi1", "uiSounds"
+)
+const val NOT_CONNECTED = "Not connected yet"
+const val NOT_CONNECTED_SAY = "That isn’t connected to the TV yet"
+
+private fun inertNote(key: String, note: String) = when {
+    key in REAL -> note
+    note.isEmpty() || note.startsWith("Opens the TV") -> NOT_CONNECTED
+    else -> "$note · $NOT_CONNECTED"
+}
+
+private fun RoomTv.flip(label: String, key: String, note: String = "") = Row(label, inertNote(key, note), toggle = tb(key), run = { flipTv(key) })
 private fun RoomTv.list(label: String, key: String, options: List<String>, note: String = "") =
-    Row(label, note, value = ts(key), run = { choose(label, key, options) })
+    Row(label, inertNote(key, note), value = ts(key), run = { choose(label, key, options) })
 private fun RoomTv.slide(label: String, key: String, note: String = "") =
-    Row(label, note, value = ti(key).toString(), slider = key, run = { nudge(key, if (ti(key) >= (RANGE[key] ?: 100)) -20 else 1) })
-private fun RoomTv.go(label: String, value: String, say: String, note: String = "") = Row(label, note, value, run = { tell(say) })
+    Row(label, inertNote(key, note), value = ti(key).toString(), slider = key, run = { nudge(key, if (ti(key) >= (RANGE[key] ?: 100)) -20 else 1) })
+private fun RoomTv.go(label: String, value: String, say: String, note: String = "") =
+    if (say.startsWith("Simulated")) Row(label, if (note.isEmpty()) NOT_CONNECTED else "$note · $NOT_CONNECTED", value, run = { tell(NOT_CONNECTED_SAY) })
+    else Row(label, note, value, run = { tell(say) })
 private fun RoomTv.page(label: String, value: String, say: String, action: String, note: String = "") =
     Row(label, note, value, run = { openPage(say, action) })
 private fun info(label: String, value: String, note: String = "") = Row(label, note, value)
@@ -62,7 +79,7 @@ fun RoomTv.controlItems(): List<CcItem> {
         CcItem("wifi", "Wi-Fi", if (tb("wifi")) ts("network") else "Off", "wifi", 1, 1, on = tb("wifi"), run = { flipTv("wifi") }),
         CcItem("bt", "Bluetooth", if (tb("bluetooth")) "On" else "Off", "bt", 2, 1, on = tb("bluetooth"), run = { flipTv("bluetooth") }),
         CcItem("send", "Send to TV", "Ready", "send", 1, 2, run = { openScreen("send") }),
-        CcItem("audio", "Audio only", "Screen off", "audio", 2, 2, run = { tell("Simulated: the screen goes dark and the sound keeps playing") }),
+        CcItem("audio", "Audio only", "Not connected", "audio", 2, 2, run = { tell(NOT_CONNECTED_SAY) }),
         CcItem("now", "Nothing playing", "Now playing needs a one-time permission", "audio", 3, 1, cs = 2, rs = 2, wide = true,
             run = { tell("Now playing appears after the one-time permission") }),
         CcItem("bright", "Brightness", "", "bright", 5, 1, rs = 3, slider = "brightness", run = {}),
@@ -102,7 +119,7 @@ fun RoomTv.controlMove(dx: Int, dy: Int) {
 
 fun RoomTv.rowsFor(id: String): List<Row> = when (id) {
     "home" -> listOf(
-        Row("Background", value = SCENE_NAMES.getValue(scene), run = { scene = SCENES[(SCENES.indexOf(scene) + 1) % 3]; save() }),
+        Row("Background", value = SCENE_NAMES.getValue(scene), run = { scene = SCENES[(SCENES.indexOf(scene) + 1) % SCENES.size]; save() }),
         Row("Clock", value = if (h24) "24-hour" else "12-hour", run = { h24 = !h24; save() }),
         Row("Show weather on Home", toggle = showWx, run = { showWx = !showWx; save() }),
         Row("Show Top Shelf", "The focused app’s name above the dock", toggle = tb("shelfOn"), run = { flipTv("shelfOn") }),
@@ -160,7 +177,8 @@ fun RoomTv.rowsFor(id: String): List<Row> = when (id) {
         slide("Balance", "balance"),
         flip("Clearer dialogue", "dialogue"),
         list("Sound output", "output", listOf("TV speakers", "Bluetooth", "Headphones", "Optical", "HDMI ARC")),
-        list("Digital audio", "digital", listOf("Auto", "PCM", "Dolby"))
+        list("Digital audio", "digital", listOf("Auto", "PCM", "Dolby")),
+        flip("Interface sounds", "uiSounds", "A soft tick as you move, a tap on OK")
     )
     "display" -> listOf(
         list("Resolution", "res", listOf("Auto", "4K", "1080p", "720p"), "Auto uses the best the TV supports"),
@@ -355,6 +373,6 @@ fun RoomTv.pressInfoAct(i: Int) {
         app != null && label == "Open" -> pressDock(id)
         app != null -> openAppDetails(app.pkg)
         label == "Wi-Fi settings" -> openPage("Opens the TV’s connection settings", Settings.ACTION_WIFI_SETTINGS)
-        else -> tell("Simulated: $label")
+        else -> tell(NOT_CONNECTED_SAY)
     }
 }

@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -41,14 +44,29 @@ import com.philip.roomtv.Row as RowItem
 /** The spring that focus uses everywhere: cubic-bezier(.3, 1.5, .6, 1). */
 val Spring = CubicBezierEasing(.3f, 1.5f, .6f, 1f)
 
+/**
+ * Every panel, card and button goes through here. Translucent ones get a glass finish: a soft sheen across the top,
+ * and a rim that catches light on the top-left edge and fades away round the bottom-right. Solid fills (the focus
+ * colour) stay solid. Real background blur is left out on purpose: this TV's graphics chip can't afford it.
+ */
 fun Modifier.surface(radius: Dp, color: Color, edge: Boolean = true): Modifier {
     val shape = RoundedCornerShape(radius)
-    return this.clip(shape).background(color, shape).let { if (edge) it.border(1.dp, Nt.Edge, shape) else it }
+    val glass = edge && color.alpha < 0.95f
+    val rim = Brush.linearGradient(
+        0f to Color.White.copy(alpha = 0.55f), 0.35f to Color.White.copy(alpha = 0.10f),
+        0.7f to Color.White.copy(alpha = 0.04f), 1f to Color.White.copy(alpha = 0.28f),
+        start = Offset.Zero, end = Offset(600f, 600f)
+    )
+    val sheen = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.03f), Color.Transparent))
+    // No clip here: rounded clipping on every tile was one of the costs on this TV. Shapes are drawn rounded instead.
+    return this.background(color, shape)
+        .let { if (glass) it.background(sheen, shape) else it }
+        .let { if (glass) it.border(1.5.dp, rim, shape) else if (edge) it.border(1.dp, Nt.Edge, shape) else it }
 }
 
 @Composable
 fun focusScale(on: Boolean, to: Float, ms: Int = 240): Float =
-    animateFloatAsState(if (on) to else 1f, tween(ms, easing = Spring), label = "scale").value
+    animateFloatAsState(if (on) to else 1f, spring(dampingRatio = 0.55f, stiffness = 420f), label = "scale").value
 
 @Composable
 fun focusColor(on: Boolean, off: Color, ms: Int = 160): Color =
@@ -119,7 +137,7 @@ fun SettingRow(row: RowItem, focused: Boolean, big: Boolean = false, pct: Int = 
     val ink = if (focused) Nt.OnFocus else Nt.Ink
     val soft = if (focused) Nt.OnFocus else Nt.Soft
     Row(
-        Modifier.fillMaxWidth().heightIn(min = if (big) 88.dp else 82.dp).clip(RoundedCornerShape(if (big) 20.dp else 18.dp)).background(bg)
+        Modifier.fillMaxWidth().scale(focusScale(focused, 1.015f)).heightIn(min = if (big) 88.dp else 82.dp).clip(RoundedCornerShape(if (big) 20.dp else 18.dp)).background(bg)
             .padding(horizontal = if (big) 28.dp else 26.dp, vertical = if (big) 12.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(24.dp)
