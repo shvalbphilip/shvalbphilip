@@ -12,7 +12,12 @@
 		2977375BDB88C499CE1E86E4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E8C7E737B2570D25537CC34 /* Assets.xcassets */; };
 		6250B19A3391CCF588B97101 /* SmokeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56684920164011D7B0E60BC7 /* SmokeUITests.swift */; };
 		6D5496F5D0F05CD978E81951 /* Tipa.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1693866D7957FBC2771B051 /* Tipa.storekit */; };
+		9A514DD6A0A4DED23391FA21 /* Tipa.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1693866D7957FBC2771B051 /* Tipa.storekit */; };
+		BF6323755C75C4A5069E8425 /* Lang.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224292801E2C12DD394FF166 /* Lang.swift */; };
+		C360055C3930CC7771301BBE /* QuickParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1656D22DB25860A975A99405 /* QuickParser.swift */; };
 		CAFDD827F6E141883D9F2B0A /* TipaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B07273EDE02D391EFD9586C /* TipaApp.swift */; };
+		CCCFA7E6349D596FDBCCB6BC /* BudgetEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14D0392A1A7306F22EA80D43 /* BudgetEngine.swift */; };
+		FC8069D8919E198D98E8946E /* Categories.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0229F9A6ED949E7C88B19DE8 /* Categories.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -33,7 +38,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0229F9A6ED949E7C88B19DE8 /* Categories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Categories.swift; sourceTree = "<group>"; };
+		14D0392A1A7306F22EA80D43 /* BudgetEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetEngine.swift; sourceTree = "<group>"; };
+		1656D22DB25860A975A99405 /* QuickParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickParser.swift; sourceTree = "<group>"; };
 		1E1F9D10424F1B5F4FE3B043 /* ShotHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotHelpers.swift; sourceTree = "<group>"; };
+		224292801E2C12DD394FF166 /* Lang.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lang.swift; sourceTree = "<group>"; };
 		2E8C7E737B2570D25537CC34 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4B07273EDE02D391EFD9586C /* TipaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipaApp.swift; sourceTree = "<group>"; };
 		56684920164011D7B0E60BC7 /* SmokeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeUITests.swift; sourceTree = "<group>"; };
@@ -62,6 +71,17 @@
 			path = TipaUITests;
 			sourceTree = "<group>";
 		};
+		5C7FBE2E0E3707DC233BF1E2 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				14D0392A1A7306F22EA80D43 /* BudgetEngine.swift */,
+				0229F9A6ED949E7C88B19DE8 /* Categories.swift */,
+				224292801E2C12DD394FF166 /* Lang.swift */,
+				1656D22DB25860A975A99405 /* QuickParser.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
 		875D4773358E377C2CDAF4D3 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -75,6 +95,7 @@
 			isa = PBXGroup;
 			children = (
 				C22F781F850F982FA28291DD /* App */,
+				5C7FBE2E0E3707DC233BF1E2 /* Core */,
 				875D4773358E377C2CDAF4D3 /* Resources */,
 			);
 			path = Tipa;
@@ -222,6 +243,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2977375BDB88C499CE1E86E4 /* Assets.xcassets in Resources */,
+				9A514DD6A0A4DED23391FA21 /* Tipa.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -232,6 +254,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CCCFA7E6349D596FDBCCB6BC /* BudgetEngine.swift in Sources */,
+				FC8069D8919E198D98E8946E /* Categories.swift in Sources */,
+				BF6323755C75C4A5069E8425 /* Lang.swift in Sources */,
+				C360055C3930CC7771301BBE /* QuickParser.swift in Sources */,
 				CAFDD827F6E141883D9F2B0A /* TipaApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
