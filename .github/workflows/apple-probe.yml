@@ -1,0 +1,28 @@
+name: apple-probe
+on:
+  push:
+    branches: ['claude/eight-hour-product-sprint-vmokws']
+    paths: ['.github/workflows/apple-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - name: probe
+        run: |
+          sw_vers
+          X=$(ls /Applications | grep -i xcode | tr '\n' ' ')
+          echo "::notice title=xcodes-${{ matrix.os }}::$X"
+          echo "::notice title=default-${{ matrix.os }}::$(xcodebuild -version | tr '\n' ' ') / $(sw_vers -productVersion) / $(sysctl -n hw.ncpu)cpu"
+          R=$(xcrun simctl list runtimes | grep -i ios | tr '\n' ';')
+          echo "::notice title=runtimes-${{ matrix.os }}::$R"
+          D=$(xcrun simctl list devices available | grep -E "iPhone 1[67]|iPhone Air" | head -12 | tr '\n' ';')
+          echo "::notice title=devices-${{ matrix.os }}::$D"
+          which xcodegen ffmpeg tuist swiftlint || true
+          echo "::notice title=tools-${{ matrix.os }}::$(which xcodegen ffmpeg 2>&1 | tr '\n' ' ')"
