@@ -1,0 +1,39 @@
+{
+  "identifier" : "7A1C0E55",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "39.90",
+      "familyShareable" : true,
+      "internalID" : "6700000001",
+      "localizations" : [
+        {
+          "description" : "Insights, What-if, export and unlimited planning. Pay once.",
+          "displayName" : "Tipa Pro",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "תובנות, מה־אם, ייצוא ותכנון ללא הגבלה. תשלום חד־פעמי.",
+          "displayName" : "טיפה Pro",
+          "locale" : "he"
+        }
+      ],
+      "productID" : "app.tipa.pro.lifetime",
+      "referenceName" : "Tipa Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_locale" : "he",
+    "_storefront" : "ISR"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
