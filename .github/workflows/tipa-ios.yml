@@ -1,0 +1,60 @@
+name: tipa-ios
+on:
+  push:
+    branches: ['claude/eight-hour-product-sprint-vmokws']
+    paths: ['Tipa/**', '.github/workflows/tipa-ios.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tipa-ios
+  cancel-in-progress: true
+jobs:
+  build-test:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Tipa
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          xcodebuild -version
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Tipa.xcodeproj -scheme Tipa \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|BUILD|\*\*" | sort -u | head -150 || true
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - name: Test
+        run: |
+          set -o pipefail
+          MODE=$(cat ci/mode 2>/dev/null || echo all)
+          EXTRA=""
+          if [ "$MODE" = "unit" ]; then EXTRA="-only-testing:TipaTests"; fi
+          xcodebuild test-without-building -project Tipa.xcodeproj -scheme Tipa \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' \
+            -derivedDataPath dd -resultBundlePath out.xcresult $EXTRA 2>&1 | tee test.log | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -300 || true
+      - name: Evidence
+        if: always()
+        run: |
+          mkdir -p shots_raw evidence/shots
+          xcrun xcresulttool export attachments --path out.xcresult --output-path shots_raw || true
+          python3 ci/collect.py shots_raw evidence/shots || true
+          ls evidence/shots | head -100
+          grep -E "Test Case .*(passed|failed)|Executed|\*\* TEST" test.log > evidence/test-summary.txt || true
+          xcodebuild -version > evidence/toolchain.txt; echo "iPhone 17 Pro, iOS 26.5 simulator" >> evidence/toolchain.txt
+      - name: Commit evidence
+        if: always()
+        run: |
+          git config user.name "tipa-ci"; git config user.email "ci@users.noreply.github.com"
+          git add -f evidence Tipa.xcodeproj || true
+          git commit -qm "CI evidence for ${GITHUB_SHA::7} [skip ci]" || exit 0
+          git pull --no-rebase --no-edit -q origin "$GITHUB_REF_NAME" || true
+          git push origin HEAD:"$GITHUB_REF_NAME" || true
+      - name: Verdict
+        run: grep -q "TEST SUCCEEDED" test.log
