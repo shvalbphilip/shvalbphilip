@@ -1,0 +1,557 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09FDBED6147D348D22B62F8E /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587B421C6B8FCDF287FBB8B9 /* SmokeTests.swift */; };
+		13AC0D9440CB366C73C98323 /* ShotHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1F9D10424F1B5F4FE3B043 /* ShotHelpers.swift */; };
+		2977375BDB88C499CE1E86E4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E8C7E737B2570D25537CC34 /* Assets.xcassets */; };
+		6250B19A3391CCF588B97101 /* SmokeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56684920164011D7B0E60BC7 /* SmokeUITests.swift */; };
+		6D5496F5D0F05CD978E81951 /* Tipa.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1693866D7957FBC2771B051 /* Tipa.storekit */; };
+		CAFDD827F6E141883D9F2B0A /* TipaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B07273EDE02D391EFD9586C /* TipaApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		ADF91422AEDE8E0A31CE6CAB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7CEE0E58796B15FAEE9A3FB9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 373B5BAE7E985DE4EF02B20D;
+			remoteInfo = Tipa;
+		};
+		CF9CE0501DC35FF49804CCE7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7CEE0E58796B15FAEE9A3FB9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 373B5BAE7E985DE4EF02B20D;
+			remoteInfo = Tipa;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1E1F9D10424F1B5F4FE3B043 /* ShotHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotHelpers.swift; sourceTree = "<group>"; };
+		2E8C7E737B2570D25537CC34 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4B07273EDE02D391EFD9586C /* TipaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipaApp.swift; sourceTree = "<group>"; };
+		56684920164011D7B0E60BC7 /* SmokeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeUITests.swift; sourceTree = "<group>"; };
+		587B421C6B8FCDF287FBB8B9 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+		B1693866D7957FBC2771B051 /* Tipa.storekit */ = {isa = PBXFileReference; path = Tipa.storekit; sourceTree = "<group>"; };
+		BED4F73911151430BC54E5AA /* TipaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TipaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BF31B4D12E5CCCBBB347CC78 /* Tipa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tipa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0CD8536CF0DCCAA8BAC4882 /* TipaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TipaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		4EF098E9BFBCEFABF8FCB853 /* TipaTests */ = {
+			isa = PBXGroup;
+			children = (
+				587B421C6B8FCDF287FBB8B9 /* SmokeTests.swift */,
+			);
+			path = TipaTests;
+			sourceTree = "<group>";
+		};
+		5C15E7AFD6D3A8E4472DF8FB /* TipaUITests */ = {
+			isa = PBXGroup;
+			children = (
+				1E1F9D10424F1B5F4FE3B043 /* ShotHelpers.swift */,
+				56684920164011D7B0E60BC7 /* SmokeUITests.swift */,
+			);
+			path = TipaUITests;
+			sourceTree = "<group>";
+		};
+		875D4773358E377C2CDAF4D3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2E8C7E737B2570D25537CC34 /* Assets.xcassets */,
+				B1693866D7957FBC2771B051 /* Tipa.storekit */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8E96A6BC6C4B7E0EBAEA29AA /* Tipa */ = {
+			isa = PBXGroup;
+			children = (
+				C22F781F850F982FA28291DD /* App */,
+				875D4773358E377C2CDAF4D3 /* Resources */,
+			);
+			path = Tipa;
+			sourceTree = "<group>";
+		};
+		A413FE92DC284E4E5FB1B600 = {
+			isa = PBXGroup;
+			children = (
+				8E96A6BC6C4B7E0EBAEA29AA /* Tipa */,
+				4EF098E9BFBCEFABF8FCB853 /* TipaTests */,
+				5C15E7AFD6D3A8E4472DF8FB /* TipaUITests */,
+				BD621E4DC09A1E21042A5F4D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BD621E4DC09A1E21042A5F4D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BF31B4D12E5CCCBBB347CC78 /* Tipa.app */,
+				BED4F73911151430BC54E5AA /* TipaTests.xctest */,
+				C0CD8536CF0DCCAA8BAC4882 /* TipaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C22F781F850F982FA28291DD /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4B07273EDE02D391EFD9586C /* TipaApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		373B5BAE7E985DE4EF02B20D /* Tipa */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 905FEF82A63C3E095F9E472E /* Build configuration list for PBXNativeTarget "Tipa" */;
+			buildPhases = (
+				327D2216FAE57797903A226F /* Sources */,
+				3A229841FC60E2A93A2FE33C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Tipa;
+			packageProductDependencies = (
+			);
+			productName = Tipa;
+			productReference = BF31B4D12E5CCCBBB347CC78 /* Tipa.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7006E4437D75C1C64DEF5B9F /* TipaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3CDEE5AB5C36C186314B7462 /* Build configuration list for PBXNativeTarget "TipaUITests" */;
+			buildPhases = (
+				57ED171E6243ABF800679278 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8720CB2E4E9385120E22D3BC /* PBXTargetDependency */,
+			);
+			name = TipaUITests;
+			packageProductDependencies = (
+			);
+			productName = TipaUITests;
+			productReference = C0CD8536CF0DCCAA8BAC4882 /* TipaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DC813756F46088460C917FAE /* TipaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C82FF3A2E195C8FC4CDCFD5C /* Build configuration list for PBXNativeTarget "TipaTests" */;
+			buildPhases = (
+				C2377A32A04DAD0E3B6D1E08 /* Sources */,
+				0BA9BAA65690522A1246D4B6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7C7F1FAB80BAF021585ED53C /* PBXTargetDependency */,
+			);
+			name = TipaTests;
+			packageProductDependencies = (
+			);
+			productName = TipaTests;
+			productReference = BED4F73911151430BC54E5AA /* TipaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7CEE0E58796B15FAEE9A3FB9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					373B5BAE7E985DE4EF02B20D = {
+						DevelopmentTeam = "";
+					};
+					7006E4437D75C1C64DEF5B9F = {
+						DevelopmentTeam = "";
+						TestTargetID = 373B5BAE7E985DE4EF02B20D;
+					};
+					DC813756F46088460C917FAE = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 241A87BCF709A05A97DB81CA /* Build configuration list for PBXProject "Tipa" */;
+			developmentRegion = he;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				he,
+			);
+			mainGroup = A413FE92DC284E4E5FB1B600;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BD621E4DC09A1E21042A5F4D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				373B5BAE7E985DE4EF02B20D /* Tipa */,
+				DC813756F46088460C917FAE /* TipaTests */,
+				7006E4437D75C1C64DEF5B9F /* TipaUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0BA9BAA65690522A1246D4B6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D5496F5D0F05CD978E81951 /* Tipa.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3A229841FC60E2A93A2FE33C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2977375BDB88C499CE1E86E4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		327D2216FAE57797903A226F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CAFDD827F6E141883D9F2B0A /* TipaApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		57ED171E6243ABF800679278 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				13AC0D9440CB366C73C98323 /* ShotHelpers.swift in Sources */,
+				6250B19A3391CCF588B97101 /* SmokeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C2377A32A04DAD0E3B6D1E08 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09FDBED6147D348D22B62F8E /* SmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7C7F1FAB80BAF021585ED53C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 373B5BAE7E985DE4EF02B20D /* Tipa */;
+			targetProxy = CF9CE0501DC35FF49804CCE7 /* PBXContainerItemProxy */;
+		};
+		8720CB2E4E9385120E22D3BC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 373B5BAE7E985DE4EF02B20D /* Tipa */;
+			targetProxy = ADF91422AEDE8E0A31CE6CAB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0583FEFEBA2234CCB882A42A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "טיפה";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Tipa uses Face ID to keep your budget private.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.tipa.Tipa;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2D4433EEC3727FA265788F11 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.tipa.TipaUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tipa;
+			};
+			name = Debug;
+		};
+		63BE9E44EFEFA143F982AB38 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "טיפה";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Tipa uses Face ID to keep your budget private.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.tipa.Tipa;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8646FDD1197FDA26B4B0E7D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		905FC27D3A5CC472D90ED592 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A0FB7AC8099F945F8A242724 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.tipa.TipaTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tipa.app/Tipa";
+			};
+			name = Release;
+		};
+		AB53144DB459779683E20AFD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.tipa.TipaTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tipa.app/Tipa";
+			};
+			name = Debug;
+		};
+		F5EFB6CC13C02CFD3D05E3BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.tipa.TipaUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Tipa;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		241A87BCF709A05A97DB81CA /* Build configuration list for PBXProject "Tipa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8646FDD1197FDA26B4B0E7D1 /* Debug */,
+				905FC27D3A5CC472D90ED592 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3CDEE5AB5C36C186314B7462 /* Build configuration list for PBXNativeTarget "TipaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2D4433EEC3727FA265788F11 /* Debug */,
+				F5EFB6CC13C02CFD3D05E3BB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		905FEF82A63C3E095F9E472E /* Build configuration list for PBXNativeTarget "Tipa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63BE9E44EFEFA143F982AB38 /* Debug */,
+				0583FEFEBA2234CCB882A42A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C82FF3A2E195C8FC4CDCFD5C /* Build configuration list for PBXNativeTarget "TipaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB53144DB459779683E20AFD /* Debug */,
+				A0FB7AC8099F945F8A242724 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7CEE0E58796B15FAEE9A3FB9 /* Project object */;
+}
