@@ -1,0 +1,143 @@
+import XCTest
+import SwiftData
+@testable import Tipa
+
+@MainActor
+final class DataTests: XCTestCase {
+    private func freshSettings() -> AppSettings {
+        let suite = "tipa.tests.\(UUID().uuidString)"
+        return AppSettings(defaults: UserDefaults(suiteName: suite)!)
+    }
+    private func d(_ y: Int, _ m: Int, _ day: Int, _ h: Int = 12) -> Date {
+        Calendar.app.date(from: DateComponents(year: y, month: m, day: day, hour: h))!
+    }
+
+    override func setUp() { AppClock.fixed = d(2026, 12, 10, 18); Lang.current = "he" }
+    override func tearDown() { AppClock.fixed = nil }
+
+    func testPersistAndFetchExpense() throws {
+        let c = Persistence.make(inMemory: true)
+        let ctx = c.mainContext
+        ctx.insert(Expense(amount: 14, title: "קפה", categoryID: "eatout", date: AppClock.now))
+        try ctx.save()
+        let all = try ctx.fetch(FetchDescriptor<Expense>())
+        XCTAssertEqual(all.count, 1)
+        XCTAssertEqual(all[0].amount, 14)
+        XCTAssertTrue(all[0].isCounted)
+    }
+
+    func testHoldsAreNotCountedUntilCharged() throws {
+        let c = Persistence.make(inMemory: true)
+        let ctx = c.mainContext
+        let s = freshSettings(); s.cycleBudget = 3100; s.paydayDay = 1
+        let hold = Expense(amount: 52.5, title: "פיקדון", categoryID: "transit", date: AppClock.now, holdRaw: 1)
+        ctx.insert(hold)
+        var snap = BudgetMath.snapshot(expenses: try ctx.fetch(FetchDescriptor<Expense>()), charges: [], settings: s)
+        XCTAssertEqual(snap.spentToday, 0)
+        hold.holdRaw = 0
+        snap = BudgetMath.snapshot(expenses: try ctx.fetch(FetchDescriptor<Expense>()), charges: [], settings: s)
+        XCTAssertEqual(snap.spentToday, 52.5)
+        hold.holdRaw = 2
+        snap = BudgetMath.snapshot(expenses: try ctx.fetch(FetchDescriptor<Expense>()), charges: [], settings: s)
+        XCTAssertEqual(snap.spentToday, 0)
+    }
+
+    func testReservedOnlyCountsActiveIncludedCharges() {
+        let a = FixedCharge(name: "A", amount: 20, billingDay: 1)
+        let b = FixedCharge(name: "B", amount: 30, billingDay: 1); b.isActive = false
+        let c = FixedCharge(name: "C", amount: 50, billingDay: 1, includeInBudget: false)
+        XCTAssertEqual(BudgetMath.reserved([a, b, c]), 20)
+    }
+
+    func testDemoSeedProducesUsableState() throws {
+        let c = Persistence.make(inMemory: true)
+        let s = freshSettings()
+        DemoData.seed(c.mainContext, settings: s)
+        let expenses = try c.mainContext.fetch(FetchDescriptor<Expense>())
+        XCTAssertGreaterThan(expenses.count, 10)
+        XCTAssertEqual(expenses.filter(\.isPendingHold).count, 2)
+        XCTAssertEqual(try c.mainContext.fetch(FetchDescriptor<FixedCharge>()).count, 3)
+        let snap = BudgetMath.snapshot(expenses: expenses, charges: try c.mainContext.fetch(FetchDescriptor<FixedCharge>()), settings: s)
+        XCTAssertEqual(snap.spentToday, 79, accuracy: 0.001)   // 14 + 46 + 19
+        XCTAssertGreaterThan(snap.todayAllowance, 0)
+    }
+
+    func testBackupRoundTrip() throws {
+        let c1 = Persistence.make(inMemory: true)
+        let s1 = freshSettings()
+        DemoData.seed(c1.mainContext, settings: s1)
+        let data = try DataPort.encode(try DataPort.makeBackup(c1.mainContext, settings: s1))
+
+        let c2 = Persistence.make(inMemory: true)
+        let s2 = freshSettings()
+        let restored = DataPort.restore(try DataPort.decode(data), into: c2.mainContext, settings: s2)
+        XCTAssertEqual(restored, try c1.mainContext.fetch(FetchDescriptor<Expense>()).count)
+        XCTAssertEqual(s2.cycleBudget, 4425)
+        XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<Debt>()).first?.balance, 35607)
+        XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<Goal>()).count, 2)
+        XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<WishItem>()).filter { $0.stateRaw == 2 }.count, 1)
+    }
+
+    func testCorruptBackupIsRejected() {
+        XCTAssertThrowsError(try DataPort.decode(Data("not json".utf8)))
+    }
+
+    func testCSVEscapingAndOrder() {
+        let csv = DataPort.csv([(d(2026, 12, 2), 14.5, "קפה, גדול", "אוכל", "counted", "אמר \"שלום\""),
+                                (d(2026, 12, 1), 20, "Bird", "rides", "hold-pending", "")])
+        let lines = csv.split(separator: "\n").map(String.init)
+        XCTAssertEqual(lines[0], "date,amount,title,category,status,note")
+        XCTAssertEqual(lines[1], "2026-12-01,20,Bird,rides,hold-pending,")
+        XCTAssertEqual(lines[2], "2026-12-02,14.50,\"קפה, גדול\",אוכל,counted,\"אמר \"\"שלום\"\"\"")
+    }
+
+    func testLearningOnlyStoresDisagreements() {
+        let s = freshSettings()
+        s.learn(title: "Joker", categoryID: "groceries")
+        XCTAssertEqual(s.learned["joker"], "groceries")
+        s.learn(title: "קפה", categoryID: "eatout")          // same as keyword table → nothing stored
+        XCTAssertNil(s.learned["קפה"])
+        XCTAssertEqual(QuickParser.parse("joker 14", learned: s.learned).categoryID, "groceries")
+    }
+
+    func testSettingsPersistAcrossInstances() {
+        let suite = "tipa.tests.\(UUID().uuidString)"
+        let a = AppSettings(defaults: UserDefaults(suiteName: suite)!)
+        a.cycleBudget = 5123; a.paydayDay = 10; a.language = "en"; a.closeDay(d(2026, 12, 9))
+        let b = AppSettings(defaults: UserDefaults(suiteName: suite)!)
+        XCTAssertEqual(b.cycleBudget, 5123)
+        XCTAssertEqual(b.paydayDay, 10)
+        XCTAssertEqual(b.language, "en")
+        XCTAssertEqual(b.closedDays, ["2026-12-09"])
+        Lang.current = "he"
+    }
+
+    func testReminderPlan() {
+        let now = AppClock.now
+        let notes = Reminders.plan(reminderOn: true, hour: 19, minute: 0,
+                                   charges: [("a", "Adobe", 89, now.addingDays(10), true),
+                                             ("b", "Old", 10, now.addingDays(10), false),
+                                             ("c", "Soon", 10, now.addingDays(1), true),
+                                             ("d", "Past", 10, now.addingDays(-2), true)],
+                                   wishes: [("w1", "אוזניות", 349, now.addingTimeInterval(3600), true),
+                                            ("w2", "ג׳קט", 280, now.addingTimeInterval(3600), false)],
+                                   now: now)
+        XCTAssertEqual(notes.map(\.id), ["daily", "cancel-a", "cancel-c", "wish-w1"])
+        XCTAssertEqual(notes[0].when, .daily(hour: 19, minute: 0))
+        if case .at(let fire) = notes[1].when {
+            XCTAssertEqual(fire.dayKey, now.addingDays(7).dayKey)   // 3 days before the deadline
+        } else { XCTFail() }
+        if case .at(let fire) = notes[2].when {
+            XCTAssertEqual(fire.dayKey, now.addingDays(1).dayKey)   // heads-up already passed → fire on the day
+        } else { XCTFail() }
+        XCTAssertTrue(Reminders.plan(reminderOn: false, hour: 19, minute: 0, charges: [], wishes: [], now: now).isEmpty)
+    }
+
+    func testMoodAndReaction() {
+        let snap = BudgetEngine.snapshot(now: d(2026, 12, 1, 18), budget: 3100, reserved: 0, payday: 1, spends: [])
+        XCTAssertNil(Mood.reaction(amount: 20, snapshot: snap))
+        XCTAssertNotNil(Mood.reaction(amount: 90, snapshot: snap))
+        XCTAssertNotNil(Mood.reaction(amount: 200, snapshot: snap))
+        XCTAssertFalse(Mood.line(snap).isEmpty)
+    }
+}

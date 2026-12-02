@@ -14,6 +14,7 @@ struct RootView: View {
         .preferredColorScheme(settings.colorScheme)
         .tint(Theme.accent)
         .id(settings.language)   // rebuild everything when the language flips
+        .modifier(LockGate())
         .animation(.smooth(duration: 0.5), value: settings.onboarded)
     }
 }
@@ -40,6 +41,7 @@ struct MainTabs: View {
         .sheet(isPresented: $router.showPaywall) { PaywallView().withAppEnvironment(settings) }
         .sheet(isPresented: $router.showWhatIf) { WhatIfView().withAppEnvironment(settings) }
         .overlay(alignment: .top) { ToastView() }
+        .modifier(ReminderSync())
         .sensoryFeedback(trigger: router.dripTick) { _, _ in settings.hapticsOn ? .impact(weight: .medium) : nil }
         .sensoryFeedback(trigger: router.tab) { _, _ in settings.hapticsOn ? .selection : nil }
     }
@@ -119,4 +121,23 @@ func deleteExpense(_ e: Expense, ctx: ModelContext, router: AppRouter) {
     ctx.delete(e)
     try? ctx.save()
     withAnimation(.snappy) { router.undo = u }
+}
+
+/// Re-plans local notifications whenever the things they depend on change.
+struct ReminderSync: ViewModifier {
+    @EnvironmentObject private var settings: AppSettings
+    @Query private var charges: [FixedCharge]
+    @Query private var wishes: [WishItem]
+
+    private var signature: String {
+        charges.map { "\($0.uid)|\($0.isActive)|\($0.cancelBy?.timeIntervalSince1970 ?? 0)" }.joined(separator: ",")
+            + "#" + wishes.map { "\($0.uid)|\($0.stateRaw)" }.joined(separator: ",")
+    }
+
+    func body(content: Content) -> some View {
+        content.task(id: signature) {
+            guard !ProcessInfo.processInfo.arguments.contains("-uiTest") else { return }
+            await Reminders.sync(settings: settings, charges: charges, wishes: wishes)
+        }
+    }
 }
