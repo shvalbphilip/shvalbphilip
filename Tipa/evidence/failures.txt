@@ -1,4 +1,0 @@
-Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
-TipaTests/StoreTests.swift:27: error: -[TipaTests.StoreTests testPurchaseUnlocksProAltConfig] : failed - [TipaAlt] product did not load: no product returned
-TipaTests/StoreTests.swift:27: error: -[TipaTests.StoreTests testPurchaseUnlocksPro] : failed - [Tipa] product did not load: no product returned
-TipaUITests/SmokeUITests.swift:376: error: -[TipaUITests.FlowUITests test16ImportPastedRows] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: StaticText, {{34.0, 230.0}, {192.0, 33.7}}, identifier: 'importText', label: '2026-12-09, פלאפל, 32
