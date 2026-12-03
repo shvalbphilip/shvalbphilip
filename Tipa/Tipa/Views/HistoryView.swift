@@ -74,7 +74,7 @@ struct HistoryView: View {
                                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                             Button(role: .destructive) { deleteExpense(e, ctx: ctx, router: router) } label: {
                                                 Label(T("מחיקה", "Delete"), systemImage: "trash")
-                                            }
+                                            }.tint(.red)
                                         }
                                         .swipeActions(edge: .leading, allowsFullSwipe: false) {
                                             if e.isPendingHold {

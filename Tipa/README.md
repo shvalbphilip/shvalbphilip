@@ -20,18 +20,27 @@ open Tipa.xcodeproj        # הפרויקט נוצר ונשמר על ידי ה-C
 xcodebuild test -project Tipa.xcodeproj -scheme Tipa \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' CODE_SIGNING_ALLOWED=NO
 ```
-- `TipaTests` — מנוע התקציב, פרסר הטקסט, שמירה, גיבוי/שחזור, תזכורות, ורכישת StoreKit מול קובץ בדיקה מקומי.
-- `TipaUITests` — זרימות מלאות דרך הממשק בסימולטור, כולל צילומי מסך.
-- תוצאות הריצה האחרונה: [`evidence/test-summary.txt`](evidence/test-summary.txt) · צילומי מסך: [`evidence/shots`](evidence/shots).
+- `TipaTests` — מנוע התקציב, פרסר הטקסט, שמירה, גיבוי/שחזור, ייבוא CSV, מצב טיול, תזכורות.
+- `TipaUITests` — 17 זרימות מלאות דרך הממשק בסימולטור (כולל צילומי מסך) וסיור הדגמה מוקלט.
+- ה-CI (`.github/workflows/tipa-ios.yml`) מריץ הכול ב-4 עבודות מקבילות על `macos-26` ושומר ראיות ב-`evidence/`:
+  [`test-summary.txt`](evidence/test-summary.txt) · [`shots/`](evidence/shots) · [`demo.mp4`](evidence/demo.mp4) · [`motion/`](evidence/motion) (פריימים מהאנימציות).
+- סטטוס כל פיצ'ר והבדיקה שמוכיחה אותו: [`docs/features.json`](docs/features.json).
+
+### מגבלות ידועות
+- **רכישת Pro לא אומתה.** קוד StoreKit 2 קיים ובדיקת היחידה כתובה, אבל קטלוג הבדיקה המקומי לא נטען בסימולטור של ה-CI, ולכן הבדיקה מדווחת "skipped". יש לאמת ב-Xcode מקומי (הסכמה כבר מפנה ל-`Tipa.storekit`) לפני כל טענה על רכישה עובדת.
+- לא הורץ על מכשיר פיזי. התראות, Siri/קיצורים ונעילת Face ID לא נבדקו מקצה לקצה.
+- האפליקציה לא הוגשה ל-App Store; אין חשבון מפתח מחובר.
 
 ## מבנה
 | נתיב | תוכן |
 |---|---|
-| `Tipa/Core` | `BudgetEngine` (חישוב מחזור ויום), `QuickParser` (טקסט חופשי → הוצאה), קטגוריות, תזכורות, ייצוא |
+| `Tipa/Core` | `BudgetEngine` (חישוב מחזור ויום), `QuickParser` (טקסט חופשי → הוצאה, כולל מטבע זר), קטגוריות, תזכורות, ייצוא וייבוא CSV |
 | `Tipa/Models` | מודלי SwiftData, הגדרות, StoreKit 2, נתוני הדגמה |
 | `Tipa/Views` | המסכים: היום, יומן, תובנות, תכנון, מה-אם, הגדרות, Pro, אונבורדינג |
 | `Tipa/App` | כניסה לאפליקציה, ניתוב, App Intents (Siri / קיצורים) |
-| `docs` | נימוק הבחירה, תוכנית מסחרית, פרטיות, רשימת פיצ'רים |
+| `docs` | נימוק הבחירה, תוכנית מסחרית, טיוטת דף App Store, פרטיות, רשימת פיצ'רים |
+| `site` | דף נחיתה (תבנית + סקריפט שמטמיע את צילומי המסך) |
+| `ci` | סקריפטי ההרצה של ה-CI |
 
 ## הערות תכנון
 - **דו-לשוני בקוד:** כל מחרוזת נכתבת פעם אחת בעברית ובאנגלית (`T("…", "…")`), כך שאין מחרוזות לא מתורגמות ואפשר להחליף שפה מתוך ההגדרות. המחיר: לא משתמשים ב-String Catalog של Xcode.
