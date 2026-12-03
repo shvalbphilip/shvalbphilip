@@ -39,17 +39,17 @@ struct ImportSheet: View {
                         .font(.system(.footnote, design: .monospaced))
                         .frame(minHeight: 130)
                         .scrollContentBackground(.hidden)
+                        .accessibilityIdentifier("importText")
                         .padding(10)
                         .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         .overlay(alignment: .topLeading) {
                             if text.isEmpty {
                                 Text("2026-12-09, פלאפל, 32\n2026-12-08, סופר, 148.90")
                                     .font(.system(.footnote, design: .monospaced)).foregroundStyle(Theme.subtle.opacity(0.6))
-                                    .padding(18).allowsHitTesting(false)
+                                    .padding(18).allowsHitTesting(false).accessibilityHidden(true)
                             }
                         }
                         .environment(\.layoutDirection, .leftToRight)
-                        .accessibilityIdentifier("importText")
 
                     HStack(spacing: 10) {
                         PasteButton(payloadType: String.self) { strings in text = strings.joined(separator: "\n") }

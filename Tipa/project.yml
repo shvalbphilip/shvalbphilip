@@ -39,9 +39,6 @@ targets:
       - path: Tipa/Resources/Tipa.storekit
         buildPhase: resources
         optional: true
-      - path: Tipa/Resources/TipaAlt.storekit
-        buildPhase: resources
-        optional: true
     dependencies:
       - target: Tipa
     settings:

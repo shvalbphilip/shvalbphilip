@@ -369,7 +369,7 @@ final class FlowUITests: XCTestCase {
         reveal(app, open)
         waitFor(open)
         open.tap()
-        let editor = el(app, "importText")
+        let editor = app.textViews["importText"]
         waitFor(editor)
         editor.tap()
         if app.buttons["Continue"].waitForExistence(timeout: 1) { app.buttons["Continue"].tap() }
