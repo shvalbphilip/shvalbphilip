@@ -110,7 +110,9 @@ struct ExpenseRow: View {
                 Text(expense.displayTitle).font(.body.weight(.medium)).lineLimit(1)
                 HStack(spacing: 6) {
                     Text(showDate ? expense.date.formattedShort() : expense.category.name)
-                    if expense.isPendingHold {
+                    if expense.isIncome {
+                        Label(T("כסף שנכנס", "Money in"), systemImage: "arrow.down.circle").foregroundStyle(Theme.good)
+                    } else if expense.isPendingHold {
                         Label(T("פיקדון ממתין", "Pending hold"), systemImage: "hourglass").foregroundStyle(Theme.warn)
                     } else if expense.isReleasedHold {
                         Label(T("שוחרר", "Released"), systemImage: "checkmark.circle").foregroundStyle(Theme.good)
@@ -119,10 +121,10 @@ struct ExpenseRow: View {
                 .font(.caption).foregroundStyle(Theme.subtle).labelStyle(.titleAndIcon)
             }
             Spacer(minLength: 8)
-            Text(Money.string(expense.amount, decimals: true))
+            Text((expense.isIncome ? "+" : "") + Money.string(expense.amount, decimals: true))
                 .rounded(.body, .semibold)
                 .strikethrough(expense.isReleasedHold)
-                .foregroundStyle(expense.isCounted ? Color.primary : Theme.subtle)
+                .foregroundStyle(expense.isIncome ? Theme.good : (expense.isCounted ? Color.primary : Theme.subtle))
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)

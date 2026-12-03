@@ -16,7 +16,7 @@ struct CycleWrapView: View {
         let spends = BudgetMath.spends(expenses)
         let cats = BudgetEngine.categoryTotals(cycle: cycle, spends: spends)
         let total = cats.reduce(0) { $0 + $1.total }
-        let spendable = max(0, settings.cycleBudget - BudgetMath.reserved(charges))
+        let spendable = BudgetMath.spendable(settings: settings, charges: charges, expenses: expenses, cycle: cycle)
         let left = spendable - total
         let days = BudgetEngine.dailyTotals(cycle: cycle, spends: spends)
         let noSpend = days.filter { $0.total == 0 }.count

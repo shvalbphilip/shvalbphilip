@@ -131,6 +131,13 @@ final class ParserTests: XCTestCase {
         XCTAssertEqual(p.categoryID, "eatout")
         XCTAssertEqual(p.dayOffset, 0)
     }
+    func testLeadingPlusMeansMoneyIn() {
+        let p = QuickParser.parse("+200 החזר")
+        XCTAssertTrue(p.isIncome)
+        XCTAssertEqual(p.amount, 200)
+        XCTAssertEqual(p.title, "החזר")
+        XCTAssertFalse(QuickParser.parse("קפה 14").isIncome)
+    }
     func testAmountFirstAndDecimal() {
         let p = QuickParser.parse("22.8 Lime")
         XCTAssertEqual(p.amount, 22.8)

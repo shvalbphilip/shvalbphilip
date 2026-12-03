@@ -324,4 +324,19 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["מחזור קודם"].exists)
         shot("96-insights-previous-cycle")
     }
+
+    func test15MoneyInRaisesToday() {
+        let app = launch(["-seedDemo", "-pro"])
+        waitFor(app.buttons["quickAdd"], 30)
+        XCTAssertTrue(dropLabel(app).contains("76"), "demo starts at 76, got \(dropLabel(app))")
+        app.buttons["quickAdd"].tap()
+        typeExpense(app, "+220 refund")
+        sleep(1)
+        shot("97-money-in-sheet")
+        app.buttons["saveExpense"].tap()
+        sleep(3)
+        // 220 spread over the 22 days left = +10 a day.
+        XCTAssertTrue(dropLabel(app).contains("86"), "expected 86 after money in, got \(dropLabel(app))")
+        shot("98-today-after-money-in")
+    }
 }

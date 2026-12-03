@@ -23,7 +23,7 @@ struct WhatIfView: View {
     private var after: CycleSnapshot {
         var spends = BudgetMath.spends(expenses)
         if amount > 0 { spends.append(SpendPoint(amount: amount, date: AppClock.now)) }
-        return BudgetEngine.snapshot(now: AppClock.now, budget: settings.cycleBudget, reserved: BudgetMath.reserved(charges),
+        return BudgetEngine.snapshot(now: AppClock.now, budget: BudgetMath.budget(settings: settings, expenses: expenses), reserved: BudgetMath.reserved(charges),
                                      payday: settings.paydayDay, spends: spends)
     }
     private var freeUsesLeft: Int { max(0, 3 - wishes.count) }
