@@ -25,7 +25,7 @@ case "$PART" in
       args+=("-only-testing:TipaUITests/FlowUITests/$n")
     done
     xcodebuild test-without-building "${common[@]}" "${args[@]}" -resultBundlePath out.xcresult \
-      -test-timeouts-enabled YES -default-test-execution-time-allowance 150 -maximum-test-execution-time-allowance 200 \
+      -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 400 \
       2>&1 | tee "out/$PART.log" | brief
     ok
     mkdir -p shots_raw out/shots

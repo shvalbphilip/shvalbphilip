@@ -54,7 +54,12 @@ struct TipaApp: App {
                 .environmentObject(store)
                 .environmentObject(router)
                 .modelContainer(Persistence.shared)
-                .task { store.start() }
+                // Under unit tests the store must stay untouched until the test installs its StoreKit test session;
+                // an earlier request binds this process to the real App Store and the session's products never appear.
+                .task {
+                    let hostedByTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil || NSClassFromString("XCTestCase") != nil
+                    if !hostedByTests { store.start() }
+                }
         }
     }
 }

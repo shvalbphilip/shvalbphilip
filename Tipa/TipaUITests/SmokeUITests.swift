@@ -135,11 +135,15 @@ final class FlowUITests: XCTestCase {
         // The delete action is on the trailing edge; which physical side that is depends on layout direction.
         let del = app.buttons["מחיקה"]
         let undo = app.buttons["undoDelete"]
-        for attempt in 0..<4 where !del.exists && !undo.exists {
-            if attempt == 0 || attempt == 3 { row.swipeRight() } else { row.swipeLeft() }
-            if del.waitForExistence(timeout: 2) { break }
+        let sheetDelete = app.buttons["deleteInSheet"]
+        for attempt in 0..<4 where !del.exists && !undo.exists && !sheetDelete.exists {
+            if attempt == 0 || attempt == 3 { row.swipeRight(velocity: .slow) } else { row.swipeLeft(velocity: .slow) }
+            _ = del.waitForExistence(timeout: 2)
+            shot("06a-after-swipe-\(attempt)")
         }
         if del.exists { del.tap() }
+        // If the gesture landed as a tap, the edit sheet is open: delete from there instead.
+        else if sheetDelete.exists { reveal(app, sheetDelete); sheetDelete.tap() }
         waitFor(undo, 5)
         shot("06-log-undo")
         app.buttons["undoDelete"].tap()

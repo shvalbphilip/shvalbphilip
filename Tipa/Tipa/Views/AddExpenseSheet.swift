@@ -139,6 +139,7 @@ struct AddExpenseSheet: View {
                             Label(T("מחיקת ההוצאה", "Delete expense"), systemImage: "trash").frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered).controlSize(.large)
+                        .accessibilityIdentifier("deleteInSheet")
                     }
                 }
                 .padding(16)
