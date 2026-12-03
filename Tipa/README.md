@@ -23,11 +23,11 @@ xcodebuild test -project Tipa.xcodeproj -scheme Tipa \
 - `TipaTests` — מנוע התקציב, פרסר הטקסט, שמירה, גיבוי/שחזור, ייבוא CSV, מצב טיול, תזכורות.
 - `TipaUITests` — 17 זרימות מלאות דרך הממשק בסימולטור (כולל צילומי מסך) וסיור הדגמה מוקלט.
 - ה-CI (`.github/workflows/tipa-ios.yml`) מריץ הכול ב-4 עבודות מקבילות על `macos-26` ושומר ראיות ב-`evidence/`:
-  [`test-summary.txt`](evidence/test-summary.txt) · [`shots/`](evidence/shots) · [`demo.mp4`](evidence/demo.mp4) · [`motion/`](evidence/motion) (פריימים מהאנימציות).
+  [`test-summary.txt`](evidence/test-summary.txt) · [`shots/`](evidence/shots) · [`demo.mp4`](evidence/demo.mp4) · [`motion/`](evidence/motion) (פריימים מהאנימציות) · [`reduce-motion.txt`](evidence/reduce-motion.txt) · [`storekit.txt`](evidence/storekit.txt).
 - סטטוס כל פיצ'ר והבדיקה שמוכיחה אותו: [`docs/features.json`](docs/features.json).
 
 ### מגבלות ידועות
-- **רכישת Pro לא אומתה.** קוד StoreKit 2 קיים ובדיקת היחידה כתובה, אבל קטלוג הבדיקה המקומי לא נטען בסימולטור של ה-CI, ולכן הבדיקה מדווחת "skipped". יש לאמת ב-Xcode מקומי (הסכמה כבר מפנה ל-`Tipa.storekit`) לפני כל טענה על רכישה עובדת.
+- **רכישת Pro** נבדקה מול קטלוג StoreKit מקומי בסימולטור iOS 26.2 (עברה: רכישה, שמירה אחרי הפעלה מחדש, ביטול). בסימולטור iOS 26.5 אותה בדיקה מדווחת "skipped" כי StoreKit Test לא נטען שם מ-xcodebuild (תקלה מוכרת). אין מוצר אמיתי ב-App Store Connect, ולכן לא בוצעה רכישת sandbox מול Apple.
 - לא הורץ על מכשיר פיזי. התראות, Siri/קיצורים ונעילת Face ID לא נבדקו מקצה לקצה.
 - האפליקציה לא הוגשה ל-App Store; אין חשבון מפתח מחובר.
 

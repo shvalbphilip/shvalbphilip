@@ -132,7 +132,7 @@
       "id": "dark-dynamic-type",
       "tier": "value",
       "outcome": "Dark mode and large accessibility text sizes",
-      "check": "FlowUITests.test10/test11 screenshots",
+      "check": "FlowUITests.test10/test11 screenshots + Reduce Motion probe (evidence/reduce-motion.txt)",
       "passes": true
     },
     {
@@ -153,9 +153,9 @@
       "id": "pro-purchase",
       "tier": "ambitious",
       "outcome": "One-time StoreKit 2 unlock with restore; free tier gates",
-      "check": "StoreTests.testPurchaseUnlocksPro + FlowUITests.test09",
-      "passes": false,
-      "limitation": "Purchase code path exists (StoreKit 2) and the paywall gate is UI-tested, but the sandbox purchase itself could NOT be verified: StoreKit test products never loaded on the CI simulator"
+      "check": "StoreTests.testPurchaseUnlocksPro on the iOS 26.2 simulator (evidence/storekit.txt) + FlowUITests.test09 paywall gate",
+      "passes": true,
+      "limitation": "Local StoreKit test catalogue only (no App Store Connect product exists). On the iOS 26.5 simulator the same test is skipped: StoreKit Test does not load products there from the xcodebuild CLI (known issue on Apple developer forums)."
     },
     {
       "id": "siri-shortcuts",
@@ -192,7 +192,7 @@
       "tier": "value-add",
       "outcome": "Paste spreadsheet rows or open a CSV; date/amount/title columns are detected, duplicates skipped, preview before import",
       "check": "unit ImportTests (5); UI test16",
-      "passes": false
+      "passes": true
     },
     {
       "id": "wrap-to-goal",
@@ -220,8 +220,8 @@
       "tier": "value-add",
       "outcome": "Type 'pizza 120/3' and only your share (40) is logged; the full bill stays in the note",
       "check": "ParserTests.testSplitBill + FlowUITests.test18",
-      "passes": false
+      "passes": true
     }
   ],
-  "verified_run": "CI run 47017364203 (macos-26, Xcode 26.6, iPhone 17 Pro simulator, iOS 26.5)"
+  "verified_run": "CI run 47022300973 (macos-26, Xcode 26.6, iPhone 17 Pro simulator, iOS 26.5; purchase test on iOS 26.2)"
 }
