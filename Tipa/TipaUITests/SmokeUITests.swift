@@ -30,6 +30,8 @@ final class FlowUITests: XCTestCase {
         let field = el(app, "expenseText")
         waitFor(field)
         field.tap()
+        // First keyboard appearance on a fresh simulator shows a one-time system tip.
+        if app.buttons["Continue"].waitForExistence(timeout: 1) { app.buttons["Continue"].tap() }
         field.typeText(text)
     }
 

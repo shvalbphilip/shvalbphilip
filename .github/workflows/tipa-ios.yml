@@ -27,13 +27,16 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build-for-testing -project Tipa.xcodeproj -scheme Tipa \
-            -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5' \
+            -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|BUILD|\*\*" | sort -u | head -150 || true
           grep -q "TEST BUILD SUCCEEDED" build.log
       - name: Boot simulator
         timeout-minutes: 8
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k,v in d.items() if 'iOS-26-5' in k for x in v if x['name']=='iPhone 17 Pro'][0])")
+          xcrun simctl list devices available -j > devices.json
+          read -r UDID SIMDESC < <(python3 ci/pick_sim.py devices.json)
+          echo "Simulator: $SIMDESC ($UDID)"
+          echo "SIMDESC=$SIMDESC" >> "$GITHUB_ENV"
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
@@ -57,10 +60,30 @@ jobs:
           if [ "$(cat ci/mode 2>/dev/null)" = "unit" ]; then echo "UI tests skipped by ci/mode"; exit 0; fi
           xcodebuild test-without-building -project Tipa.xcodeproj -scheme Tipa \
             -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd -resultBundlePath out.xcresult \
-            -only-testing:TipaUITests -parallel-testing-enabled NO \
+            -only-testing:TipaUITests -skip-testing:TipaUITests/DemoTour -parallel-testing-enabled NO \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 150 -maximum-test-execution-time-allowance 200 \
             2>&1 | tee ui.log | grep -v CoreData | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -300 || true
           grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" ui.log
+      - name: Demo video
+        if: "!cancelled() && steps.unit.outcome != 'skipped'"
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          if [ "$(cat ci/mode 2>/dev/null)" = "unit" ]; then exit 0; fi
+          which ffmpeg || brew install ffmpeg >/dev/null 2>&1 || true
+          xcrun simctl io "$UDID" recordVideo --codec h264 --force demo_raw.mov & REC=$!
+          sleep 3
+          xcodebuild test-without-building -project Tipa.xcodeproj -scheme Tipa \
+            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd \
+            -only-testing:TipaUITests/DemoTour -parallel-testing-enabled NO > demo.log 2>&1 || true
+          grep -E "Test Case .*(passed|failed)|error:" demo.log | grep -v CoreData | head -20 || true
+          kill -INT $REC; wait $REC || true
+          ls -la demo_raw.mov || true
+          mkdir -p evidence/motion
+          rm -f evidence/motion/*.jpg
+          ffmpeg -loglevel error -y -i demo_raw.mov -vf "scale=480:-2,fps=30" -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -an -movflags +faststart evidence/demo.mp4 || true
+          ffmpeg -loglevel error -y -i demo_raw.mov -vf "fps=5,scale=150:-1,tile=10x4" -q:v 6 evidence/motion/sheet-%02d.jpg || true
+          ls -la evidence/demo.mp4 evidence/motion | head -30 || true
       - name: Evidence
         if: "!cancelled()"
         run: |
@@ -70,7 +93,7 @@ jobs:
           ls evidence/shots | head -100
           cat unit.log ui.log 2>/dev/null | grep -E "Test Case .*(passed|failed)|Executed [0-9]+ tests|\*\* TEST" | sed -E "s/ \([0-9.]+ seconds\)//" > evidence/test-summary.txt || true
           cat unit.log ui.log 2>/dev/null | grep -v CoreData | grep -E "error:|XCTAssert|failed -|timed out|Restarting after" | sed -E "s#/Users/runner/work/[^ ]*/Tipa/##" | sort -u | head -80 > evidence/failures.txt || true
-          xcodebuild -version > evidence/toolchain.txt; echo "iPhone 17 Pro, iOS 26.5 simulator" >> evidence/toolchain.txt
+          xcodebuild -version > evidence/toolchain.txt; echo "Simulator: ${SIMDESC:-unknown}" >> evidence/toolchain.txt
       - name: Commit evidence
         if: "!cancelled()"
         run: |
