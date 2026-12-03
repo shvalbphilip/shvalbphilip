@@ -9,10 +9,14 @@ concurrency:
   group: tipa-ios
   cancel-in-progress: false
 jobs:
-  build-test:
+  test:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [unit, ui-a, ui-b, demo]
     defaults:
       run:
         working-directory: Tipa
@@ -26,12 +30,13 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
+          # Ad-hoc signing (no team): StoreKit testing hands no products to an unsigned app.
           xcodebuild build-for-testing -project Tipa.xcodeproj -scheme Tipa \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee build.log | grep -E "error:|BUILD|\*\*" | sort -u | head -150 || true
           grep -q "TEST BUILD SUCCEEDED" build.log
       - name: Boot simulator
-        timeout-minutes: 8
+        timeout-minutes: 10
         run: |
           xcrun simctl list devices available -j > devices.json
           read -r UDID SIMDESC < <(python3 ci/pick_sim.py devices.json)
@@ -40,69 +45,54 @@ jobs:
           echo "UDID=$UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
-      - name: Unit tests
-        id: unit
-        timeout-minutes: 12
+      - name: Run ${{ matrix.part }}
+        timeout-minutes: 25
+        run: ci/run_part.sh "${{ matrix.part }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.part }}
+          path: Tipa/out
+          if-no-files-found: ignore
+          retention-days: 3
+  publish:
+    needs: test
+    if: "always() && !contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Assemble evidence
         run: |
-          set -o pipefail
-          xcodebuild test-without-building -project Tipa.xcodeproj -scheme Tipa \
-            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd -resultBundlePath unit.xcresult \
-            -only-testing:TipaTests -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 90 \
-            2>&1 | tee unit.log | grep -v CoreData | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -200 || true
-          grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" unit.log
-      - name: UI tests
-        id: ui
-        if: always() && steps.unit.outcome != 'skipped'
-        timeout-minutes: 28
-        run: |
-          set -o pipefail
-          if [ "$(cat ci/mode 2>/dev/null)" = "unit" ]; then echo "UI tests skipped by ci/mode"; exit 0; fi
-          xcodebuild test-without-building -project Tipa.xcodeproj -scheme Tipa \
-            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd -resultBundlePath out.xcresult \
-            -only-testing:TipaUITests -skip-testing:TipaUITests/DemoTour -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 150 -maximum-test-execution-time-allowance 200 \
-            2>&1 | tee ui.log | grep -v CoreData | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -300 || true
-          grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" ui.log
-      - name: Demo video
-        if: "!cancelled() && steps.unit.outcome != 'skipped'"
-        timeout-minutes: 10
-        continue-on-error: true
-        run: |
-          if [ "$(cat ci/mode 2>/dev/null)" = "unit" ]; then exit 0; fi
-          which ffmpeg || brew install ffmpeg >/dev/null 2>&1 || true
-          xcrun simctl io "$UDID" recordVideo --codec h264 --force demo_raw.mov & REC=$!
-          sleep 3
-          xcodebuild test-without-building -project Tipa.xcodeproj -scheme Tipa \
-            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd \
-            -only-testing:TipaUITests/DemoTour -parallel-testing-enabled NO > demo.log 2>&1 || true
-          grep -E "Test Case .*(passed|failed)|error:" demo.log | grep -v CoreData | head -20 || true
-          kill -INT $REC; wait $REC || true
-          ls -la demo_raw.mov || true
-          mkdir -p evidence/motion
-          rm -f evidence/motion/*.jpg
-          ffmpeg -loglevel error -y -i demo_raw.mov -vf "mpdecimate=hi=400:lo=200:frac=0.6,setpts=N/30/TB,scale=480:-2" -r 30 -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -an -movflags +faststart evidence/demo.mp4 || true
-          ffmpeg -loglevel error -y -i demo_raw.mov -vf "fps=5,scale=150:-1,tile=10x4" -q:v 6 evidence/motion/sheet-%02d.jpg || true
-          ls -la evidence/demo.mp4 evidence/motion | head -30 || true
-      - name: Evidence
-        if: "!cancelled()"
-        run: |
-          mkdir -p shots_raw evidence/shots
-          xcrun xcresulttool export attachments --path out.xcresult --output-path shots_raw || true
-          python3 ci/collect.py shots_raw evidence/shots || true
-          ls evidence/shots | head -100
-          cat unit.log ui.log 2>/dev/null | grep -E "Test Case .*(passed|failed)|Executed [0-9]+ tests|\*\* TEST" | sed -E "s/ \([0-9.]+ seconds\)//" > evidence/test-summary.txt || true
-          cat unit.log ui.log 2>/dev/null | grep -v CoreData | grep -E "error:|XCTAssert|failed -|timed out|Restarting after" | sed -E "s#/Users/runner/work/[^ ]*/Tipa/##" | sort -u | head -80 > evidence/failures.txt || true
-          xcodebuild -version > evidence/toolchain.txt; echo "Simulator: ${SIMDESC:-unknown}" >> evidence/toolchain.txt
+          E=Tipa/evidence
+          mkdir -p $E/shots $E/motion
+          ls -R dl | head -60
+          # Replace screenshots only when both UI halves delivered some, so a broken run never wipes the last good set.
+          if ls dl/part-ui-a/shots/*.jpg >/dev/null 2>&1 && ls dl/part-ui-b/shots/*.jpg >/dev/null 2>&1; then
+            rm -f $E/shots/*.jpg; cp dl/part-ui-*/shots/*.jpg $E/shots/
+          fi
+          if [ -f dl/part-demo/demo.mp4 ]; then cp dl/part-demo/demo.mp4 $E/demo.mp4; rm -f $E/motion/*.jpg; cp dl/part-demo/motion/*.jpg $E/motion/ || true; fi
+          [ -f dl/part-unit/toolchain.txt ] && cp dl/part-unit/toolchain.txt $E/toolchain.txt
+          if [ -d dl/part-unit/Tipa.xcodeproj ]; then rm -rf Tipa/Tipa.xcodeproj; cp -R dl/part-unit/Tipa.xcodeproj Tipa/Tipa.xcodeproj; fi
+          { echo "commit ${GITHUB_SHA::7}";
+            for p in unit ui-a ui-b demo; do echo "== $p: $(cat dl/part-$p/$p.status 2>/dev/null || echo 'no result')";
+              grep -hE "Test Case .*(passed|failed)|Executed [0-9]+ tests" dl/part-$p/$p.log 2>/dev/null | sed -E "s/ \([0-9.]+ seconds\)//" | awk '!seen[$0]++'; done; } > $E/test-summary.txt
+          cat dl/part-*/*.log 2>/dev/null | grep -v CoreData | grep -E "error:|XCTAssert|failed -|timed out|Restarting after" \
+            | sed -E "s#/Users/runner/work/[^ ]*/Tipa/##" | sort -u | head -80 > $E/failures.txt || true
+          cat $E/test-summary.txt | grep -E "^==|failed|Executed" | head -60; cat $E/failures.txt
       - name: Commit evidence
-        if: "!cancelled()"
         run: |
           git config user.name "tipa-ci"; git config user.email "ci@users.noreply.github.com"
-          rm -rf evidence/shots_old; git add -f evidence Tipa.xcodeproj || true
+          git add -f Tipa/evidence Tipa/Tipa.xcodeproj
           git commit -qm "CI evidence for ${GITHUB_SHA::7} [skip ci]" || exit 0
-          git pull --no-rebase --no-edit -q origin "$GITHUB_REF_NAME" || true
-          git push origin HEAD:"$GITHUB_REF_NAME" || true
+          for i in 1 2 3 4; do
+            git pull --no-rebase --no-edit -q origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && break
+            sleep $((i * 5))
+          done
       - name: Verdict
-        if: always()
         run: |
-          test "${{ steps.unit.outcome }}" = "success" && test "${{ steps.ui.outcome }}" = "success"
+          for p in unit ui-a ui-b; do test "$(cat dl/part-$p/$p.status 2>/dev/null)" = "pass" || { echo "$p did not pass"; exit 1; }; done
