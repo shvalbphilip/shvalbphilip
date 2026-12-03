@@ -52,6 +52,19 @@ final class FlowUITests: XCTestCase {
         }
     }
 
+    /// Turns a SwiftUI Toggle on. The accessibility element spans the whole row, while only the knob reacts to taps,
+    /// and the knob sits on the trailing side, which flips with layout direction.
+    private func turnOn(_ app: XCUIApplication, _ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let sw = app.switches[id].firstMatch
+        waitFor(sw, file: file, line: line)
+        func isOn() -> Bool { (sw.value as? String) == "1" }
+        for dx in [0.5, 0.08, 0.92] where !isOn() {
+            sw.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: 0.5)).tap()
+            usleep(600_000)
+        }
+        XCTAssertTrue(isOn(), "could not turn on \(id)", file: file, line: line)
+    }
+
     private func dropLabel(_ app: XCUIApplication) -> String { el(app, "drop").label }
 
     // MARK: Flows
@@ -138,7 +151,8 @@ final class FlowUITests: XCTestCase {
         waitFor(app.buttons["addExpense"], 30)
         app.buttons["addExpense"].tap()
         typeExpense(app, "deposit 50")
-        el(app, "holdToggle").switches.firstMatch.tap()
+        turnOn(app, "holdToggle")
+        shot("02b-hold-on")
         app.buttons["saveExpense"].tap()
         sleep(2)
         XCTAssertTrue(dropLabel(app).contains("76"), "a hold must not change today's number, got \(dropLabel(app))")
