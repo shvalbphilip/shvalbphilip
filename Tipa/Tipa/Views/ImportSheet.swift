@@ -68,10 +68,11 @@ struct ImportSheet: View {
                                 Spacer()
                                 Text(Money.string(rows.reduce(0) { $0 + $1.amount })).rounded(.headline, .bold)
                             }
-                            if duplicates > 0 || parsed.skipped > 0 {
-                                Text([duplicates > 0 ? T("\(duplicates) כבר קיימות ביומן", "\(duplicates) already in your log") : nil,
-                                      parsed.skipped > 0 ? T("\(parsed.skipped) שורות בלי תאריך או סכום דולגו", "\(parsed.skipped) rows without a date or amount skipped") : nil]
-                                    .compactMap { $0 }.joined(separator: " · "))
+                            if duplicates > 0 {
+                                Text(T("\(duplicates) כבר קיימות ביומן", "\(duplicates) already in your log")).font(.caption).foregroundStyle(Theme.subtle)
+                            }
+                            if parsed.skipped > 0 {
+                                Text(T("\(parsed.skipped) שורות בלי תאריך או סכום דולגו", "\(parsed.skipped) rows without a date or amount skipped"))
                                     .font(.caption).foregroundStyle(Theme.subtle)
                             }
                             ForEach(Array(rows.prefix(6).enumerated()), id: \.offset) { _, r in
