@@ -1,2 +1,0 @@
-TipaUITests/SmokeUITests.swift:158: error: -[TipaUITests.FlowUITests test04EditExpenseAndHold] : XCTAssertTrue failed - could not turn on holdToggle
-TipaUITests/SmokeUITests.swift:31: error: -[TipaUITests.FlowUITests test15MoneyInRaisesToday] : XCTAssertTrue failed - missing "expenseText" Any

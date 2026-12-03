@@ -1,4 +1,4 @@
-commit 9205eb8
+commit 910e1db
 == unit: pass
 Test Case '-[TipaTests.DataTests testBackupRoundTrip]' passed.
 Test Case '-[TipaTests.DataTests testCorruptBackupIsRejected]' passed.
@@ -15,7 +15,7 @@ Test Case '-[TipaTests.DataTests testReminderPlan]' passed.
 Test Case '-[TipaTests.DataTests testReservedOnlyCountsActiveIncludedCharges]' passed.
 Test Case '-[TipaTests.DataTests testSettingsPersistAcrossInstances]' passed.
 Test Case '-[TipaTests.DataTests testTripModeConvertsOnlyTheTripCurrency]' passed.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 0.349 (1.025) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.203 (0.209) seconds
 Test Case '-[TipaTests.EngineTests testCycleBeforePaydayBelongsToPreviousMonth]' passed.
 Test Case '-[TipaTests.EngineTests testCycleFromPaydayOne]' passed.
 Test Case '-[TipaTests.EngineTests testCycleOnPaydayStartsToday]' passed.
@@ -31,13 +31,13 @@ Test Case '-[TipaTests.EngineTests testReservedChargesReduceSpendable]' passed.
 Test Case '-[TipaTests.EngineTests testSnapshotEvenSplit]' passed.
 Test Case '-[TipaTests.EngineTests testSpendsOutsideCycleIgnored]' passed.
 Test Case '-[TipaTests.EngineTests testStreakCountsBackFromTodayOrYesterday]' passed.
-	 Executed 15 tests, with 0 failures (0 unexpected) in 0.277 (0.284) seconds
+	 Executed 15 tests, with 0 failures (0 unexpected) in 0.061 (0.181) seconds
 Test Case '-[TipaTests.ImportTests testGarbageAndDecimalComma]' passed.
 Test Case '-[TipaTests.ImportTests testHeaderQuotedFieldsAndIsraeliDates]' passed.
 Test Case '-[TipaTests.ImportTests testOwnExportRoundTrips]' passed.
 Test Case '-[TipaTests.ImportTests testPlainCommaRowsWithoutHeader]' passed.
 Test Case '-[TipaTests.ImportTests testTabSeparatedSpreadsheetPasteAndNegativeAmounts]' passed.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.039 (0.043) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.013 (0.046) seconds
 Test Case '-[TipaTests.ParserTests testAmountFirstAndDecimal]' passed.
 Test Case '-[TipaTests.ParserTests testAmountOnly]' passed.
 Test Case '-[TipaTests.ParserTests testCurrencyMarkersAndYesterday]' passed.
@@ -55,11 +55,11 @@ Test Case '-[TipaTests.ParserTests testSplitBill]' passed.
 Test Case '-[TipaTests.ParserTests testSplitNeedsToBeTheLastNumberAndIsOffWhenEditing]' passed.
 Test Case '-[TipaTests.ParserTests testThousandsAndDecimalComma]' passed.
 Test Case '-[TipaTests.ParserTests testThousandsWithDecimals]' passed.
-	 Executed 17 tests, with 0 failures (0 unexpected) in 0.162 (0.186) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.104 (0.146) seconds
 Test Case '-[TipaTests.StoreTests testPurchaseUnlocksPro]' skipped.
-	 Executed 53 tests, with 1 test skipped and 0 failures (0 unexpected) in 21.016 (21.797) seconds
-	 Executed 53 tests, with 1 test skipped and 0 failures (0 unexpected) in 21.016 (21.803) seconds
-== ui-a: fail
+	 Executed 53 tests, with 1 test skipped and 0 failures (0 unexpected) in 13.612 (13.843) seconds
+	 Executed 53 tests, with 1 test skipped and 0 failures (0 unexpected) in 13.612 (13.844) seconds
+== ui-a: pass
 Test Case '-[TipaUITests.FlowUITests test01Onboarding]' passed.
 Test Case '-[TipaUITests.FlowUITests test03QuickAddBarOverspendAndUndo]' passed.
 Test Case '-[TipaUITests.FlowUITests test05Insights]' passed.
@@ -67,14 +67,14 @@ Test Case '-[TipaUITests.FlowUITests test07WhatIfSleepOnIt]' passed.
 Test Case '-[TipaUITests.FlowUITests test09FreeTierGateAndPaywall]' passed.
 Test Case '-[TipaUITests.FlowUITests test11DarkDefault]' passed.
 Test Case '-[TipaUITests.FlowUITests test13EmptyStates]' passed.
-Test Case '-[TipaUITests.FlowUITests test15MoneyInRaisesToday]' failed.
+Test Case '-[TipaUITests.FlowUITests test15MoneyInRaisesToday]' passed.
 Test Case '-[TipaUITests.FlowUITests test17TripModeConvertsCurrency]' passed.
-	 Executed 9 tests, with 1 failure (0 unexpected) in 412.364 (412.376) seconds
-	 Executed 9 tests, with 1 failure (0 unexpected) in 412.364 (412.377) seconds
-	 Executed 9 tests, with 1 failure (0 unexpected) in 412.364 (412.378) seconds
-== ui-b: fail
+	 Executed 9 tests, with 0 failures (0 unexpected) in 463.521 (463.568) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 463.521 (463.572) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 463.521 (463.575) seconds
+== ui-b: pass
 Test Case '-[TipaUITests.FlowUITests test02TodayAddExpenseAndLog]' passed.
-Test Case '-[TipaUITests.FlowUITests test04EditExpenseAndHold]' failed.
+Test Case '-[TipaUITests.FlowUITests test04EditExpenseAndHold]' passed.
 Test Case '-[TipaUITests.FlowUITests test06PlanActions]' passed.
 Test Case '-[TipaUITests.FlowUITests test08SettingsLanguageSwitch]' passed.
 Test Case '-[TipaUITests.FlowUITests test10DarkModeLargeText]' passed.
@@ -82,8 +82,8 @@ Test Case '-[TipaUITests.FlowUITests test12PersistenceAcrossRelaunch]' passed.
 Test Case '-[TipaUITests.FlowUITests test14CycleWrapAndPastCycle]' passed.
 Test Case '-[TipaUITests.FlowUITests test16ImportPastedRows]' passed.
 Test Case '-[TipaUITests.FlowUITests test18SplitBill]' passed.
-	 Executed 9 tests, with 1 failure (0 unexpected) in 662.958 (662.982) seconds
-	 Executed 9 tests, with 1 failure (0 unexpected) in 662.958 (662.989) seconds
-	 Executed 9 tests, with 1 failure (0 unexpected) in 662.958 (662.992) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 563.463 (563.486) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 563.463 (563.490) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 563.463 (563.499) seconds
 == demo: pass
 Test Case '-[TipaUITests.DemoTour testTour]' passed.
