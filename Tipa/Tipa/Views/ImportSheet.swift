@@ -72,7 +72,7 @@ struct ImportSheet: View {
                                 Text(T("\(duplicates) כבר קיימות ביומן", "\(duplicates) already in your log")).font(.caption).foregroundStyle(Theme.subtle)
                             }
                             if parsed.skipped > 0 {
-                                Text(T("\(parsed.skipped) שורות בלי תאריך או סכום דולגו", "\(parsed.skipped) rows without a date or amount skipped"))
+                                Text(parsed.skipped == 1 ? T("שורה אחת בלי תאריך או סכום דולגה", "1 row without a date or amount skipped") : T("\(parsed.skipped) שורות בלי תאריך או סכום דולגו", "\(parsed.skipped) rows without a date or amount skipped"))
                                     .font(.caption).foregroundStyle(Theme.subtle)
                             }
                             ForEach(Array(rows.prefix(6).enumerated()), id: \.offset) { _, r in
