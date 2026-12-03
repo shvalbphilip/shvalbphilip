@@ -1,2 +1,3 @@
 StoreKit purchase test on iPhone_17_Pro_iOS_26.2:
-Test Case '-[TipaTests.StoreTests testPurchaseUnlocksPro]' passed (8.926 seconds).
+/Users/runner/work/shvalbphilip/shvalbphilip/Tipa/TipaTests/StoreTests.swift:46: error: -[TipaTests.StoreTests testPurchaseUnlocksPro] : XCTAssertFalse failed - [Tipa] entitlement should disappear after clearing
+Test Case '-[TipaTests.StoreTests testPurchaseUnlocksPro]' failed (21.159 seconds).

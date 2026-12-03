@@ -1,3 +1,3 @@
 Reduce Motion probe (PSNR between two frames of the drop, 2 s apart; 'inf' = identical frames):
   Reduce Motion ON : average:inf
-  Reduce Motion OFF: average:32.533184
+  Reduce Motion OFF: average:34.025466
