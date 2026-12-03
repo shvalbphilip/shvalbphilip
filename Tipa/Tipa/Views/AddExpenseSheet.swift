@@ -175,7 +175,13 @@ struct AddExpenseSheet: View {
                     Text(T("\u{2066}\(Money.plain(raw)) \(code)\u{2069} לפי שער \(Money.plain(settings.tripRate))", "\(Money.plain(raw)) \(code) at \(Money.plain(settings.tripRate))"))
                         .font(.caption).foregroundStyle(Theme.accent)
                         .accessibilityIdentifier("convertedHint")
-                } else if let code = parsed.currency, parsed.amount != nil {
+                }
+                if let n = parsed.splitBy, let total = parsed.splitTotal {
+                    Text(T("החלק שלך: \u{2066}\(Money.plain(total)) ÷ \(n)\u{2069}", "Your share: \(Money.plain(total)) ÷ \(n)"))
+                        .font(.caption).foregroundStyle(Theme.accent)
+                        .accessibilityIdentifier("splitHint")
+                }
+                if !isConverted, let code = parsed.currency, parsed.amount != nil {
                     Text(T("כדי להמיר \(code) אוטומטית, הפעילו מצב טיול בהגדרות", "To convert \(code) automatically, turn on trip mode in Settings"))
                         .font(.caption).foregroundStyle(Theme.warn)
                 }
@@ -213,6 +219,9 @@ struct AddExpenseSheet: View {
         // Keep the original foreign amount with the record.
         if isConverted, let raw = parsed.amount, let code = parsed.currency, !note.contains(code) {
             note = [note, "\(Money.plain(raw)) \(code)"].filter { !$0.isEmpty }.joined(separator: " · ")
+        }
+        if let n = parsed.splitBy, let total = parsed.splitTotal, !note.contains("÷") {
+            note = [note, "\(Money.plain(total)) ÷ \(n)"].filter { !$0.isEmpty }.joined(separator: " · ")
         }
         if categoryOverride != nil { settings.learn(title: title, categoryID: categoryID) }
         if let e = context.editing {

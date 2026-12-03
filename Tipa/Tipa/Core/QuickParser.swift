@@ -10,6 +10,10 @@ struct ParsedExpense: Equatable {
     var isIncome = false
     /// ISO code of a foreign currency named in the text ("12 eur", "€12"), if any.
     var currency: String?
+    /// "120 /3" splits a shared bill: `amount` is already one share, this keeps the divisor for display.
+    var splitBy: Int?
+    /// The full bill before splitting.
+    var splitTotal: Double?
 }
 
 enum QuickParser {
@@ -25,6 +29,8 @@ enum QuickParser {
 
     private static let dayWords: [(String, Int)] = [("שלשום", -2), ("אתמול", -1), ("yesterday", -1), ("היום", 0), ("today", 0)]
     private static let numberRegex = try! NSRegularExpression(pattern: "\\d+(?:[.,]\\d+)?")
+    /// A number followed by "/n" or "÷n": a bill shared between n people.
+    private static let splitRegex = try! NSRegularExpression(pattern: "(\\d+(?:[.,]\\d+)?)\\s*[/÷]\\s*(\\d{1,2})(?![\\d.,/])")
 
     static func parse(_ raw: String, learned: [String: String] = [:]) -> ParsedExpense {
         var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -63,7 +69,16 @@ enum QuickParser {
         let matches = numberRegex.matches(in: text, range: NSRange(location: 0, length: ns.length))
         var amount: Double?
         var amountRange: NSRange?
-        if !matches.isEmpty {
+        var splitBy: Int?
+        var splitTotal: Double?
+        if let m = splitRegex.firstMatch(in: text, range: NSRange(location: 0, length: ns.length)),
+           let total = number(from: ns.substring(with: m.range(at: 1))),
+           let n = Int(ns.substring(with: m.range(at: 2))), (2...20).contains(n) {
+            amount = (total / Double(n) * 100).rounded() / 100
+            amountRange = m.range
+            splitBy = n
+            splitTotal = total
+        } else if !matches.isEmpty {
             var chosen = matches.last!
             for m in matches where touchesCurrency(ns, m.range) { chosen = m }
             amount = number(from: ns.substring(with: chosen.range))
@@ -78,7 +93,7 @@ enum QuickParser {
         title = title.trimmingCharacters(in: CharacterSet(charactersIn: "-–—:,. "))
 
         let category = categorize(title, learned: learned)
-        return ParsedExpense(amount: amount, title: title, categoryID: category, dayOffset: offset, isIncome: isIncome, currency: currency)
+        return ParsedExpense(amount: amount, title: title, categoryID: category, dayOffset: offset, isIncome: isIncome, currency: currency, splitBy: splitBy, splitTotal: splitTotal)
     }
 
     static func number(from s: String) -> Double? {

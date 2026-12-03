@@ -214,6 +214,13 @@
       "outcome": "With a trip currency and manual rate set, \"museum 9 eur\" is converted into the home-currency budget and the original amount is kept in the note",
       "check": "unit testForeignCurrencyMarkers, testTripModeConvertsOnlyTheTripCurrency; UI test17",
       "passes": true
+    },
+    {
+      "id": "split-bill",
+      "tier": "value-add",
+      "outcome": "Type 'pizza 120/3' and only your share (40) is logged; the full bill stays in the note",
+      "check": "ParserTests.testSplitBill + FlowUITests.test18",
+      "passes": false
     }
   ],
   "verified_run": "CI run 47017364203 (macos-26, Xcode 26.6, iPhone 17 Pro simulator, iOS 26.5)"

@@ -400,4 +400,17 @@ final class FlowUITests: XCTestCase {
         sleep(3)
         XCTAssertTrue(dropLabel(app).contains("40"), "76 - 36 = 40, got \(dropLabel(app))")
     }
+
+    func test18SplitBill() {
+        let app = launch(["-seedDemo", "-pro"])
+        waitFor(app.buttons["quickAdd"], 30)
+        app.buttons["quickAdd"].tap()
+        typeExpense(app, "pizza 120/3")
+        waitFor(el(app, "splitHint"))
+        XCTAssertTrue(el(app, "parsedAmount").label.contains("40"), "120 / 3 = 40, got \(el(app, "parsedAmount").label)")
+        shot("97c-split-bill")
+        app.buttons["saveExpense"].tap()
+        sleep(3)
+        XCTAssertTrue(dropLabel(app).contains("36"), "76 - 40 = 36, got \(dropLabel(app))")
+    }
 }

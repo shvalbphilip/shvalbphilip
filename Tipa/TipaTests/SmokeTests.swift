@@ -151,6 +151,20 @@ final class ParserTests: XCTestCase {
         XCTAssertEqual(p.categoryID, "groceries")
         XCTAssertEqual(p.dayOffset, -1)
     }
+    func testSplitBill() {
+        var p = QuickParser.parse("פיצה 120/3")
+        XCTAssertEqual(p.amount, 40); XCTAssertEqual(p.splitBy, 3); XCTAssertEqual(p.splitTotal, 120); XCTAssertEqual(p.title, "פיצה")
+        p = QuickParser.parse("dinner 250 ÷ 4")
+        XCTAssertEqual(p.amount, 62.5); XCTAssertEqual(p.title, "dinner")
+        p = QuickParser.parse("taxi 100 / 3")
+        XCTAssertEqual(p.amount, 33.33); XCTAssertEqual(p.splitBy, 3)
+        p = QuickParser.parse("bar 90/2 eur")
+        XCTAssertEqual(p.amount, 45); XCTAssertEqual(p.currency, "EUR")
+        XCTAssertNil(QuickParser.parse("coffee 14").splitBy)
+        XCTAssertNil(QuickParser.parse("ticket 80/1").splitBy, "dividing by one is not a split")
+        XCTAssertNil(QuickParser.parse("ticket 80/45").splitBy, "more than 20 people is not a split")
+    }
+
     func testForeignCurrencyMarkers() {
         var p = QuickParser.parse("קפה 4 eur")
         XCTAssertEqual(p.currency, "EUR"); XCTAssertEqual(p.amount, 4); XCTAssertEqual(p.title, "קפה")
