@@ -113,13 +113,14 @@ enum BudgetEngine {
             let i = calendar.dateComponents([.day], from: cycle.start, to: calendar.startOfDay(for: s.date)).day ?? 0
             if i >= 0 && i < n { totals[i] += s.amount }
         }
-        return (0..<n).map { (calendar.date(byAdding: .day, value: $0, to: cycle.start)!, totals[$0]) }
+        return (0..<n).map { (date: calendar.date(byAdding: .day, value: $0, to: cycle.start)!, total: totals[$0]) }
     }
 
     static func categoryTotals(cycle: DateInterval, spends: [SpendPoint]) -> [(id: String, total: Double)] {
         var map: [String: Double] = [:]
         for s in spends where s.date >= cycle.start && s.date < cycle.end { map[s.categoryID, default: 0] += s.amount }
-        return map.map { ($0.key, $0.value) }.sorted { $0.total > $1.total }
+        let rows: [(id: String, total: Double)] = map.map { (id: $0.key, total: $0.value) }
+        return rows.sorted { $0.total > $1.total }
     }
 
     /// Consecutive days (ending today or yesterday) on which the user either logged something or closed the day.

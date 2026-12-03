@@ -17,10 +17,14 @@ struct TipaApp: App {
         if args.contains("-uiTest") {
             // Hermetic launch for automated tests: throwaway defaults, in-memory database, optional fixed clock.
             let suite = "app.tipa.uitest"
-            UserDefaults.standard.removePersistentDomain(forName: suite)
+            // "-persist" keeps data on disk between launches (used to prove persistence); "-wipe" starts it clean.
+            let persist = args.contains("-persist")
+            if !persist || args.contains("-wipe") { UserDefaults.standard.removePersistentDomain(forName: suite) }
             let defaults = UserDefaults(suiteName: suite) ?? .standard
+            if !persist || args.contains("-wipe") { defaults.removePersistentDomain(forName: suite) }
             AppSettings.shared = AppSettings(defaults: defaults)
-            Persistence.shared = Persistence.make(inMemory: true)
+            Persistence.shared = Persistence.make(inMemory: !persist)
+            if persist && args.contains("-wipe") { DemoData.clear(Persistence.shared.mainContext) }
             if let iso = value("-fixedNow") {
                 let f = DateFormatter()
                 f.locale = Locale(identifier: "en_US_POSIX")

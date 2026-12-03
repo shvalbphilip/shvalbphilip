@@ -28,7 +28,8 @@ struct HistoryView: View {
 
     private var groups: [(key: String, date: Date, items: [Expense])] {
         let dict = Dictionary(grouping: filtered) { $0.date.dayKey }
-        return dict.map { ($0.key, $0.value.first!.date.startOfDay, $0.value) }.sorted { $0.date > $1.date }
+        let rows: [(key: String, date: Date, items: [Expense])] = dict.map { (key: $0.key, date: $0.value[0].date.startOfDay, items: $0.value) }
+        return rows.sorted { $0.date > $1.date }
     }
 
     private var usedCategories: [SpendCategory] {

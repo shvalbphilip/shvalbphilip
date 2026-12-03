@@ -1,5 +1,6 @@
 import XCTest
 import SwiftData
+import AppIntents
 @testable import Tipa
 
 @MainActor
@@ -139,5 +140,25 @@ final class DataTests: XCTestCase {
         XCTAssertNotNil(Mood.reaction(amount: 90, snapshot: snap))
         XCTAssertNotNil(Mood.reaction(amount: 200, snapshot: snap))
         XCTAssertFalse(Mood.line(snap).isEmpty)
+    }
+
+    func testLogExpenseIntentWritesToStore() async throws {
+        Persistence.shared = Persistence.make(inMemory: true)
+        AppSettings.shared = freshSettings()
+        AppSettings.shared.cycleBudget = 3100
+        var intent = LogExpenseIntent()
+        intent.text = "אתמול קפה 14"
+        _ = try await intent.perform()
+        let all = try Persistence.shared.mainContext.fetch(FetchDescriptor<Expense>())
+        XCTAssertEqual(all.count, 1)
+        XCTAssertEqual(all[0].amount, 14)
+        XCTAssertEqual(all[0].categoryID, "eatout")
+        XCTAssertEqual(all[0].date.dayKey, AppClock.now.addingDays(-1).dayKey)
+
+        var bad = LogExpenseIntent()
+        bad.text = "קפה"
+        _ = try await bad.perform()
+        XCTAssertEqual(try Persistence.shared.mainContext.fetch(FetchDescriptor<Expense>()).count, 1, "no amount → nothing logged")
+        _ = try await LeftTodayIntent().perform()
     }
 }
