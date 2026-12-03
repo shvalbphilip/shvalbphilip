@@ -73,6 +73,23 @@ PY
       -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -an -movflags +faststart out/demo.mp4 || true
     ffmpeg -loglevel error -y -i demo_raw.mov -vf "fps=5,scale=150:-1,tile=10x4" -q:v 6 out/motion/sheet-%02d.jpg || true
     ls -la out/demo.mp4 out/motion | head -30 || true
+    # Reduce Motion: with the system setting on the drop must hold still; with it off it must move.
+    # Two screenshots two seconds apart, compared over the drop area only (the status bar clock may tick).
+    rm_probe() {  # $1 = YES|NO
+      xcrun simctl terminate "$UDID" app.tipa.Tipa >/dev/null 2>&1 || true
+      xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool "$1"
+      xcrun simctl launch "$UDID" app.tipa.Tipa -uiTest -fixedNow 2026-12-10T18:30 -seedDemo -pro >/dev/null
+      sleep 10
+      xcrun simctl io "$UDID" screenshot "rm_$1_a.png" >/dev/null 2>&1; sleep 2
+      xcrun simctl io "$UDID" screenshot "rm_$1_b.png" >/dev/null 2>&1
+      ffmpeg -hide_banner -i "rm_$1_a.png" -i "rm_$1_b.png" \
+        -lavfi "[0]crop=iw:ih*0.36:0:ih*0.2[a];[1]crop=iw:ih*0.36:0:ih*0.2[b];[a][b]psnr" -f null - 2>&1 | grep -o "average:[a-z0-9.]*" | tail -1
+    }
+    { echo "Reduce Motion probe (PSNR between two frames of the drop, 2 s apart; 'inf' = identical frames):"
+      echo "  Reduce Motion ON : $(rm_probe YES)"
+      echo "  Reduce Motion OFF: $(rm_probe NO)"; } > out/reduce-motion.txt || true
+    ffmpeg -loglevel error -y -i rm_YES_a.png -vf scale=644:-2 -q:v 4 out/reduce-motion-on.jpg || true
+    cat out/reduce-motion.txt
     ;;
 esac
 cat "out/$PART.status"

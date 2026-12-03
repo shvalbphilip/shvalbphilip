@@ -77,6 +77,7 @@ jobs:
           fi
           if [ -f dl/part-demo/demo.mp4 ]; then cp dl/part-demo/demo.mp4 $E/demo.mp4; rm -f $E/motion/*.jpg; cp dl/part-demo/motion/*.jpg $E/motion/ || true; fi
           [ -f dl/part-unit/toolchain.txt ] && cp dl/part-unit/toolchain.txt $E/toolchain.txt
+          for f in reduce-motion.txt reduce-motion-on.jpg; do [ -f dl/part-demo/$f ] && cp dl/part-demo/$f $E/$f; done
           for f in storekit.txt runtimes.txt; do [ -f dl/part-unit/$f ] && cp dl/part-unit/$f $E/$f; done
           if [ -d dl/part-unit/Tipa.xcodeproj ]; then rm -rf Tipa/Tipa.xcodeproj; cp -R dl/part-unit/Tipa.xcodeproj Tipa/Tipa.xcodeproj; fi
           { echo "commit ${GITHUB_SHA::7}";
