@@ -1,0 +1,1 @@
+TipaUITests/SmokeUITests.swift:11: error: -[TipaUITests.FlowUITests test12PersistenceAcrossRelaunch] : Application 'app.tipa.Tipa' does not have a process ID
