@@ -6,10 +6,13 @@ struct CycleWrapView: View {
     let cycle: DateInterval
 
     @EnvironmentObject private var settings: AppSettings
+    @EnvironmentObject private var router: AppRouter
+    @Environment(\.modelContext) private var ctx
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Query private var expenses: [Expense]
     @Query private var charges: [FixedCharge]
+    @Query(sort: \Goal.createdAt) private var goals: [Goal]
     @State private var shown = false
 
     var body: some View {
@@ -48,6 +51,22 @@ struct CycleWrapView: View {
                         StatChip(title: T("ימים בלי הוצאות", "No-spend days"), value: "\(noSpend)", symbol: "leaf.fill", tint: Theme.good)
                         if let top = cats.first {
                             StatChip(title: SpendCategory.get(top.id).name, value: Money.string(top.total), symbol: SpendCategory.get(top.id).symbol, tint: SpendCategory.get(top.id).color)
+                        }
+                    }
+                    if left >= 1 {
+                        ForEach(goals.filter { $0.saved < $0.target }.prefix(2)) { g in
+                            Button {
+                                let moved = min(left.rounded(.down), g.target - g.saved)
+                                g.saved += moved
+                                try? ctx.save()
+                                router.flash(T("\(Money.string(moved)) עברו ל\(g.name) \(g.emoji)", "\(Money.string(moved)) moved to \(g.name) \(g.emoji)"))
+                                dismiss()
+                            } label: {
+                                Label(T("להעביר ל\(g.name) \(g.emoji)", "Move it to \(g.name) \(g.emoji)"), systemImage: "arrow.down.to.line")
+                                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                            }
+                            .buttonStyle(.glass).controlSize(.large)
+                            .accessibilityIdentifier("wrapToGoal")
                         }
                     }
                     Button { dismiss() } label: {

@@ -316,7 +316,10 @@ final class FlowUITests: XCTestCase {
         waitFor(el(app, "wrapAmount"), 30)
         sleep(3)
         shot("95-cycle-wrap")
-        app.buttons["wrapDone"].tap()
+        // Move the leftover into the first savings goal.
+        app.buttons["wrapToGoal"].firstMatch.tap()
+        waitFor(el(app, "toast"), 5)
+        shot("95b-wrap-moved-to-goal")
         tab(app, "תובנות")
         waitFor(app.buttons["prevCycle"])
         app.buttons["prevCycle"].tap()
