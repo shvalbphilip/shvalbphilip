@@ -85,7 +85,7 @@ final class DataTests: XCTestCase {
         let expenses = try c.mainContext.fetch(FetchDescriptor<Expense>())
         XCTAssertGreaterThan(expenses.count, 30)
         XCTAssertEqual(expenses.filter(\.isPendingHold).count, 2)
-        XCTAssertEqual(try c.mainContext.fetch(FetchDescriptor<FixedCharge>()).count, 3)
+        XCTAssertEqual(try c.mainContext.fetch(FetchDescriptor<FixedCharge>()).count, 4)
         let snap = BudgetMath.snapshot(expenses: expenses, charges: try c.mainContext.fetch(FetchDescriptor<FixedCharge>()), settings: s)
         XCTAssertEqual(snap.spentToday, 79, accuracy: 0.001)   // 14 + 46 + 19
         XCTAssertGreaterThan(snap.todayAllowance, 0)
@@ -101,8 +101,8 @@ final class DataTests: XCTestCase {
         let s2 = freshSettings()
         let restored = DataPort.restore(try DataPort.decode(data), into: c2.mainContext, settings: s2)
         XCTAssertEqual(restored, try c1.mainContext.fetch(FetchDescriptor<Expense>()).count)
-        XCTAssertEqual(s2.cycleBudget, 4425)
-        XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<Debt>()).first?.balance, 35607)
+        XCTAssertEqual(s2.cycleBudget, 4500)
+        XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<Debt>()).first?.balance, 24000)
         XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<Goal>()).count, 2)
         XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<WishItem>()).filter { $0.stateRaw == 2 }.count, 1)
     }
@@ -144,7 +144,7 @@ final class DataTests: XCTestCase {
     func testReminderPlan() {
         let now = AppClock.now
         let notes = Reminders.plan(reminderOn: true, hour: 19, minute: 0,
-                                   charges: [("a", "Adobe", 89, now.addingDays(10), true),
+                                   charges: [("a", "Duolingo", 89, now.addingDays(10), true),
                                              ("b", "Old", 10, now.addingDays(10), false),
                                              ("c", "Soon", 10, now.addingDays(1), true),
                                              ("d", "Past", 10, now.addingDays(-2), true)],

@@ -5,7 +5,7 @@ set -o pipefail
 PART="$1"
 mkdir -p out
 common=(-project Tipa.xcodeproj -scheme Tipa -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd -parallel-testing-enabled NO)
-brief() { grep -v CoreData | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -300 || true; }
+brief() { grep -v CoreData | grep -E "Test Case .*(started|passed|failed)|error:|XCTAssert|Executed|\*\* TEST|Restarting after|exceeded|Fatal error|crashed" | head -400 || true; }
 ok() { grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" "out/$PART.log" && echo pass > "out/$PART.status" || echo fail > "out/$PART.status"; }
 
 case "$PART" in

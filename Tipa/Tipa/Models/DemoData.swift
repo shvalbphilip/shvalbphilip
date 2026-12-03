@@ -1,11 +1,11 @@
 import Foundation
 import SwiftData
 
-/// Clearly-labelled sample data, loaded only on request (Settings → "טען נתוני הדגמה") or by UI tests.
+/// Invented sample data (not anyone's real finances), loaded only on request (Settings → "טען נתוני הדגמה") or by UI tests.
 enum DemoData {
     static func seed(_ ctx: ModelContext, settings: AppSettings, now: Date = AppClock.now) {
         clear(ctx)
-        settings.cycleBudget = 4425
+        settings.cycleBudget = 4500
         settings.paydayDay = 1
         let cal = Calendar.app
         func at(_ daysAgo: Int, _ h: Int) -> Date {
@@ -14,7 +14,7 @@ enum DemoData {
         let rows: [(Int, Int, Double, String, String)] = [
             (0, 8, 14, "קפה", "eatout"), (0, 13, 46, "ארוחת צהריים", "eatout"), (0, 17, 19, "Bird", "rides"),
             (1, 9, 82.4, "שופרסל", "groceries"), (1, 20, 150, "בר", "eatout"),
-            (2, 8, 14, "קפה", "eatout"), (2, 18, 22.8, "Lime", "rides"), (2, 19, 39, "מיתרים לגיטרה", "hobby"),
+            (2, 8, 14, "קפה", "eatout"), (2, 18, 22.8, "Lime", "rides"), (2, 19, 39, "ספר", "hobby"),
             (3, 12, 54.5, "מכולת", "groceries"), (3, 21, 68, "וולט", "eatout"),
             (4, 7, 27, "רכבת", "transit"), (4, 14, 35, "סופר פארם", "health"),
             (5, 10, 119, "זארה", "shopping"), (5, 16, 16, "קפה ומאפה", "eatout"),
@@ -39,15 +39,16 @@ enum DemoData {
             let d = cal.date(bySettingHour: 13, minute: 0, second: 0, of: cyc.start.addingDays(-p.0)) ?? cyc.start
             ctx.insert(Expense(amount: p.1 * 2.1, title: p.2, categoryID: p.3, date: d))
         }
-        ctx.insert(Expense(amount: 52.5, title: T("פיקדון רכבת", "Train deposit"), categoryID: "transit", date: at(1, 7), holdRaw: 1))
-        ctx.insert(Expense(amount: 52.5, title: T("פיקדון רכבת", "Train deposit"), categoryID: "transit", date: at(2, 7), holdRaw: 1))
+        ctx.insert(Expense(amount: 52.5, title: T("פיקדון קורקינט", "Scooter deposit"), categoryID: "rides", date: at(1, 7), holdRaw: 1))
+        ctx.insert(Expense(amount: 52.5, title: T("פיקדון קורקינט", "Scooter deposit"), categoryID: "rides", date: at(2, 7), holdRaw: 1))
 
         ctx.insert(FixedCharge(name: "Spotify", amount: 23.9, billingDay: 12))
         ctx.insert(FixedCharge(name: "iCloud+", amount: 11.9, billingDay: 3))
-        ctx.insert(FixedCharge(name: "Adobe", amount: 89, billingDay: 18, cancelBy: now.addingDays(4),
+        ctx.insert(FixedCharge(name: "Duolingo", amount: 89, billingDay: 18, cancelBy: now.addingDays(4),
                                note: T("לבדוק סוג תוכנית לפני ביטול", "Check plan type before cancelling")))
-        ctx.insert(Debt(name: T("הלוואה", "Loan"), balance: 35607, monthlyPayment: 1075, annualRate: 9.5, paymentDay: 10))
-        ctx.insert(Goal(name: T("טיול לבודפשט", "Budapest trip"), emoji: "✈️", target: 4500, saved: 3000, monthly: 1500,
+        ctx.insert(FixedCharge(name: T("חדר כושר", "Gym"), amount: 75, billingDay: 1, isSubscription: false))
+        ctx.insert(Debt(name: T("הלוואה", "Loan"), balance: 24000, monthlyPayment: 800, annualRate: 9.5, paymentDay: 10))
+        ctx.insert(Goal(name: T("טיול ליוון", "Greece trip"), emoji: "✈️", target: 4500, saved: 3000, monthly: 1500,
                         deadline: now.addingDays(55)))
         ctx.insert(Goal(name: T("כרית ביטחון", "Emergency fund"), emoji: "🛟", target: 6000, saved: 1500, monthly: 500))
         ctx.insert(WishItem(title: T("אוזניות", "Headphones"), amount: 349))
