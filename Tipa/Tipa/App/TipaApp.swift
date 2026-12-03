@@ -40,6 +40,7 @@ struct TipaApp: App {
                 s.onboarded = true
             }
             if args.contains("-pro") { proStore.forced = true }
+            if args.contains("-wrap") { s.lastWrapCycle = "2000-01-01" }   // force the cycle wrap-up to appear
         }
         _settings = StateObject(wrappedValue: AppSettings.shared)
         _store = StateObject(wrappedValue: proStore)

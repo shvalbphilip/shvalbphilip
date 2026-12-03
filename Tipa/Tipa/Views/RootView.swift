@@ -42,6 +42,7 @@ struct MainTabs: View {
         .sheet(isPresented: $router.showWhatIf) { WhatIfView().withAppEnvironment(settings) }
         .overlay(alignment: .top) { ToastView() }
         .modifier(ReminderSync())
+        .modifier(CycleWrapPresenter())
         .sensoryFeedback(trigger: router.dripTick) { _, _ in settings.hapticsOn ? .impact(weight: .medium) : nil }
         .sensoryFeedback(trigger: router.tab) { _, _ in settings.hapticsOn ? .selection : nil }
     }

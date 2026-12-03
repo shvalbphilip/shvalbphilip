@@ -55,7 +55,7 @@ final class DataTests: XCTestCase {
         let s = freshSettings()
         DemoData.seed(c.mainContext, settings: s)
         let expenses = try c.mainContext.fetch(FetchDescriptor<Expense>())
-        XCTAssertGreaterThan(expenses.count, 10)
+        XCTAssertGreaterThan(expenses.count, 30)
         XCTAssertEqual(expenses.filter(\.isPendingHold).count, 2)
         XCTAssertEqual(try c.mainContext.fetch(FetchDescriptor<FixedCharge>()).count, 3)
         let snap = BudgetMath.snapshot(expenses: expenses, charges: try c.mainContext.fetch(FetchDescriptor<FixedCharge>()), settings: s)

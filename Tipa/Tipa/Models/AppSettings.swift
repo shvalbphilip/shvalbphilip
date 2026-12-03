@@ -20,6 +20,8 @@ final class AppSettings: ObservableObject {
     @Published var learned: [String: String] { didSet { d.set(learned, forKey: "learned") } }
     @Published var closedDays: [String] { didSet { d.set(closedDays, forKey: "closedDays") } }
     @Published var debugPro: Bool { didSet { d.set(debugPro, forKey: "debugPro") } }
+    /// Start-day key of the last cycle whose wrap-up was shown (or skipped).
+    @Published var lastWrapCycle: String { didSet { d.set(lastWrapCycle, forKey: "lastWrapCycle") } }
 
     init(defaults: UserDefaults) {
         d = defaults
@@ -39,6 +41,7 @@ final class AppSettings: ObservableObject {
         learned = defaults.dictionary(forKey: "learned") as? [String: String] ?? [:]
         closedDays = defaults.stringArray(forKey: "closedDays") ?? []
         debugPro = defaults.bool(forKey: "debugPro")
+        lastWrapCycle = defaults.string(forKey: "lastWrapCycle") ?? ""
         Lang.current = lang
         Money.symbol = currencySymbol
     }

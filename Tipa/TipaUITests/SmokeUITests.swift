@@ -285,4 +285,18 @@ final class FlowUITests: XCTestCase {
         sleep(1)
         shot("92-plan-empty")
     }
+
+    func test14CycleWrapAndPastCycle() {
+        let app = launch(["-seedDemo", "-pro", "-wrap"])
+        waitFor(el(app, "wrapAmount"), 30)
+        sleep(3)
+        shot("95-cycle-wrap")
+        app.buttons["wrapDone"].tap()
+        tab(app, "תובנות")
+        waitFor(app.buttons["prevCycle"])
+        app.buttons["prevCycle"].tap()
+        sleep(2)
+        XCTAssertTrue(app.staticTexts["מחזור קודם"].exists)
+        shot("96-insights-previous-cycle")
+    }
 }

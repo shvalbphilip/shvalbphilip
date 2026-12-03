@@ -28,6 +28,17 @@ enum DemoData {
             guard d >= cyc.start else { continue }
             ctx.insert(Expense(amount: r.2, title: r.3, categoryID: r.4, date: d))
         }
+        // A lighter previous cycle, so past-cycle navigation and the cycle wrap-up have something to show.
+        let previous: [(Int, Double, String, String)] = [
+            (1, 64, "סושי", "eatout"), (2, 210, "שופרסל", "groceries"), (4, 27, "רכבת", "transit"), (5, 120, "בר", "eatout"),
+            (7, 340, "נעליים", "shopping"), (9, 88, "רמי לוי", "groceries"), (11, 45, "וולט", "eatout"), (13, 14, "קפה", "eatout"),
+            (15, 260, "מתנה", "gifts"), (17, 95, "סופר פארם", "health"), (19, 72, "מכולת", "groceries"), (22, 180, "הופעה", "eatout"),
+            (24, 33, "Bird", "rides"), (26, 150, "שופרסל", "groceries"),
+        ]
+        for p in previous {
+            let d = cal.date(bySettingHour: 13, minute: 0, second: 0, of: cyc.start.addingDays(-p.0)) ?? cyc.start
+            ctx.insert(Expense(amount: p.1 * 2.1, title: p.2, categoryID: p.3, date: d))
+        }
         ctx.insert(Expense(amount: 52.5, title: T("פיקדון רכבת", "Train deposit"), categoryID: "transit", date: at(1, 7), holdRaw: 1))
         ctx.insert(Expense(amount: 52.5, title: T("פיקדון רכבת", "Train deposit"), categoryID: "transit", date: at(2, 7), holdRaw: 1))
 
@@ -44,6 +55,7 @@ enum DemoData {
         skipped.stateRaw = 2
         ctx.insert(skipped)
         settings.closedDays = (0...8).map { now.addingDays(-$0).dayKey }
+        settings.lastWrapCycle = cyc.start.dayKey
         try? ctx.save()
     }
 

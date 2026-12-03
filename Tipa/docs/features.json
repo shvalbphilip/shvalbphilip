@@ -1,29 +1,180 @@
 {
   "note": "passes=true only after a CI test exercised the feature on the simulator. 'check' names the test.",
   "features": [
-    {"id": "daily-number", "tier": "core", "outcome": "See how much is left to spend today, rebalanced across the days until payday", "check": "EngineTests.* + FlowUITests.test02", "passes": false},
-    {"id": "pay-cycle", "tier": "core", "outcome": "Budget follows the real payday (any day 1-31, short months clamp)", "check": "EngineTests.testCycle*", "passes": false},
-    {"id": "quick-text-entry", "tier": "core", "outcome": "Type 'קפה 14' and get amount, title, category and date", "check": "ParserTests.* + FlowUITests.test02", "passes": false},
-    {"id": "auto-category-learning", "tier": "core", "outcome": "App remembers a manual category choice for next time", "check": "DataTests.testLearningOnlyStoresDisagreements", "passes": false},
-    {"id": "liquid-drop", "tier": "core", "outcome": "Animated drop shows today's remaining share; reacts to spend, drag and tap", "check": "FlowUITests.test02/test03 screenshots", "passes": false},
-    {"id": "log", "tier": "core", "outcome": "Browse by day, search, filter, edit, delete with undo, repeat", "check": "FlowUITests.test03", "passes": false},
-    {"id": "persistence", "tier": "core", "outcome": "Data survives relaunch", "check": "FlowUITests.test12 + DataTests.testPersistAndFetchExpense", "passes": false},
-    {"id": "onboarding", "tier": "core", "outcome": "Three steps: idea, budget + payday with live per-day figure, reminder", "check": "FlowUITests.test01", "passes": false},
-    {"id": "holds", "tier": "value", "outcome": "Deposits/card holds are excluded until marked charged or released", "check": "DataTests.testHoldsAreNotCountedUntilCharged + FlowUITests.test04/test06", "passes": false},
-    {"id": "no-spend-day-streak", "tier": "value", "outcome": "Confirm a zero-spend day and keep a logging streak", "check": "FlowUITests.test01 + EngineTests.testStreak*", "passes": false},
-    {"id": "insights", "tier": "value", "outcome": "Daily chart vs. budget line, category donut, top repeats, habits, pace forecast", "check": "FlowUITests.test05", "passes": false},
-    {"id": "what-if", "tier": "value", "outcome": "Preview a purchase's effect on today, tomorrow and the cycle before buying", "check": "FlowUITests.test07", "passes": false},
-    {"id": "sleep-on-it", "tier": "value", "outcome": "Park a purchase for 24h, then buy or skip; skipped money is tallied", "check": "FlowUITests.test06/test07", "passes": false},
-    {"id": "subscriptions", "tier": "value", "outcome": "Fixed charges reserved from budget, renewal countdown, cancel-by alerts", "check": "DataTests.testReserved* + FlowUITests.test06", "passes": false},
-    {"id": "debts", "tier": "value", "outcome": "Payoff progress and projected end date; log a payment", "check": "EngineTests.testPayoffMonths + FlowUITests.test06", "passes": false},
-    {"id": "goals", "tier": "value", "outcome": "Savings goals with progress ring, deposit and forecast", "check": "FlowUITests.test06", "passes": false},
-    {"id": "reminders", "tier": "value", "outcome": "Daily nudge, cancel-by heads-up, 24h wish follow-up (local notifications)", "check": "DataTests.testReminderPlan (rules); delivery on device not verified in CI", "passes": false},
-    {"id": "bilingual-rtl", "tier": "value", "outcome": "Hebrew RTL and English LTR, switchable live", "check": "FlowUITests.test08", "passes": false},
-    {"id": "dark-dynamic-type", "tier": "value", "outcome": "Dark mode and large accessibility text sizes", "check": "FlowUITests.test10/test11 screenshots", "passes": false},
-    {"id": "export-backup", "tier": "ambitious", "outcome": "CSV export, full JSON backup and restore", "check": "DataTests.testBackupRoundTrip/testCSV*", "passes": false},
-    {"id": "recap-card", "tier": "ambitious", "outcome": "Shareable image recap with percentages only", "check": "FlowUITests.test05", "passes": false},
-    {"id": "pro-purchase", "tier": "ambitious", "outcome": "One-time StoreKit 2 unlock with restore; free tier gates", "check": "StoreTests.testPurchaseUnlocksPro + FlowUITests.test09", "passes": false},
-    {"id": "siri-shortcuts", "tier": "ambitious", "outcome": "Log an expense / ask what's left via Shortcuts and Siri", "check": "compiles and registers; not exercised in CI", "passes": false},
-    {"id": "face-id-lock", "tier": "ambitious", "outcome": "Optional biometric lock", "check": "compiles; not exercised in CI", "passes": false}
+    {
+      "id": "daily-number",
+      "tier": "core",
+      "outcome": "See how much is left to spend today, rebalanced across the days until payday",
+      "check": "EngineTests.* + FlowUITests.test02",
+      "passes": false
+    },
+    {
+      "id": "pay-cycle",
+      "tier": "core",
+      "outcome": "Budget follows the real payday (any day 1-31, short months clamp)",
+      "check": "EngineTests.testCycle*",
+      "passes": false
+    },
+    {
+      "id": "quick-text-entry",
+      "tier": "core",
+      "outcome": "Type 'קפה 14' and get amount, title, category and date",
+      "check": "ParserTests.* + FlowUITests.test02",
+      "passes": false
+    },
+    {
+      "id": "auto-category-learning",
+      "tier": "core",
+      "outcome": "App remembers a manual category choice for next time",
+      "check": "DataTests.testLearningOnlyStoresDisagreements",
+      "passes": false
+    },
+    {
+      "id": "liquid-drop",
+      "tier": "core",
+      "outcome": "Animated drop shows today's remaining share; reacts to spend, drag and tap",
+      "check": "FlowUITests.test02/test03 screenshots",
+      "passes": false
+    },
+    {
+      "id": "log",
+      "tier": "core",
+      "outcome": "Browse by day, search, filter, edit, delete with undo, repeat",
+      "check": "FlowUITests.test03",
+      "passes": false
+    },
+    {
+      "id": "persistence",
+      "tier": "core",
+      "outcome": "Data survives relaunch",
+      "check": "FlowUITests.test12 + DataTests.testPersistAndFetchExpense",
+      "passes": false
+    },
+    {
+      "id": "onboarding",
+      "tier": "core",
+      "outcome": "Three steps: idea, budget + payday with live per-day figure, reminder",
+      "check": "FlowUITests.test01",
+      "passes": false
+    },
+    {
+      "id": "holds",
+      "tier": "value",
+      "outcome": "Deposits/card holds are excluded until marked charged or released",
+      "check": "DataTests.testHoldsAreNotCountedUntilCharged + FlowUITests.test04/test06",
+      "passes": false
+    },
+    {
+      "id": "no-spend-day-streak",
+      "tier": "value",
+      "outcome": "Confirm a zero-spend day and keep a logging streak",
+      "check": "FlowUITests.test01 + EngineTests.testStreak*",
+      "passes": false
+    },
+    {
+      "id": "insights",
+      "tier": "value",
+      "outcome": "Daily chart vs. budget line, category donut, top repeats, habits, pace forecast",
+      "check": "FlowUITests.test05",
+      "passes": false
+    },
+    {
+      "id": "what-if",
+      "tier": "value",
+      "outcome": "Preview a purchase's effect on today, tomorrow and the cycle before buying",
+      "check": "FlowUITests.test07",
+      "passes": false
+    },
+    {
+      "id": "sleep-on-it",
+      "tier": "value",
+      "outcome": "Park a purchase for 24h, then buy or skip; skipped money is tallied",
+      "check": "FlowUITests.test06/test07",
+      "passes": false
+    },
+    {
+      "id": "subscriptions",
+      "tier": "value",
+      "outcome": "Fixed charges reserved from budget, renewal countdown, cancel-by alerts",
+      "check": "DataTests.testReserved* + FlowUITests.test06",
+      "passes": false
+    },
+    {
+      "id": "debts",
+      "tier": "value",
+      "outcome": "Payoff progress and projected end date; log a payment",
+      "check": "EngineTests.testPayoffMonths + FlowUITests.test06",
+      "passes": false
+    },
+    {
+      "id": "goals",
+      "tier": "value",
+      "outcome": "Savings goals with progress ring, deposit and forecast",
+      "check": "FlowUITests.test06",
+      "passes": false
+    },
+    {
+      "id": "reminders",
+      "tier": "value",
+      "outcome": "Daily nudge, cancel-by heads-up, 24h wish follow-up (local notifications)",
+      "check": "DataTests.testReminderPlan (rules); delivery on device not verified in CI",
+      "passes": false
+    },
+    {
+      "id": "bilingual-rtl",
+      "tier": "value",
+      "outcome": "Hebrew RTL and English LTR, switchable live",
+      "check": "FlowUITests.test08",
+      "passes": false
+    },
+    {
+      "id": "dark-dynamic-type",
+      "tier": "value",
+      "outcome": "Dark mode and large accessibility text sizes",
+      "check": "FlowUITests.test10/test11 screenshots",
+      "passes": false
+    },
+    {
+      "id": "export-backup",
+      "tier": "ambitious",
+      "outcome": "CSV export, full JSON backup and restore",
+      "check": "DataTests.testBackupRoundTrip/testCSV*",
+      "passes": false
+    },
+    {
+      "id": "recap-card",
+      "tier": "ambitious",
+      "outcome": "Shareable image recap with percentages only",
+      "check": "FlowUITests.test05",
+      "passes": false
+    },
+    {
+      "id": "pro-purchase",
+      "tier": "ambitious",
+      "outcome": "One-time StoreKit 2 unlock with restore; free tier gates",
+      "check": "StoreTests.testPurchaseUnlocksPro + FlowUITests.test09",
+      "passes": false
+    },
+    {
+      "id": "siri-shortcuts",
+      "tier": "ambitious",
+      "outcome": "Log an expense / ask what's left via Shortcuts and Siri",
+      "check": "compiles and registers; not exercised in CI",
+      "passes": false
+    },
+    {
+      "id": "face-id-lock",
+      "tier": "ambitious",
+      "outcome": "Optional biometric lock",
+      "check": "compiles; not exercised in CI",
+      "passes": false
+    },
+    {
+      "id": "cycle-wrap",
+      "tier": "value-add",
+      "outcome": "On the first open of a new pay cycle, a wrap-up sheet shows what was left/overspent, no-spend days and top category of the cycle that ended",
+      "check": "UI test14CycleWrapAndPastCycle (shots 95, 96)",
+      "passes": false
+    }
   ]
 }
