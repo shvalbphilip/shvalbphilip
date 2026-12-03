@@ -1,0 +1,3 @@
+Release build scan for debug-only hooks (9 files in bundle):
+  none found: -uiTest, -seedDemo, -fixedNow, 'Developer: unlock Pro' are absent
+  control (string that must be present): 2 file(s) contain the product id
