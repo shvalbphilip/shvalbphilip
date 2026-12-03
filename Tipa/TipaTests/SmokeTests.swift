@@ -151,6 +151,19 @@ final class ParserTests: XCTestCase {
         XCTAssertEqual(p.categoryID, "groceries")
         XCTAssertEqual(p.dayOffset, -1)
     }
+    func testForeignCurrencyMarkers() {
+        var p = QuickParser.parse("קפה 4 eur")
+        XCTAssertEqual(p.currency, "EUR"); XCTAssertEqual(p.amount, 4); XCTAssertEqual(p.title, "קפה")
+        p = QuickParser.parse("€12.5 lunch")
+        XCTAssertEqual(p.currency, "EUR"); XCTAssertEqual(p.amount, 12.5); XCTAssertEqual(p.title, "lunch")
+        p = QuickParser.parse("langos 1500ft")
+        XCTAssertEqual(p.currency, "HUF"); XCTAssertEqual(p.amount, 1500); XCTAssertEqual(p.title, "langos")
+        p = QuickParser.parse("מונית 20 דולר")
+        XCTAssertEqual(p.currency, "USD"); XCTAssertEqual(p.title, "מונית")
+        XCTAssertNil(QuickParser.parse("gift 50").currency, "ft inside a word is not forint")
+        XCTAssertNil(QuickParser.parse("קפה 14 ₪").currency)
+        XCTAssertNil(QuickParser.parse("europe trip 300").currency)
+    }
     func testShekelSymbolPrefersAdjacentNumber() {
         let p = QuickParser.parse("2 בירות ₪64")
         XCTAssertEqual(p.amount, 64)

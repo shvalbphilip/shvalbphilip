@@ -66,6 +66,24 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    Picker(T("מטבע הטיול", "Trip currency"), selection: $settings.tripCurrency) {
+                        Text(T("כבוי", "Off")).tag("")
+                        ForEach(QuickParser.foreign, id: \.code) { f in Text("\(f.code) \(f.symbol)").tag(f.code) }
+                    }
+                    .accessibilityIdentifier("tripCurrency")
+                    if !settings.tripCurrency.isEmpty {
+                        HStack {
+                            Text(T("שער: 1 \(settings.tripCurrency) שווה", "Rate: 1 \(settings.tripCurrency) equals"))
+                            AmountField(title: "0", value: $settings.tripRate).accessibilityIdentifier("tripRate")
+                            Text(settings.currencySymbol).foregroundStyle(Theme.subtle)
+                        }
+                    }
+                } header: { Text(T("מצב טיול", "Trip mode")) } footer: {
+                    Text(T("בחו\"ל? כתבו \"קפה 4 eur\" והסכום יומר לתקציב לפי השער שהגדרתם. השער ידני, בלי חיבור לרשת.",
+                           "Abroad? Type \"coffee 4 eur\" and the amount is converted into your budget at the rate you set. The rate is manual; nothing goes online."))
+                }
+
                 Section(T("תצוגה", "Display")) {
                     Picker(T("שפה", "Language"), selection: $settings.language) {
                         Text("עברית").tag("he")

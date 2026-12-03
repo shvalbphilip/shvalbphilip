@@ -8,10 +8,21 @@ struct ParsedExpense: Equatable {
     var dayOffset: Int      // 0 = today, -1 = yesterday…
     /// A leading "+" marks money coming in (refund, gift) rather than an expense.
     var isIncome = false
+    /// ISO code of a foreign currency named in the text ("12 eur", "€12"), if any.
+    var currency: String?
 }
 
 enum QuickParser {
     private static let currencyTokens = ["₪", "ש\"ח", "ש״ח", "שח", "שקלים", "שקל", "nis", "ils", "$", "€", "£"]
+    /// Foreign currencies recognised for trip mode. Letter tokens must stand alone as words.
+    static let foreign: [(code: String, symbol: String, tokens: [String])] = [
+        ("EUR", "€", ["€", "eur", "euro", "euros", "יורו", "אירו"]),
+        ("USD", "$", ["$", "usd", "dollar", "dollars", "דולר", "דולרים"]),
+        ("GBP", "£", ["£", "gbp", "pound", "pounds", "פאונד", "ליש\"ט"]),
+        ("HUF", "Ft", ["huf", "ft", "forint", "פורינט"]),
+    ]
+    static func symbol(for code: String) -> String { foreign.first { $0.code == code }?.symbol ?? code }
+
     private static let dayWords: [(String, Int)] = [("שלשום", -2), ("אתמול", -1), ("yesterday", -1), ("היום", 0), ("today", 0)]
     private static let numberRegex = try! NSRegularExpression(pattern: "\\d+(?:[.,]\\d+)?")
 
@@ -27,6 +38,23 @@ enum QuickParser {
                 offset = o
                 text.removeSubrange(r)
                 break
+            }
+        }
+
+        // Foreign currency marker (kept out of the title).
+        var currency: String?
+        outer: for f in foreign {
+            for tok in f.tokens {
+                guard let r = text.range(of: tok, options: [.caseInsensitive]) else { continue }
+                let symbolic = !(tok.first?.isLetter ?? false)
+                // Letter tokens must be whole words; a digit right before ("12eur") also counts.
+                let digitBefore = r.lowerBound > text.startIndex && text[text.index(before: r.lowerBound)].isNumber
+                let endsClean = r.upperBound == text.endIndex || !(text[r.upperBound].isLetter || text[r.upperBound].isNumber)
+                if symbolic || isWholeWord(text, r) || (digitBefore && endsClean) {
+                    currency = f.code
+                    text.replaceSubrange(r, with: " ")
+                    break outer
+                }
             }
         }
 
@@ -50,7 +78,7 @@ enum QuickParser {
         title = title.trimmingCharacters(in: CharacterSet(charactersIn: "-–—:,. "))
 
         let category = categorize(title, learned: learned)
-        return ParsedExpense(amount: amount, title: title, categoryID: category, dayOffset: offset, isIncome: isIncome)
+        return ParsedExpense(amount: amount, title: title, categoryID: category, dayOffset: offset, isIncome: isIncome, currency: currency)
     }
 
     static func number(from s: String) -> Double? {

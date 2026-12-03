@@ -60,6 +60,17 @@ final class DataTests: XCTestCase {
         XCTAssertEqual(BudgetMath.spendable(settings: s, charges: [], expenses: all, cycle: november), 3100 + 999)
     }
 
+    func testTripModeConvertsOnlyTheTripCurrency() {
+        let s = freshSettings()
+        XCTAssertNil(s.converted(10, currency: "EUR"), "off by default")
+        s.tripCurrency = "EUR"; s.tripRate = 3.95
+        XCTAssertEqual(s.converted(4, currency: "EUR"), 15.8)
+        XCTAssertNil(s.converted(4, currency: "USD"))
+        XCTAssertNil(s.converted(4, currency: nil))
+        s.tripRate = 0
+        XCTAssertNil(s.converted(4, currency: "EUR"), "no rate, no conversion")
+    }
+
     func testReservedOnlyCountsActiveIncludedCharges() {
         let a = FixedCharge(name: "A", amount: 20, billingDay: 1)
         let b = FixedCharge(name: "B", amount: 30, billingDay: 1); b.isActive = false

@@ -20,6 +20,9 @@ final class AppSettings: ObservableObject {
     @Published var learned: [String: String] { didSet { d.set(learned, forKey: "learned") } }
     @Published var closedDays: [String] { didSet { d.set(closedDays, forKey: "closedDays") } }
     @Published var debugPro: Bool { didSet { d.set(debugPro, forKey: "debugPro") } }
+    /// Trip mode: a foreign currency code ("" = off) and how many units of home currency one unit costs.
+    @Published var tripCurrency: String { didSet { d.set(tripCurrency, forKey: "tripCurrency") } }
+    @Published var tripRate: Double { didSet { d.set(tripRate, forKey: "tripRate") } }
     /// Start-day key of the last cycle whose wrap-up was shown (or skipped).
     @Published var lastWrapCycle: String { didSet { d.set(lastWrapCycle, forKey: "lastWrapCycle") } }
 
@@ -41,9 +44,19 @@ final class AppSettings: ObservableObject {
         learned = defaults.dictionary(forKey: "learned") as? [String: String] ?? [:]
         closedDays = defaults.stringArray(forKey: "closedDays") ?? []
         debugPro = defaults.bool(forKey: "debugPro")
+        tripCurrency = defaults.string(forKey: "tripCurrency") ?? ""
+        tripRate = defaults.double(forKey: "tripRate")
         lastWrapCycle = defaults.string(forKey: "lastWrapCycle") ?? ""
         Lang.current = lang
         Money.symbol = currencySymbol
+    }
+
+    var tripActive: Bool { !tripCurrency.isEmpty && tripRate > 0 }
+
+    /// Converts an amount typed in the trip currency into home currency; nil when it isn't the trip currency.
+    func converted(_ amount: Double, currency: String?) -> Double? {
+        guard tripActive, let currency, currency == tripCurrency else { return nil }
+        return (amount * tripRate * 100).rounded() / 100
     }
 
     var colorScheme: ColorScheme? { appearance == 1 ? .light : (appearance == 2 ? .dark : nil) }

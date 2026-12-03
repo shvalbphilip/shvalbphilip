@@ -203,6 +203,13 @@
       "outcome": "A scripted tour is recorded on the simulator so animations can be reviewed in motion",
       "check": "evidence/demo.mp4 + evidence/motion sheets",
       "passes": false
+    },
+    {
+      "id": "trip-mode",
+      "tier": "value-add",
+      "outcome": "With a trip currency and manual rate set, \"museum 9 eur\" is converted into the home-currency budget and the original amount is kept in the note",
+      "check": "unit testForeignCurrencyMarkers, testTripModeConvertsOnlyTheTripCurrency; UI test17",
+      "passes": false
     }
   ]
 }

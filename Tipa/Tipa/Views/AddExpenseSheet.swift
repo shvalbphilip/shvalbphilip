@@ -23,6 +23,9 @@ struct AddExpenseSheet: View {
     private var parsed: ParsedExpense { QuickParser.parse(text, learned: settings.learned) }
     private var categoryID: String { categoryOverride ?? parsed.categoryID }
     private var effectiveDate: Date { dateTouched ? date : AppClock.now.addingDays(parsed.dayOffset) }
+    /// The amount in home currency: converted when the text names the trip currency.
+    private var homeAmount: Double? { parsed.amount.map { settings.converted($0, currency: parsed.currency) ?? $0 } }
+    private var isConverted: Bool { parsed.amount != nil && settings.converted(parsed.amount ?? 0, currency: parsed.currency) != nil }
     private var canSave: Bool { (parsed.amount ?? 0) > 0 }
     private var isIncome: Bool { incomeOn || parsed.isIncome }
 
@@ -167,12 +170,20 @@ struct AddExpenseSheet: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(parsed.title.isEmpty ? cat.name : parsed.title).font(.headline).lineLimit(1)
                 Text("\(cat.name) · \(effectiveDate.relativeDayTitle())").font(.caption).foregroundStyle(Theme.subtle)
+                if isConverted, let raw = parsed.amount, let code = parsed.currency {
+                    Text(T("\u{2066}\(Money.plain(raw)) \(code)\u{2069} לפי שער \(Money.plain(settings.tripRate))", "\(Money.plain(raw)) \(code) at \(Money.plain(settings.tripRate))"))
+                        .font(.caption).foregroundStyle(Theme.accent)
+                        .accessibilityIdentifier("convertedHint")
+                } else if let code = parsed.currency, parsed.amount != nil {
+                    Text(T("כדי להמיר \(code) אוטומטית, הפעילו מצב טיול בהגדרות", "To convert \(code) automatically, turn on trip mode in Settings"))
+                        .font(.caption).foregroundStyle(Theme.warn)
+                }
             }
             Spacer()
-            Text(parsed.amount.map { (isIncome ? "+" : "") + Money.string($0, decimals: true) } ?? T("סכום?", "Amount?"))
+            Text(homeAmount.map { (isIncome ? "+" : "") + Money.string($0, decimals: true) } ?? T("סכום?", "Amount?"))
                 .font(.system(.title2, design: .rounded, weight: .bold))
                 .foregroundStyle(canSave ? (isIncome ? Theme.good : Color.primary) : Theme.subtle)
-                .contentTransition(.numericText(value: parsed.amount ?? 0))
+                .contentTransition(.numericText(value: homeAmount ?? 0))
                 .accessibilityIdentifier("parsedAmount")
         }
         .tipaCard(padding: 14)
@@ -196,8 +207,12 @@ struct AddExpenseSheet: View {
     }
 
     private func save() {
-        guard let amount = parsed.amount, amount > 0 else { return }
+        guard let amount = homeAmount, amount > 0 else { return }
         let title = parsed.title
+        // Keep the original foreign amount with the record.
+        if isConverted, let raw = parsed.amount, let code = parsed.currency, !note.contains(code) {
+            note = [note, "\(Money.plain(raw)) \(code)"].filter { !$0.isEmpty }.joined(separator: " · ")
+        }
         if categoryOverride != nil { settings.learn(title: title, categoryID: categoryID) }
         if let e = context.editing {
             e.amount = amount

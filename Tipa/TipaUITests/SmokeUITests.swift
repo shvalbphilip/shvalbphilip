@@ -369,4 +369,17 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Supermarket"].exists)
         shot("99b-log-after-import")
     }
+
+    func test17TripModeConvertsCurrency() {
+        let app = launch(["-seedDemo", "-pro", "-trip"])
+        waitFor(app.buttons["quickAdd"], 30)
+        app.buttons["quickAdd"].tap()
+        typeExpense(app, "museum 9 eur")
+        waitFor(el(app, "convertedHint"))
+        XCTAssertTrue(el(app, "parsedAmount").label.contains("36"), "9 EUR at 4 = 36, got \(el(app, "parsedAmount").label)")
+        shot("97b-trip-conversion")
+        app.buttons["saveExpense"].tap()
+        sleep(3)
+        XCTAssertTrue(dropLabel(app).contains("40"), "76 - 36 = 40, got \(dropLabel(app))")
+    }
 }
