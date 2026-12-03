@@ -12,6 +12,8 @@
 		09FDBED6147D348D22B62F8E /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587B421C6B8FCDF287FBB8B9 /* SmokeTests.swift */; };
 		13AC0D9440CB366C73C98323 /* ShotHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1F9D10424F1B5F4FE3B043 /* ShotHelpers.swift */; };
 		2977375BDB88C499CE1E86E4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E8C7E737B2570D25537CC34 /* Assets.xcassets */; };
+		59354AA96ACEE4F955748633 /* TipaAlt.storekit in Resources */ = {isa = PBXBuildFile; fileRef = EDD485BB46724D058B9C3787 /* TipaAlt.storekit */; };
+		59EE1FC58E8BDF24D3AF7CF1 /* TipaAlt.storekit in Resources */ = {isa = PBXBuildFile; fileRef = EDD485BB46724D058B9C3787 /* TipaAlt.storekit */; };
 		5FD0616CD90A497763ACACC2 /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F408D7AA37A4DEBB4147147 /* StoreTests.swift */; };
 		620E47801D89B0BFA97A9F32 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89B1C271ED0FAAD31FB3D352 /* InsightsView.swift */; };
 		6250B19A3391CCF588B97101 /* SmokeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56684920164011D7B0E60BC7 /* SmokeUITests.swift */; };
@@ -101,6 +103,7 @@
 		C0CD8536CF0DCCAA8BAC4882 /* TipaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TipaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C9272B445EFC51552F32E442 /* PlanForms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanForms.swift; sourceTree = "<group>"; };
 		CB0817A2E680C980B804617F /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		EDD485BB46724D058B9C3787 /* TipaAlt.storekit */ = {isa = PBXFileReference; path = TipaAlt.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -152,6 +155,7 @@
 			children = (
 				2E8C7E737B2570D25537CC34 /* Assets.xcassets */,
 				B1693866D7957FBC2771B051 /* Tipa.storekit */,
+				EDD485BB46724D058B9C3787 /* TipaAlt.storekit */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -326,6 +330,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6D5496F5D0F05CD978E81951 /* Tipa.storekit in Resources */,
+				59EE1FC58E8BDF24D3AF7CF1 /* TipaAlt.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -335,6 +340,7 @@
 			files = (
 				2977375BDB88C499CE1E86E4 /* Assets.xcassets in Resources */,
 				9A514DD6A0A4DED23391FA21 /* Tipa.storekit in Resources */,
+				59354AA96ACEE4F955748633 /* TipaAlt.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
