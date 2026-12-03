@@ -6,6 +6,8 @@ struct ParsedExpense: Equatable {
     var title: String
     var categoryID: String
     var dayOffset: Int      // 0 = today, -1 = yesterday…
+    /// A leading "+" marks money coming in (refund, gift) rather than an expense.
+    var isIncome = false
 }
 
 enum QuickParser {
@@ -16,6 +18,8 @@ enum QuickParser {
     static func parse(_ raw: String, learned: [String: String] = [:]) -> ParsedExpense {
         var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         var offset = 0
+        let isIncome = text.hasPrefix("+")
+        if isIncome { text.removeFirst() }
 
         // Day words
         for (word, o) in dayWords {
@@ -46,7 +50,7 @@ enum QuickParser {
         title = title.trimmingCharacters(in: CharacterSet(charactersIn: "-–—:,. "))
 
         let category = categorize(title, learned: learned)
-        return ParsedExpense(amount: amount, title: title, categoryID: category, dayOffset: offset)
+        return ParsedExpense(amount: amount, title: title, categoryID: category, dayOffset: offset, isIncome: isIncome)
     }
 
     static func number(from s: String) -> Double? {

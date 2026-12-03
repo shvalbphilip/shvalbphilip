@@ -9,7 +9,8 @@ final class Expense {
     var categoryID: String = "other"
     var date: Date = Date()
     var note: String = ""
-    /// 0 = normal expense, 1 = pending hold/deposit (not counted), 2 = hold released (never charged)
+    /// 0 = normal expense, 1 = pending hold/deposit (not counted), 2 = hold released (never charged),
+    /// 3 = one-off money in (refund, gift): raises the budget of the cycle it falls in
     var holdRaw: Int = 0
     var createdAt: Date = Date()
 
@@ -27,6 +28,7 @@ final class Expense {
     var isCounted: Bool { holdRaw == 0 }
     var isPendingHold: Bool { holdRaw == 1 }
     var isReleasedHold: Bool { holdRaw == 2 }
+    var isIncome: Bool { holdRaw == 3 }
     var category: SpendCategory { SpendCategory.get(categoryID) }
     var displayTitle: String { title.isEmpty ? category.name : title }
     var point: SpendPoint { SpendPoint(amount: amount, date: date, categoryID: categoryID, title: displayTitle) }

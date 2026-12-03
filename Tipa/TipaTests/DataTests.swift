@@ -43,6 +43,23 @@ final class DataTests: XCTestCase {
         XCTAssertEqual(snap.spentToday, 0)
     }
 
+    func testMoneyInRaisesOnlyItsOwnCycle() throws {
+        let c = Persistence.make(inMemory: true)
+        let ctx = c.mainContext
+        let s = freshSettings(); s.cycleBudget = 3100; s.paydayDay = 1
+        let base = BudgetMath.snapshot(expenses: [], charges: [], settings: s)
+        ctx.insert(Expense(amount: 220, title: "החזר", categoryID: "other", date: AppClock.now, holdRaw: 3))
+        ctx.insert(Expense(amount: 999, title: "old refund", categoryID: "other", date: d(2026, 11, 20), holdRaw: 3))
+        let all = try ctx.fetch(FetchDescriptor<Expense>())
+        let snap = BudgetMath.snapshot(expenses: all, charges: [], settings: s)
+        XCTAssertEqual(snap.budget, 3320)
+        XCTAssertEqual(snap.spentToday, 0, "money in is not an expense")
+        XCTAssertEqual(snap.leftInCycle, base.leftInCycle + 220, accuracy: 0.001)
+        XCTAssertEqual(snap.todayAllowance, base.todayAllowance + 220 / Double(snap.daysLeft), accuracy: 0.001)
+        let november = BudgetEngine.cycle(containing: d(2026, 11, 20), payday: 1)
+        XCTAssertEqual(BudgetMath.spendable(settings: s, charges: [], expenses: all, cycle: november), 3100 + 999)
+    }
+
     func testReservedOnlyCountsActiveIncludedCharges() {
         let a = FixedCharge(name: "A", amount: 20, billingDay: 1)
         let b = FixedCharge(name: "B", amount: 30, billingDay: 1); b.isActive = false

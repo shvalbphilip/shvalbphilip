@@ -316,12 +316,57 @@ final class FlowUITests: XCTestCase {
         waitFor(el(app, "wrapAmount"), 30)
         sleep(3)
         shot("95-cycle-wrap")
-        app.buttons["wrapDone"].tap()
+        // Move the leftover into the first savings goal.
+        app.buttons["wrapToGoal"].firstMatch.tap()
+        waitFor(el(app, "toast"), 5)
+        shot("95b-wrap-moved-to-goal")
         tab(app, "תובנות")
         waitFor(app.buttons["prevCycle"])
         app.buttons["prevCycle"].tap()
         sleep(2)
         XCTAssertTrue(app.staticTexts["מחזור קודם"].exists)
         shot("96-insights-previous-cycle")
+    }
+
+    func test15MoneyInRaisesToday() {
+        let app = launch(["-seedDemo", "-pro"])
+        waitFor(app.buttons["quickAdd"], 30)
+        XCTAssertTrue(dropLabel(app).contains("76"), "demo starts at 76, got \(dropLabel(app))")
+        app.buttons["quickAdd"].tap()
+        typeExpense(app, "+220 refund")
+        sleep(1)
+        shot("97-money-in-sheet")
+        app.buttons["saveExpense"].tap()
+        sleep(3)
+        // 220 spread over the 22 days left = +10 a day.
+        XCTAssertTrue(dropLabel(app).contains("86"), "expected 86 after money in, got \(dropLabel(app))")
+        shot("98-today-after-money-in")
+    }
+
+    func test16ImportPastedRows() {
+        let app = launch(["-onboarded"])
+        waitFor(app.buttons["openSettings"], 30)
+        app.buttons["openSettings"].tap()
+        let open = app.buttons["openImport"]
+        reveal(app, open)
+        waitFor(open)
+        open.tap()
+        let editor = el(app, "importText")
+        waitFor(editor)
+        editor.tap()
+        if app.buttons["Continue"].waitForExistence(timeout: 1) { app.buttons["Continue"].tap() }
+        editor.typeText("2026-12-09,Falafel,32\n2026-12-08,Supermarket,148.90\nTotal,,180.90\n")
+        sleep(1)
+        XCTAssertTrue(el(app, "importCount").label.contains("2"), "two dated rows, got \(el(app, "importCount").label)")
+        shot("99-import-preview")
+        let run = app.buttons["importRun"]
+        reveal(app, run)
+        run.tap()
+        waitFor(app.buttons["settingsDone"])
+        app.buttons["settingsDone"].tap()
+        tab(app, "יומן")
+        waitFor(app.staticTexts["Falafel"])
+        XCTAssertTrue(app.staticTexts["Supermarket"].exists)
+        shot("99b-log-after-import")
     }
 }

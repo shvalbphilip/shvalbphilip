@@ -31,7 +31,7 @@ struct InsightsView: View {
         let days = BudgetEngine.dailyTotals(cycle: cyc, spends: spends)
         let cats = BudgetEngine.categoryTotals(cycle: cyc, spends: spends)
         let total = cats.reduce(0) { $0 + $1.total }
-        let spendable = max(0, settings.cycleBudget - BudgetMath.reserved(charges))
+        let spendable = BudgetMath.spendable(settings: settings, charges: charges, expenses: expenses, cycle: cyc)
         let snap = BudgetMath.snapshot(expenses: expenses, charges: charges, settings: settings, now: now)
 
         NavigationStack {

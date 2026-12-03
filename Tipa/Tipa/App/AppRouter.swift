@@ -42,11 +42,23 @@ enum BudgetMath {
     static func reserved(_ charges: [FixedCharge]) -> Double {
         charges.filter { $0.isActive && $0.includeInBudget }.reduce(0) { $0 + $1.amount }
     }
+    /// One-off money in (refunds, gifts) logged inside the given cycle.
+    static func extra(_ expenses: [Expense], in cycle: DateInterval) -> Double {
+        expenses.filter { $0.isIncome && $0.date >= cycle.start && $0.date < cycle.end }.reduce(0) { $0 + $1.amount }
+    }
+    /// The cycle budget including one-off money in for the cycle containing `date`.
+    static func budget(settings: AppSettings, expenses: [Expense], at date: Date = AppClock.now) -> Double {
+        settings.cycleBudget + extra(expenses, in: BudgetEngine.cycle(containing: date, payday: settings.paydayDay))
+    }
+    /// What can actually be spent in the given cycle: budget + money in − reserved fixed charges.
+    static func spendable(settings: AppSettings, charges: [FixedCharge], expenses: [Expense], cycle: DateInterval) -> Double {
+        max(0, settings.cycleBudget + extra(expenses, in: cycle) - reserved(charges))
+    }
     static func spends(_ expenses: [Expense]) -> [SpendPoint] {
         expenses.filter(\.isCounted).map(\.point)
     }
     static func snapshot(expenses: [Expense], charges: [FixedCharge], settings: AppSettings, now: Date = AppClock.now) -> CycleSnapshot {
-        BudgetEngine.snapshot(now: now, budget: settings.cycleBudget, reserved: reserved(charges),
+        BudgetEngine.snapshot(now: now, budget: budget(settings: settings, expenses: expenses, at: now), reserved: reserved(charges),
                               payday: settings.paydayDay, spends: spends(expenses))
     }
     static func activeDayKeys(expenses: [Expense], settings: AppSettings) -> Set<String> {

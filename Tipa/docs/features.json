@@ -175,6 +175,34 @@
       "outcome": "On the first open of a new pay cycle, a wrap-up sheet shows what was left/overspent, no-spend days and top category of the cycle that ended",
       "check": "UI test14CycleWrapAndPastCycle (shots 95, 96)",
       "passes": false
+    },
+    {
+      "id": "money-in",
+      "tier": "value-add",
+      "outcome": "Typing \"+220 refund\" (or the Money-in toggle) raises the current cycle budget instead of counting as spend",
+      "check": "unit testMoneyInRaisesOnlyItsOwnCycle, testLeadingPlusMeansMoneyIn; UI test15 (76 -> 86)",
+      "passes": false
+    },
+    {
+      "id": "import",
+      "tier": "value-add",
+      "outcome": "Paste spreadsheet rows or open a CSV; date/amount/title columns are detected, duplicates skipped, preview before import",
+      "check": "unit ImportTests (5); UI test16",
+      "passes": false
+    },
+    {
+      "id": "wrap-to-goal",
+      "tier": "value-add",
+      "outcome": "From the cycle wrap-up, the leftover can be moved into a savings goal in one tap",
+      "check": "UI test14 (shot 95b)",
+      "passes": false
+    },
+    {
+      "id": "demo-video",
+      "tier": "evidence",
+      "outcome": "A scripted tour is recorded on the simulator so animations can be reviewed in motion",
+      "check": "evidence/demo.mp4 + evidence/motion sheets",
+      "passes": false
     }
   ]
 }

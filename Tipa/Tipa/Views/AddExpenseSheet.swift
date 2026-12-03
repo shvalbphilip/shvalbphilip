@@ -16,6 +16,7 @@ struct AddExpenseSheet: View {
     @State private var date = AppClock.now
     @State private var dateTouched = false
     @State private var isHold = false
+    @State private var incomeOn = false
     @State private var note = ""
     @FocusState private var focused: Bool
 
@@ -23,6 +24,7 @@ struct AddExpenseSheet: View {
     private var categoryID: String { categoryOverride ?? parsed.categoryID }
     private var effectiveDate: Date { dateTouched ? date : AppClock.now.addingDays(parsed.dayOffset) }
     private var canSave: Bool { (parsed.amount ?? 0) > 0 }
+    private var isIncome: Bool { incomeOn || parsed.isIncome }
 
     /// Most frequent recent entries, offered as one-tap repeats.
     private var suggestions: [(title: String, amount: Double)] {
@@ -105,6 +107,21 @@ struct AddExpenseSheet: View {
                         }
                         .padding(.vertical, 6)
                         .accessibilityIdentifier("holdToggle")
+                        .disabled(isIncome)
+                        Divider().opacity(0.5)
+                        Toggle(isOn: Binding(get: { isIncome }, set: { on in
+                            incomeOn = on
+                            if on { isHold = false } else if text.hasPrefix("+") { text.removeFirst() }
+                        })) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(T("כסף שנכנס", "Money in"))
+                                Text(T("החזר, מתנה, ביט מחבר. מגדיל את התקציב של המחזור. אפשר גם להקליד ‎+200", "Refund, gift, a friend paying you back. Raises this cycle's budget. You can also type +200"))
+                                    .font(.caption).foregroundStyle(Theme.subtle)
+                            }
+                        }
+                        .tint(Theme.good)
+                        .padding(.vertical, 6)
+                        .accessibilityIdentifier("incomeToggle")
                         Divider().opacity(0.5)
                         TextField(T("הערה (לא חובה)", "Note (optional)"), text: $note)
                             .padding(.vertical, 10)
@@ -152,9 +169,9 @@ struct AddExpenseSheet: View {
                 Text("\(cat.name) · \(effectiveDate.relativeDayTitle())").font(.caption).foregroundStyle(Theme.subtle)
             }
             Spacer()
-            Text(parsed.amount.map { Money.string($0, decimals: true) } ?? T("סכום?", "Amount?"))
+            Text(parsed.amount.map { (isIncome ? "+" : "") + Money.string($0, decimals: true) } ?? T("סכום?", "Amount?"))
                 .font(.system(.title2, design: .rounded, weight: .bold))
-                .foregroundStyle(canSave ? Color.primary : Theme.subtle)
+                .foregroundStyle(canSave ? (isIncome ? Theme.good : Color.primary) : Theme.subtle)
                 .contentTransition(.numericText(value: parsed.amount ?? 0))
                 .accessibilityIdentifier("parsedAmount")
         }
@@ -170,6 +187,7 @@ struct AddExpenseSheet: View {
             date = e.date
             dateTouched = true
             isHold = e.isPendingHold
+            incomeOn = e.isIncome
             note = e.note
         } else {
             text = context.prefill
@@ -187,11 +205,13 @@ struct AddExpenseSheet: View {
             e.categoryID = categoryID
             e.date = effectiveDate
             e.note = note
-            if isHold { e.holdRaw = 1 } else if e.holdRaw == 1 { e.holdRaw = 0 }
+            if isIncome { e.holdRaw = 3 } else if isHold { e.holdRaw = 1 } else if e.holdRaw == 1 || e.holdRaw == 3 { e.holdRaw = 0 }
         } else {
             let before = BudgetMath.snapshot(expenses: expenses, charges: charges, settings: settings)
-            ctx.insert(Expense(amount: amount, title: title, categoryID: categoryID, date: effectiveDate, note: note, holdRaw: isHold ? 1 : 0))
-            if !isHold, effectiveDate.dayKey == AppClock.now.dayKey, let r = Mood.reaction(amount: amount, snapshot: before) {
+            ctx.insert(Expense(amount: amount, title: title, categoryID: categoryID, date: effectiveDate, note: note, holdRaw: isIncome ? 3 : (isHold ? 1 : 0)))
+            if isIncome {
+                router.flash(T("נכנסו \(Money.string(amount)). הטיפה התמלאה קצת 💧", "\(Money.string(amount)) came in. The drop filled up a bit 💧"))
+            } else if !isHold, effectiveDate.dayKey == AppClock.now.dayKey, let r = Mood.reaction(amount: amount, snapshot: before) {
                 router.flash(r)
             }
         }
