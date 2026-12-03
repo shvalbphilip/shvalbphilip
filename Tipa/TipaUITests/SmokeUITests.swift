@@ -1,8 +1,10 @@
 import XCTest
 
+/// End-to-end flows driven through the real UI on the simulator. Each test also captures screenshots as evidence.
 final class FlowUITests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
+    @discardableResult
     private func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-uiTest", "-fixedNow", "2026-12-10T18:30"] + extra
@@ -10,22 +12,277 @@ final class FlowUITests: XCTestCase {
         return app
     }
 
-    func testTodayAndAddExpense() {
-        let app = launch(["-seedDemo", "-pro"])
-        XCTAssertTrue(app.buttons["addExpense"].waitForExistence(timeout: 30))
+    private func el(_ app: XCUIApplication, _ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func waitFor(_ e: XCUIElement, _ t: TimeInterval = 15, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(e.waitForExistence(timeout: t), "missing \(e)", file: file, line: line)
+    }
+
+    private func tab(_ app: XCUIApplication, _ he: String) {
+        let b = app.tabBars.buttons[he]
+        waitFor(b)
+        b.tap()
+    }
+
+    private func typeExpense(_ app: XCUIApplication, _ text: String) {
+        let field = el(app, "expenseText")
+        waitFor(field)
+        field.tap()
+        field.typeText(text)
+    }
+
+    private func dropLabel(_ app: XCUIApplication) -> String { el(app, "drop").label }
+
+    // MARK: Flows
+
+    func test01Onboarding() {
+        let app = launch()
+        waitFor(app.buttons["onboardingNext"], 30)
         sleep(2)
+        shot("10-onboarding-welcome")
+        app.buttons["onboardingNext"].tap()
+        waitFor(el(app, "onboardingBudget"))
+        app.buttons["payday-10"].tap()
+        sleep(1)
+        XCTAssertTrue(el(app, "perDay").label.contains("129"), "4000 over a 31-day cycle = 129/day, got \(el(app, "perDay").label)")
+        shot("11-onboarding-budget")
+        app.buttons["onboardingNext"].tap()
+        waitFor(el(app, "onboardingReminder"))
+        shot("12-onboarding-reminder")
+        app.buttons["onboardingNext"].tap()
+        waitFor(app.buttons["addExpense"])
+        sleep(2)
+        shot("13-today-empty")
+        // No-spend day ritual starts the streak.
+        let close = app.buttons["closeDay"]
+        if !close.isHittable { app.swipeUp() }
+        waitFor(close)
+        close.tap()
+        sleep(1)
+        XCTAssertFalse(app.buttons["closeDay"].exists)
+        app.swipeDown()
+        XCTAssertTrue(el(app, "streak").label.contains("1"), "streak should be 1, got \(el(app, "streak").label)")
+    }
+
+    func test02TodayAddExpenseAndLog() {
+        let app = launch(["-seedDemo", "-pro"])
+        waitFor(app.buttons["addExpense"], 30)
+        sleep(2)
+        XCTAssertTrue(dropLabel(app).contains("76"), "expected 76 left, got \(dropLabel(app))")
         shot("01-today-he")
         app.buttons["addExpense"].tap()
-        let field = app.textFields["expenseText"].exists ? app.textFields["expenseText"] : app.textViews["expenseText"]
-        XCTAssertTrue(field.waitForExistence(timeout: 10))
-        field.typeText("סושי 64")
+        typeExpense(app, "סושי 64")
         sleep(1)
+        XCTAssertTrue(el(app, "parsedAmount").label.contains("64"))
+        XCTAssertTrue(app.buttons["cat-eatout"].isSelected, "sushi should auto-categorise as eating out")
         shot("02-add-he")
         app.buttons["saveExpense"].tap()
         sleep(3)
+        XCTAssertTrue(dropLabel(app).contains("12"), "expected 12 left after spending 64, got \(dropLabel(app))")
         shot("03-today-after-add")
-        app.tabBars.buttons.element(boundBy: 1).tap()
-        sleep(1)
+        tab(app, "יומן")
+        waitFor(app.staticTexts["סושי"])
         shot("04-log")
+    }
+
+    func test03QuickAddBarOverspendAndUndo() {
+        let app = launch(["-seedDemo", "-pro"])
+        waitFor(app.buttons["quickAdd"], 30)
+        app.buttons["quickAdd"].tap()
+        typeExpense(app, "jacket 300")
+        app.buttons["saveExpense"].tap()
+        sleep(3)
+        XCTAssertTrue(dropLabel(app).contains("224"), "expected over by 224, got \(dropLabel(app))")
+        shot("05-today-over")
+        // Delete it from the log and undo.
+        tab(app, "יומן")
+        let row = app.staticTexts["jacket"]
+        waitFor(row)
+        row.swipeRight()   // trailing edge is on the left in RTL
+        let del = app.buttons["מחיקה"]
+        if del.waitForExistence(timeout: 3) { del.tap() }
+        sleep(1)
+        XCTAssertFalse(app.staticTexts["jacket"].exists, "row should be deleted")
+        waitFor(app.buttons["undoDelete"], 5)
+        shot("06-log-undo")
+        app.buttons["undoDelete"].tap()
+        waitFor(app.staticTexts["jacket"], 5)
+    }
+
+    func test04EditExpenseAndHold() {
+        let app = launch(["-seedDemo", "-pro"])
+        waitFor(app.buttons["addExpense"], 30)
+        app.buttons["addExpense"].tap()
+        typeExpense(app, "deposit 50")
+        el(app, "holdToggle").switches.firstMatch.tap()
+        app.buttons["saveExpense"].tap()
+        sleep(2)
+        XCTAssertTrue(dropLabel(app).contains("76"), "a hold must not change today's number, got \(dropLabel(app))")
+        tab(app, "תכנון")
+        waitFor(app.buttons["holdCharged"])
+        shot("07-plan-top")
+    }
+
+    func test05Insights() {
+        let app = launch(["-seedDemo", "-pro"])
+        tab(app, "תובנות")
+        waitFor(el(app, "paceLine"), 30)
+        sleep(2)
+        shot("20-insights-top")
+        app.swipeUp()
+        sleep(1)
+        shot("21-insights-categories")
+        app.swipeUp()
+        app.swipeUp()
+        let make = app.buttons["makeRecap"]
+        waitFor(make)
+        make.tap()
+        waitFor(el(app, "shareRecap"))
+        sleep(1)
+        shot("22-insights-recap")
+    }
+
+    func test06PlanActions() {
+        let app = launch(["-seedDemo", "-pro"])
+        tab(app, "תכנון")
+        waitFor(app.buttons["wishSkip"], 30)
+        app.buttons["wishSkip"].tap()
+        sleep(1)
+        XCTAssertFalse(app.buttons["wishSkip"].exists, "skipped wish leaves the waiting list")
+        waitFor(app.buttons["holdReleased"])
+        app.buttons["holdReleased"].firstMatch.tap()
+        sleep(1)
+        XCTAssertEqual(app.buttons.matching(identifier: "holdReleased").count, 1, "one of two holds resolved")
+        app.swipeUp()
+        sleep(1)
+        shot("30-plan-subscriptions")
+        // Add a subscription through the form.
+        let add = app.buttons["addCharge"]
+        if !add.isHittable { app.swipeDown() }
+        waitFor(add)
+        add.tap()
+        let name = el(app, "chargeName")
+        waitFor(name)
+        name.tap(); name.typeText("Netflix")
+        let amount = el(app, "chargeAmount")
+        amount.tap(); amount.typeText("55")
+        shot("31-charge-form")
+        app.buttons["formSave"].tap()
+        waitFor(app.staticTexts["Netflix"])
+        app.swipeUp()
+        app.swipeUp()
+        let pay = app.buttons["debtPay"]
+        waitFor(pay)
+        pay.tap()
+        let dep = app.buttons["goalDeposit"].firstMatch
+        waitFor(dep)
+        dep.tap()
+        sleep(1)
+        shot("32-plan-debts-goals")
+    }
+
+    func test07WhatIfSleepOnIt() {
+        let app = launch(["-seedDemo", "-pro"])
+        waitFor(app.buttons["whatIf"], 30)
+        app.buttons["whatIf"].tap()
+        let f = el(app, "whatIfText")
+        waitFor(f)
+        f.typeText("guitar pedal 420")
+        sleep(2)
+        waitFor(el(app, "whatIfVerdict"))
+        shot("40-whatif")
+        app.buttons["whatIfSleep"].tap()
+        sleep(1)
+        shot("41-whatif-toast")
+        tab(app, "תכנון")
+        waitFor(app.staticTexts["guitar pedal"])
+    }
+
+    func test08SettingsLanguageSwitch() {
+        let app = launch(["-seedDemo", "-pro"])
+        waitFor(app.buttons["openSettings"], 30)
+        app.buttons["openSettings"].tap()
+        waitFor(el(app, "budgetField"))
+        shot("50-settings-he")
+        el(app, "languagePicker").tap()
+        app.buttons["English"].tap()
+        sleep(2)
+        shot("51-settings-en")
+        app.buttons["settingsDone"].tap()
+        waitFor(app.tabBars.buttons["Today"])
+        sleep(2)
+        XCTAssertTrue(dropLabel(app).contains("left today"), "got \(dropLabel(app))")
+        shot("52-today-en")
+        app.tabBars.buttons["Plan"].tap()
+        sleep(1)
+        shot("53-plan-en")
+    }
+
+    func test09FreeTierGateAndPaywall() {
+        let app = launch(["-seedDemo"])
+        tab(app, "תובנות")
+        waitFor(el(app, "paceLine"), 30)
+        app.swipeUp()
+        let gate = app.buttons["proGate"].firstMatch
+        waitFor(gate)
+        shot("60-insights-free")
+        gate.tap()
+        waitFor(app.buttons["buyPro"])
+        waitFor(app.buttons["restorePro"])
+        sleep(1)
+        shot("61-paywall")
+        app.buttons["closePaywall"].tap()
+    }
+
+    func test10DarkModeLargeText() {
+        let app = launch(["-seedDemo", "-pro", "-dark", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityM"])
+        waitFor(app.buttons["addExpense"], 30)
+        sleep(2)
+        shot("70-today-dark-large")
+        app.swipeUp()
+        sleep(1)
+        shot("71-today-dark-large-scrolled")
+        tab(app, "תכנון")
+        sleep(1)
+        shot("72-plan-dark-large")
+    }
+
+    func test11DarkDefault() {
+        let app = launch(["-seedDemo", "-pro", "-dark"])
+        waitFor(app.buttons["addExpense"], 30)
+        sleep(2)
+        shot("73-today-dark")
+        tab(app, "תובנות")
+        sleep(2)
+        shot("74-insights-dark")
+    }
+
+    func test12PersistenceAcrossRelaunch() {
+        var app = launch(["-persist", "-wipe", "-onboarded"])
+        waitFor(app.buttons["addExpense"], 30)
+        app.buttons["addExpense"].tap()
+        typeExpense(app, "falafel 23")
+        app.buttons["saveExpense"].tap()
+        sleep(2)
+        app.terminate()
+        app = launch(["-persist", "-onboarded"])
+        waitFor(app.buttons["addExpense"], 30)
+        waitFor(app.staticTexts["falafel"], 10)
+        shot("80-persisted-after-relaunch")
+        app.terminate()
+        launch(["-persist", "-wipe", "-onboarded"]).terminate()   // leave the simulator clean
+    }
+
+    func test13EmptyStates() {
+        let app = launch(["-onboarded"])
+        tab(app, "יומן")
+        sleep(1)
+        shot("90-log-empty")
+        tab(app, "תובנות")
+        sleep(1)
+        shot("91-insights-empty")
+        tab(app, "תכנון")
+        sleep(1)
+        shot("92-plan-empty")
     }
 }
