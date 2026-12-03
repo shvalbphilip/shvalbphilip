@@ -1,4 +1,5 @@
-TipaTests/StoreTests.swift:27: error: -[TipaTests.StoreTests testPurchaseUnlocksPro] : failed - [Tipa] product did not load: no product returned
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
 TipaTests/StoreTests.swift:27: error: -[TipaTests.StoreTests testPurchaseUnlocksProAltConfig] : failed - [TipaAlt] product did not load: no product returned
-TipaUITests/SmokeUITests.swift:125: error: -[TipaUITests.FlowUITests test03QuickAddBarOverspendAndUndo] : Failed to swipe left "jacket" StaticText: Find single matching element. Multiple matching elements found for <XCUIElementQuery: 0x1078e3cf0>.
-TipaUITests/SmokeUITests.swift:25: error: -[TipaUITests.FlowUITests test10DarkModeLargeText] : XCTAssertTrue failed - missing "תכנון" Button
+TipaTests/StoreTests.swift:27: error: -[TipaTests.StoreTests testPurchaseUnlocksPro] : failed - [Tipa] product did not load: no product returned
+TipaUITests/SmokeUITests.swift:143: error: -[TipaUITests.FlowUITests test03QuickAddBarOverspendAndUndo] : XCTAssertTrue failed - missing "undoDelete" Button
+TipaUITests/SmokeUITests.swift:24: error: -[TipaUITests.FlowUITests test06PlanActions] : Failed to get matching snapshots: Timed out while evaluating UI query.
