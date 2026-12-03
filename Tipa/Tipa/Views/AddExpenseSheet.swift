@@ -26,7 +26,7 @@ struct AddExpenseSheet: View {
     /// The amount in home currency: converted when the text names the trip currency.
     private var homeAmount: Double? { parsed.amount.map { settings.converted($0, currency: parsed.currency) ?? $0 } }
     private var isConverted: Bool { parsed.amount != nil && settings.converted(parsed.amount ?? 0, currency: parsed.currency) != nil }
-    private var canSave: Bool { (parsed.amount ?? 0) > 0 }
+    private var canSave: Bool { homeAmount.flatMap(InputGuard.amount) != nil }
     private var isIncome: Bool { incomeOn || parsed.isIncome }
 
     /// Most frequent recent entries, offered as one-tap repeats.
@@ -214,8 +214,9 @@ struct AddExpenseSheet: View {
     }
 
     private func save() {
-        guard let amount = homeAmount, amount > 0 else { return }
-        let title = parsed.title
+        guard let amount = homeAmount.flatMap(InputGuard.amount) else { return }
+        let title = InputGuard.title(parsed.title)
+        note = InputGuard.note(note)
         // Keep the original foreign amount with the record.
         if isConverted, let raw = parsed.amount, let code = parsed.currency, !note.contains(code) {
             note = [note, "\(Money.plain(raw)) \(code)"].filter { !$0.isEmpty }.joined(separator: " · ")

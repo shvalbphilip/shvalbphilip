@@ -143,7 +143,7 @@ struct OnboardingView: View {
         }
         settings.cycleBudget = budget
         settings.paydayDay = payday
-        let isTest = ProcessInfo.processInfo.arguments.contains("-uiTest")
+        let isTest = AppRouter.underUITest
         if wantsReminder && !isTest {
             Task {
                 if await Reminders.requestAuthorization() {

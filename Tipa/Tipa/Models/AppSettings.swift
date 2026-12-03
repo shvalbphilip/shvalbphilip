@@ -66,8 +66,8 @@ final class AppSettings: ObservableObject {
 
     /// What a parsed line means in the books: home-currency amount and the record kind (0 expense, 3 money in).
     func resolved(_ p: ParsedExpense) -> (amount: Double, holdRaw: Int)? {
-        guard let raw = p.amount, raw > 0 else { return nil }
-        return (converted(raw, currency: p.currency) ?? raw, p.isIncome ? 3 : 0)
+        guard let raw = p.amount, raw > 0, let amount = InputGuard.amount(converted(raw, currency: p.currency) ?? raw) else { return nil }
+        return (amount, p.isIncome ? 3 : 0)
     }
 
     var colorScheme: ColorScheme? { appearance == 1 ? .light : (appearance == 2 ? .dark : nil) }

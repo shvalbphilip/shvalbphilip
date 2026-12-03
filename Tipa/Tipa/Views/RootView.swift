@@ -144,7 +144,7 @@ struct ReminderSync: ViewModifier {
 
     func body(content: Content) -> some View {
         content.task(id: signature) {
-            guard !ProcessInfo.processInfo.arguments.contains("-uiTest") else { return }
+            guard !AppRouter.underUITest else { return }
             await Reminders.sync(settings: settings, charges: charges, wishes: wishes)
         }
     }

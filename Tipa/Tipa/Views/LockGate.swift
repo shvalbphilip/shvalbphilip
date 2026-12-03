@@ -14,7 +14,7 @@ struct LockGate: ViewModifier {
     func body(content: Content) -> some View {
         content
             .overlay {
-                if settings.lockEnabled && locked {
+                if settings.lockEnabled && (locked || scenePhase != .active) {
                     ZStack {
                         AppBackground()
                         VStack(spacing: 18) {
@@ -33,7 +33,7 @@ struct LockGate: ViewModifier {
                     .transition(.opacity)
                 }
             }
-            .onAppear { if settings.lockEnabled { locked = true; autoPrompt = true } }
+            .onAppear { if settings.lockEnabled { locked = true; router.locked = true; autoPrompt = true } }
             .onChange(of: scenePhase) { _, phase in
                 guard settings.lockEnabled else { return }
                 if phase == .background {
@@ -44,6 +44,7 @@ struct LockGate: ViewModifier {
                 if phase == .active && locked && autoPrompt { autoPrompt = false; authenticate() }
             }
             .onChange(of: settings.lockEnabled) { _, on in if !on { locked = false } }
+            .onChange(of: locked) { _, v in router.locked = v }
     }
 
     private func authenticate() {

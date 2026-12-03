@@ -26,7 +26,8 @@ enum DataPort {
         var tripRate: Double? = nil
     }
 
-    static func csvField(_ s: String) -> String {
+    static func csvField(_ raw: String) -> String {
+        let s = InputGuard.csvSafe(raw)
         if s.contains(",") || s.contains("\"") || s.contains("\n") { return "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" }
         return s
     }
@@ -78,6 +79,7 @@ enum DataPort {
     }
 
     static func decode(_ data: Data) throws -> Backup {
+        guard data.count <= InputGuard.maxBackupBytes else { throw InputTooLarge() }
         let dec = JSONDecoder()
         dec.dateDecodingStrategy = .iso8601
         return try dec.decode(Backup.self, from: data)
@@ -94,33 +96,50 @@ enum DataPort {
     @MainActor
     @discardableResult
     static func restore(_ b: Backup, into ctx: ModelContext, settings: AppSettings) -> Int {
+        // A backup is an untrusted file: every value is clamped or dropped before it reaches the store.
+        let G = InputGuard.self
+        let cap = G.maxBackupItems
+        func day(_ d: Int) -> Int { min(max(d, 1), 31) }
         DemoData.clear(ctx)
-        settings.cycleBudget = b.cycleBudget
-        settings.paydayDay = b.paydayDay
+        settings.cycleBudget = G.balance(b.cycleBudget)
+        settings.paydayDay = day(b.paydayDay)
         // The streak and learned categories belong to the restored data, not to whatever was here before.
-        settings.closedDays = b.closedDays ?? []
-        settings.learned = b.learned ?? [:]
-        if let c = b.currencySymbol { settings.currencySymbol = c }
-        if let t = b.tripCurrency { settings.tripCurrency = t }
-        if let r = b.tripRate { settings.tripRate = r }
-        for e in b.expenses { ctx.insert(Expense(amount: e.amount, title: e.title, categoryID: e.categoryID, date: e.date, note: e.note, holdRaw: e.holdRaw)) }
-        for c in b.charges {
-            let m = FixedCharge(name: c.name, amount: c.amount, billingDay: c.billingDay, isSubscription: c.isSubscription, cancelBy: c.cancelBy, includeInBudget: c.includeInBudget, note: c.note)
+        settings.closedDays = (b.closedDays ?? []).prefix(5_000).filter { $0.count == 10 && $0.allSatisfy { $0.isNumber || $0 == "-" } }
+        var learned: [String: String] = [:]
+        for (k, v) in (b.learned ?? [:]).prefix(2_000) where SpendCategory.byID[v] != nil { learned[G.title(k)] = v }
+        settings.learned = learned
+        if let c = b.currencySymbol { let s = G.text(c, limit: 4); if !s.isEmpty { settings.currencySymbol = s } }
+        if let t = b.tripCurrency { settings.tripCurrency = QuickParser.foreign.contains { $0.code == t } ? t : "" }
+        if let r = b.tripRate { settings.tripRate = (r.isFinite && r > 0 && r <= 100_000) ? r : 0 }
+        var restored = 0
+        for e in b.expenses.prefix(cap) {
+            guard let amount = G.amount(e.amount) else { continue }
+            let category = SpendCategory.byID[e.categoryID] != nil ? e.categoryID : "other"
+            ctx.insert(Expense(amount: amount, title: G.title(e.title), categoryID: category, date: e.date, note: G.note(e.note), holdRaw: (0...3).contains(e.holdRaw) ? e.holdRaw : 0))
+            restored += 1
+        }
+        for c in b.charges.prefix(cap) {
+            guard let amount = G.amount(c.amount) else { continue }
+            let m = FixedCharge(name: G.title(c.name), amount: amount, billingDay: day(c.billingDay), isSubscription: c.isSubscription, cancelBy: c.cancelBy, includeInBudget: c.includeInBudget, note: G.note(c.note))
             m.isActive = c.isActive
             ctx.insert(m)
         }
-        for d in b.debts {
-            let m = Debt(name: d.name, balance: d.balance, monthlyPayment: d.monthlyPayment, annualRate: d.annualRate, paymentDay: d.paymentDay)
-            m.originalBalance = d.originalBalance
+        for d in b.debts.prefix(cap) {
+            let rate = (d.annualRate.isFinite && d.annualRate >= 0) ? min(d.annualRate, 100) : 0
+            let m = Debt(name: G.title(d.name), balance: G.balance(d.balance), monthlyPayment: G.balance(d.monthlyPayment), annualRate: rate, paymentDay: day(d.paymentDay))
+            m.originalBalance = max(G.balance(d.originalBalance), m.balance)
             ctx.insert(m)
         }
-        for g in b.goals { ctx.insert(Goal(name: g.name, emoji: g.emoji, target: g.target, saved: g.saved, monthly: g.monthly, deadline: g.deadline)) }
-        for w in b.wishes {
-            let m = WishItem(title: w.title, amount: w.amount)
-            m.createdAt = w.createdAt; m.decideAfter = w.decideAfter; m.stateRaw = w.stateRaw
+        for g in b.goals.prefix(cap) {
+            ctx.insert(Goal(name: G.title(g.name), emoji: G.text(g.emoji, limit: 4), target: G.balance(g.target), saved: G.balance(g.saved), monthly: G.balance(g.monthly), deadline: g.deadline))
+        }
+        for w in b.wishes.prefix(cap) {
+            guard let amount = G.amount(w.amount) else { continue }
+            let m = WishItem(title: G.title(w.title), amount: amount)
+            m.createdAt = w.createdAt; m.decideAfter = w.decideAfter; m.stateRaw = (0...2).contains(w.stateRaw) ? w.stateRaw : 0
             ctx.insert(m)
         }
         try? ctx.save()
-        return b.expenses.count
+        return restored
     }
 }

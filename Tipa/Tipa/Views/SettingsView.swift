@@ -172,6 +172,7 @@ struct SettingsView: View {
                     let url = try result.get()
                     let scoped = url.startAccessingSecurityScopedResource()
                     defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                    guard InputGuard.fileSize(url) <= InputGuard.maxBackupBytes else { throw InputTooLarge() }
                     let backup = try DataPort.decode(Data(contentsOf: url))
                     let n = DataPort.restore(backup, into: ctx, settings: settings)
                     message = T("שוחזרו \(n) הוצאות.", "Restored \(n) expenses.")

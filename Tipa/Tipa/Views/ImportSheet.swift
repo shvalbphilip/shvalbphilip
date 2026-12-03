@@ -114,7 +114,9 @@ struct ImportSheet: View {
                 guard case .success(let url) = result else { return }
                 let scoped = url.startAccessingSecurityScopedResource()
                 defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                if let data = try? Data(contentsOf: url), let s = String(data: data, encoding: .utf8) ?? String(data: data, encoding: Self.hebrewWindows) {
+                if InputGuard.fileSize(url) > InputGuard.maxImportBytes {
+                    fileError = T("הקובץ גדול מדי (עד 2MB). פצלו אותו לכמה קבצים.", "That file is too large (2 MB max). Split it into smaller files.")
+                } else if let data = try? Data(contentsOf: url), let s = String(data: data, encoding: .utf8) ?? String(data: data, encoding: Self.hebrewWindows) {
                     text = s; fileError = nil
                 } else {
                     fileError = T("לא הצלחנו לקרוא את הקובץ. נסו לשמור אותו כ־CSV בקידוד UTF-8.", "We couldn't read that file. Try saving it as CSV with UTF-8 encoding.")

@@ -90,6 +90,7 @@ struct CycleWrapView: View {
 struct CycleWrapPresenter: ViewModifier {
     @EnvironmentObject private var settings: AppSettings
     @Environment(\.scenePhase) private var scenePhase
+    @EnvironmentObject private var router: AppRouter
     @Query private var expenses: [Expense]
     @State private var wrap: WrapItem?
 
@@ -100,9 +101,12 @@ struct CycleWrapPresenter: ViewModifier {
             .sheet(item: $wrap) { w in CycleWrapView(cycle: w.cycle).withAppEnvironment(settings) }
             .onAppear(perform: check)
             .onChange(of: scenePhase) { _, p in if p == .active { check() } }
+            .onChange(of: router.locked) { _, isLocked in if isLocked { wrap = nil } else { check() } }
     }
 
     private func check() {
+        // Never show spending totals on top of the lock screen.
+        guard !(settings.lockEnabled && router.locked) else { return }
         let current = BudgetEngine.cycle(containing: AppClock.now, payday: settings.paydayDay)
         let key = current.start.dayKey
         defer { settings.lastWrapCycle = key }

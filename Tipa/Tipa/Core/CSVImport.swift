@@ -90,9 +90,12 @@ enum CSVImport {
     /// Parses the text. A row is kept when it has a recognisable date and a non-zero amount; the title is the
     /// longest remaining text cell. Bank exports list charges as negatives, so the sign is ignored.
     static func parse(_ text: String) -> Result {
-        let clean = text.replacingOccurrences(of: "\u{FEFF}", with: "")
-        let lines = clean.split(whereSeparator: \.isNewline).map(String.init).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-        guard !lines.isEmpty else { return Result() }
+        // Bound the work: a hostile or accidental giant paste must not freeze or kill the app.
+        let clean = String(text.prefix(InputGuard.maxImportBytes)).replacingOccurrences(of: "\u{FEFF}", with: "")
+        let allLines = clean.split(whereSeparator: \.isNewline).map(String.init).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        guard !allLines.isEmpty else { return Result() }
+        let lines = Array(allLines.prefix(InputGuard.maxImportRows + 1))
+        let overflow = allLines.count - lines.count
         let delim = delimiter(for: clean)
         let table = lines.map { split($0, delimiter: delim) }
 
@@ -138,8 +141,10 @@ enum CSVImport {
             }
             var kind = 0
             if let sc = statusCol, sc < row.count { kind = kinds[row[sc].lowercased()] ?? 0 }
-            result.rows.append(Row(date: d, amount: abs(a), title: title, kind: kind))
+            guard let safeAmount = InputGuard.amount(abs(a)) else { result.skipped += 1; continue }
+            result.rows.append(Row(date: d, amount: safeAmount, title: InputGuard.title(InputGuard.csvUnsafe(title)), kind: kind))
         }
+        result.skipped += overflow
         return result
     }
 }

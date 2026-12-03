@@ -16,6 +16,16 @@ struct UndoItem: Equatable {
 }
 
 final class AppRouter: ObservableObject {
+    /// True only in a debug build launched by the UI tests.
+    static var underUITest: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-uiTest")
+        #else
+        return false
+        #endif
+    }
+    /// Set by the lock screen; sheets that reveal figures wait while it is true.
+    @Published var locked = AppSettings.shared.lockEnabled
     @Published var tab = 0
     @Published var addContext: AddContext?
     @Published var showSettings = false

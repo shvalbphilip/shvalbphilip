@@ -17,7 +17,7 @@ struct LogExpenseIntent: AppIntent {
             return .result(dialog: IntentDialog(stringLiteral: T("לא מצאתי סכום. נסו למשל ״קפה 14״.", "I couldn't find an amount. Try “coffee 14”.")))
         }
         let ctx = Persistence.shared.mainContext
-        ctx.insert(Expense(amount: entry.amount, title: parsed.title, categoryID: parsed.categoryID, date: AppClock.now.addingDays(parsed.dayOffset), holdRaw: entry.holdRaw))
+        ctx.insert(Expense(amount: entry.amount, title: InputGuard.title(parsed.title), categoryID: parsed.categoryID, date: AppClock.now.addingDays(parsed.dayOffset), holdRaw: entry.holdRaw))
         try ctx.save()
         let snap = IntentSupport.snapshot(ctx: ctx, settings: settings)
         return .result(dialog: IntentDialog(stringLiteral: T("נרשם. נשאר להיום \(Money.plain(snap.leftToday.rounded())) \(Money.symbol).",

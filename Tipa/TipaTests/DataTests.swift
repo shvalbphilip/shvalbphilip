@@ -106,7 +106,7 @@ final class DataTests: XCTestCase {
         let s1 = freshSettings()
         DemoData.seed(c1.mainContext, settings: s1)
         s1.closedDays = ["2026-12-01"]
-        s1.learned = ["falafel": "food"]
+        s1.learned = ["falafel": "eatout"]
         let data = try DataPort.encode(try DataPort.makeBackup(c1.mainContext, settings: s1))
 
         let c2 = Persistence.make(inMemory: true)
@@ -119,7 +119,7 @@ final class DataTests: XCTestCase {
         XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<Goal>()).count, 2)
         XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<WishItem>()).filter { $0.stateRaw == 2 }.count, 1)
         XCTAssertEqual(s2.closedDays, ["2026-12-01"], "the streak travels with the backup and replaces what was there")
-        XCTAssertEqual(s2.learned["falafel"], "food")
+        XCTAssertEqual(s2.learned["falafel"], "eatout")
 
         // A version-1 file (without the later fields) still opens.
         var json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])

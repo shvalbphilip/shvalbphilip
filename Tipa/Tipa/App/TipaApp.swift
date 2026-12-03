@@ -13,7 +13,12 @@ struct TipaApp: App {
             guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
             return args[i + 1]
         }
+        _ = value
         let proStore = ProStore()
+        InputGuard.purgeExports()
+        // Test hooks (throwaway store, fixed clock, forced Pro) exist only in debug builds.
+        // A release build ignores every one of these arguments; CI checks the release binary for their names.
+        #if DEBUG
         if args.contains("-uiTest") {
             // Hermetic launch for automated tests: throwaway defaults, in-memory database, optional fixed clock.
             let suite = "app.tipa.uitest"
@@ -43,6 +48,7 @@ struct TipaApp: App {
             if args.contains("-trip") { s.tripCurrency = "EUR"; s.tripRate = 4 }
             if args.contains("-wrap") { s.lastWrapCycle = "2000-01-01" }   // force the cycle wrap-up to appear
         }
+        #endif
         _settings = StateObject(wrappedValue: AppSettings.shared)
         _store = StateObject(wrappedValue: proStore)
     }

@@ -34,7 +34,7 @@ enum QuickParser {
 
     /// `literal` is used when re-opening a saved expense: its title is kept as is (no day words, no bill split).
     static func parse(_ raw: String, learned: [String: String] = [:], literal: Bool = false) -> ParsedExpense {
-        var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        var text = String(raw.prefix(InputGuard.maxInputChars)).trimmingCharacters(in: .whitespacesAndNewlines)
         var offset = 0
         let isIncome = text.hasPrefix("+")
         if isIncome { text.removeFirst() }

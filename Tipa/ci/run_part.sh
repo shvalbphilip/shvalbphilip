@@ -42,6 +42,18 @@ PY
       echo "StoreKit purchase test: no iOS 26.0-26.2 simulator runtime on this runner; not run on an older runtime." > out/storekit.txt
     fi
     cat out/storekit.txt
+    # Security check: the release binary must not contain the debug-only test hooks (forced Pro, throwaway store, fixed clock).
+    xcodebuild build -project Tipa.xcodeproj -scheme Tipa -configuration Release -destination 'generic/platform=iOS Simulator' \
+      -derivedDataPath ddrel CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|\*\* BUILD" | head -20
+    APP=ddrel/Build/Products/Release-iphonesimulator/Tipa.app
+    { echo "Release build scan for debug-only hooks ($(ls "$APP" 2>/dev/null | wc -l | tr -d ' ') files in bundle):"
+      if [ ! -d "$APP" ]; then echo "  RELEASE BUILD FAILED - not checked"; echo fail > "out/$PART.status"
+      else
+        HITS=$(grep -rlaE -- "-seedDemo|-fixedNow|-uiTest|Developer: unlock Pro" "$APP" || true)
+        if [ -n "$HITS" ]; then echo "  FOUND in: $HITS"; echo fail > "out/$PART.status"; else echo "  none found: -uiTest, -seedDemo, -fixedNow, 'Developer: unlock Pro' are absent"; fi
+        echo "  control (string that must be present): $(grep -rlaE "app.tipa.pro.lifetime" "$APP" | wc -l | tr -d ' ') file(s) contain the product id"
+      fi; } > out/release-hooks.txt
+    cat out/release-hooks.txt
     cp -R Tipa.xcodeproj out/Tipa.xcodeproj
     xcodebuild -version > out/toolchain.txt; echo "Simulator: ${SIMDESC:-unknown}" >> out/toolchain.txt
     ;;
