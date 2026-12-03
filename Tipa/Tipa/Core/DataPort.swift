@@ -36,7 +36,7 @@ enum DataPort {
     @MainActor
     static func exportCSV(_ ctx: ModelContext) throws -> URL {
         let all = try ctx.fetch(FetchDescriptor<Expense>())
-        let text = csv(all.map { ($0.date, $0.amount, $0.displayTitle, $0.category.he, $0.isCounted ? "counted" : ($0.isPendingHold ? "hold-pending" : "hold-released"), $0.note) })
+        let text = csv(all.map { ($0.date, $0.amount, $0.displayTitle, $0.category.he, $0.isCounted ? "counted" : ($0.isIncome ? "money-in" : ($0.isPendingHold ? "hold-pending" : "hold-released")), $0.note) })
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tipa-expenses-\(AppClock.now.dayKey).csv")
         // BOM so spreadsheet apps open Hebrew correctly.
         try ("\u{FEFF}" + text).data(using: .utf8)!.write(to: url, options: .atomic)

@@ -15,6 +15,7 @@ struct SettingsView: View {
     @State private var csvURL: URL?
     @State private var backupURL: URL?
     @State private var importing = false
+    @State private var showImport = false
     @State private var confirmReset = false
     @State private var confirmDemo = false
     @State private var message: String?
@@ -108,6 +109,8 @@ struct SettingsView: View {
                     exportRow(title: T("גיבוי מלא (JSON)", "Full backup (JSON)"), symbol: "externaldrive", url: backupURL, id: "exportBackup") {
                         backupURL = try? DataPort.exportBackup(ctx, settings: settings)
                     }
+                    Button { showImport = true } label: { Label(T("ייבוא הוצאות (CSV / הדבקה)", "Import expenses (CSV / paste)"), systemImage: "square.and.arrow.down") }
+                        .accessibilityIdentifier("openImport")
                     Button { importing = true } label: { Label(T("שחזור מגיבוי", "Restore from backup"), systemImage: "arrow.down.doc") }
                     Button { confirmDemo = true } label: { Label(T("טעינת נתוני הדגמה", "Load demo data"), systemImage: "wand.and.stars") }
                         .accessibilityIdentifier("loadDemo")
@@ -145,6 +148,7 @@ struct SettingsView: View {
                     message = T("נתוני הדגמה נטענו. אלה לא נתונים אמיתיים.", "Demo data loaded. These are not real figures.")
                 }
             }
+            .sheet(isPresented: $showImport) { ImportSheet().withAppEnvironment(settings) }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
                 do {
                     let url = try result.get()

@@ -339,4 +339,31 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(dropLabel(app).contains("86"), "expected 86 after money in, got \(dropLabel(app))")
         shot("98-today-after-money-in")
     }
+
+    func test16ImportPastedRows() {
+        let app = launch(["-onboarded"])
+        waitFor(app.buttons["openSettings"], 30)
+        app.buttons["openSettings"].tap()
+        let open = app.buttons["openImport"]
+        reveal(app, open)
+        waitFor(open)
+        open.tap()
+        let editor = el(app, "importText")
+        waitFor(editor)
+        editor.tap()
+        if app.buttons["Continue"].waitForExistence(timeout: 1) { app.buttons["Continue"].tap() }
+        editor.typeText("2026-12-09,Falafel,32\n2026-12-08,Supermarket,148.90\nTotal,,180.90\n")
+        sleep(1)
+        XCTAssertTrue(el(app, "importCount").label.contains("2"), "two dated rows, got \(el(app, "importCount").label)")
+        shot("99-import-preview")
+        let run = app.buttons["importRun"]
+        reveal(app, run)
+        run.tap()
+        waitFor(app.buttons["settingsDone"])
+        app.buttons["settingsDone"].tap()
+        tab(app, "יומן")
+        waitFor(app.staticTexts["Falafel"])
+        XCTAssertTrue(app.staticTexts["Supermarket"].exists)
+        shot("99b-log-after-import")
+    }
 }
