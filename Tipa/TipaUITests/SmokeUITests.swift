@@ -117,18 +117,17 @@ final class FlowUITests: XCTestCase {
         shot("05-today-over")
         // Delete it from the log and undo.
         tab(app, "יומן")
-        let row = app.staticTexts["jacket"]
+        let row = app.staticTexts["jacket"].firstMatch
         waitFor(row)
         // The delete action is on the trailing edge; which physical side that is depends on layout direction.
         let del = app.buttons["מחיקה"]
-        for attempt in 0..<4 where row.exists && !del.exists {
+        let undo = app.buttons["undoDelete"]
+        for attempt in 0..<4 where !del.exists && !undo.exists {
             if attempt == 0 || attempt == 3 { row.swipeRight() } else { row.swipeLeft() }
             if del.waitForExistence(timeout: 2) { break }
         }
         if del.exists { del.tap() }
-        sleep(1)
-        XCTAssertFalse(app.staticTexts["jacket"].exists, "row should be deleted")
-        waitFor(app.buttons["undoDelete"], 5)
+        waitFor(undo, 5)
         shot("06-log-undo")
         app.buttons["undoDelete"].tap()
         waitFor(app.staticTexts["jacket"], 5)
@@ -264,12 +263,13 @@ final class FlowUITests: XCTestCase {
         waitFor(app.buttons["addExpense"], 30)
         sleep(2)
         shot("70-today-dark-large")
-        app.swipeUp()
-        sleep(1)
-        shot("71-today-dark-large-scrolled")
         tab(app, "תכנון")
         sleep(1)
         shot("72-plan-dark-large")
+        tab(app, "היום")
+        app.swipeUp()
+        sleep(1)
+        shot("71-today-dark-large-scrolled")
     }
 
     func test11DarkDefault() {

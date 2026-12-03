@@ -28,7 +28,7 @@ jobs:
           set -o pipefail
           xcodebuild build-for-testing -project Tipa.xcodeproj -scheme Tipa \
             -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|BUILD|\*\*" | sort -u | head -150 || true
+            -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee build.log | grep -E "error:|BUILD|\*\*" | sort -u | head -150 || true
           grep -q "TEST BUILD SUCCEEDED" build.log
       - name: Boot simulator
         timeout-minutes: 8
@@ -81,7 +81,7 @@ jobs:
           ls -la demo_raw.mov || true
           mkdir -p evidence/motion
           rm -f evidence/motion/*.jpg
-          ffmpeg -loglevel error -y -i demo_raw.mov -vf "scale=480:-2,fps=30" -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -an -movflags +faststart evidence/demo.mp4 || true
+          ffmpeg -loglevel error -y -i demo_raw.mov -vf "mpdecimate=hi=400:lo=200:frac=0.6,setpts=N/30/TB,scale=480:-2" -r 30 -c:v libx264 -pix_fmt yuv420p -crf 30 -preset veryfast -an -movflags +faststart evidence/demo.mp4 || true
           ffmpeg -loglevel error -y -i demo_raw.mov -vf "fps=5,scale=150:-1,tile=10x4" -q:v 6 evidence/motion/sheet-%02d.jpg || true
           ls -la evidence/demo.mp4 evidence/motion | head -30 || true
       - name: Evidence
