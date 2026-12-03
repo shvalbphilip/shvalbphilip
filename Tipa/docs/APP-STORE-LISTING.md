@@ -22,6 +22,8 @@ Character limits are Apple's: name 30, subtitle 30, promotional text 170, keywor
 • כסף שנכנס (החזר, מתנה) מגדיל את התקציב של המחזור: "‎+200 החזר".
 • "מה אם?" לפני קנייה גדולה, ו"לישון על זה" ל־24 שעות.
 • סיכום בסוף כל מחזור, והעברת היתרה ליעד חיסכון.
+• מצב טיול: "מוזיאון 9 יורו" מומר לשקלים לפי השער שקבעת.
+• חשבון משותף: "פיצה 120/3" רושם רק את החלק שלך.
 • ייבוא מגיליון או מקובץ CSV, ייצוא וגיבוי מלא.
 • קיצורי דרך ל-Siri: "כמה נשאר לי היום".
 
@@ -48,6 +50,8 @@ Set a budget and a payday. Tipa spreads what's left across the remaining days an
 • Money in (a refund, a gift) raises the cycle budget: "+200 refund".
 • "What if?" before a big purchase, and "Sleep on it" for 24 hours.
 • A wrap-up at the end of each cycle, with one tap to move the leftover into a savings goal.
+• Trip mode: "museum 9 eur" is converted at the rate you set.
+• Shared bill: "pizza 120/3" logs only your share.
 • Import from a spreadsheet or CSV, export and full backup.
 • Siri Shortcuts: "How much is left today".
 
