@@ -18,6 +18,12 @@ enum DataPort {
         var debts: [D]
         var goals: [G]
         var wishes: [W]
+        // Added after version 1 shipped; optional so older backup files still open.
+        var closedDays: [String]? = nil
+        var learned: [String: String]? = nil
+        var currencySymbol: String? = nil
+        var tripCurrency: String? = nil
+        var tripRate: Double? = nil
     }
 
     static func csvField(_ s: String) -> String {
@@ -45,6 +51,17 @@ enum DataPort {
 
     @MainActor
     static func makeBackup(_ ctx: ModelContext, settings: AppSettings) throws -> Backup {
+        var b = try makeDataBackup(ctx, settings: settings)
+        b.closedDays = settings.closedDays
+        b.learned = settings.learned
+        b.currencySymbol = settings.currencySymbol
+        b.tripCurrency = settings.tripCurrency
+        b.tripRate = settings.tripRate
+        return b
+    }
+
+    @MainActor
+    private static func makeDataBackup(_ ctx: ModelContext, settings: AppSettings) throws -> Backup {
         Backup(cycleBudget: settings.cycleBudget, paydayDay: settings.paydayDay,
                expenses: try ctx.fetch(FetchDescriptor<Expense>()).map { .init(amount: $0.amount, title: $0.title, categoryID: $0.categoryID, date: $0.date, note: $0.note, holdRaw: $0.holdRaw) },
                charges: try ctx.fetch(FetchDescriptor<FixedCharge>()).map { .init(name: $0.name, amount: $0.amount, billingDay: $0.billingDay, isSubscription: $0.isSubscription, cancelBy: $0.cancelBy, isActive: $0.isActive, includeInBudget: $0.includeInBudget, note: $0.note) },
@@ -80,6 +97,12 @@ enum DataPort {
         DemoData.clear(ctx)
         settings.cycleBudget = b.cycleBudget
         settings.paydayDay = b.paydayDay
+        // The streak and learned categories belong to the restored data, not to whatever was here before.
+        settings.closedDays = b.closedDays ?? []
+        settings.learned = b.learned ?? [:]
+        if let c = b.currencySymbol { settings.currencySymbol = c }
+        if let t = b.tripCurrency { settings.tripCurrency = t }
+        if let r = b.tripRate { settings.tripRate = r }
         for e in b.expenses { ctx.insert(Expense(amount: e.amount, title: e.title, categoryID: e.categoryID, date: e.date, note: e.note, holdRaw: e.holdRaw)) }
         for c in b.charges {
             let m = FixedCharge(name: c.name, amount: c.amount, billingDay: c.billingDay, isSubscription: c.isSubscription, cancelBy: c.cancelBy, includeInBudget: c.includeInBudget, note: c.note)

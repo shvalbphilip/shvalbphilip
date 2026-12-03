@@ -105,16 +105,28 @@ final class DataTests: XCTestCase {
         let c1 = Persistence.make(inMemory: true)
         let s1 = freshSettings()
         DemoData.seed(c1.mainContext, settings: s1)
+        s1.closedDays = ["2026-12-01"]
+        s1.learned = ["falafel": "food"]
         let data = try DataPort.encode(try DataPort.makeBackup(c1.mainContext, settings: s1))
 
         let c2 = Persistence.make(inMemory: true)
         let s2 = freshSettings()
+        s2.closedDays = ["2020-01-01"]
         let restored = DataPort.restore(try DataPort.decode(data), into: c2.mainContext, settings: s2)
         XCTAssertEqual(restored, try c1.mainContext.fetch(FetchDescriptor<Expense>()).count)
         XCTAssertEqual(s2.cycleBudget, 4500)
         XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<Debt>()).first?.balance, 24000)
         XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<Goal>()).count, 2)
         XCTAssertEqual(try c2.mainContext.fetch(FetchDescriptor<WishItem>()).filter { $0.stateRaw == 2 }.count, 1)
+        XCTAssertEqual(s2.closedDays, ["2026-12-01"], "the streak travels with the backup and replaces what was there")
+        XCTAssertEqual(s2.learned["falafel"], "food")
+
+        // A version-1 file (without the later fields) still opens.
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        for k in ["closedDays", "learned", "currencySymbol", "tripCurrency", "tripRate"] { json.removeValue(forKey: k) }
+        let old = try DataPort.decode(try JSONSerialization.data(withJSONObject: json))
+        XCTAssertNil(old.closedDays)
+        XCTAssertEqual(old.expenses.count, restored)
     }
 
     func testCorruptBackupIsRejected() {
