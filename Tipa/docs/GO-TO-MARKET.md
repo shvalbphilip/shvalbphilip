@@ -62,7 +62,7 @@
 | RiseUp כ-45 ₪ לחודש, מחוברת לבנק | מקור משני בלבד (mako, ynet) | mako.co.il/finances-news/Article-af5e1d81cf81291026.htm |
 | Today's Budget: $3.99 לחודש / $19.99 לשנה / $34.99 חד-פעמי | תקציר חיפוש בלבד, הדף לא נפתח | apps.apple.com/us/app/todays-budget-saving-is-fun/id1593868439 |
 | Daily Budget Original: $9.99 (נראה גם $11.99) | תקציר חיפוש בלבד | apps.apple.com/app/id651896614 |
-| אפליקציה ישראלית "Next" ב-14.90 ₪ | **לא נמצאה בבדיקה חוזרת. הוסרה מהנימוק** | — |
+| Next (ישראלית, הזנה ידנית) ב-14.90 ₪ | תקציר חיפוש בלבד; בבדיקה חוזרת לא אותר. הוסר מנימוק המחיר | apps.apple.com/il/app/next-for-iphone/id596366290 |
 | אין אפליקציית פיננסים בשם "טיפה"/"Tipa" בחנות הישראלית | לא אומת (חיפוש בלבד) | לבדוק ידנית ב-App Store לפני הגשה |
 
 האתרים riseup.co.il, revenuecat.com ו-apps.apple.com חסומים ברשת של סביבת העבודה, ולכן לא נפתחו ישירות.
