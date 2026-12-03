@@ -1,2 +1,0 @@
-TipaTests/StoreTests.swift:46: error: -[TipaTests.StoreTests testPurchaseUnlocksPro] : XCTAssertFalse failed - [Tipa] entitlement should disappear after clearing
-TipaUITests/SmokeUITests.swift:150: error: -[TipaUITests.FlowUITests test03QuickAddBarOverspendAndUndo] : XCTAssertTrue failed - missing "jacket" StaticText
