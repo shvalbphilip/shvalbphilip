@@ -105,7 +105,7 @@ struct ToastView: View {
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .accessibilityIdentifier("undoDelete")
                 .task(id: u) {
-                    try? await Task.sleep(for: .seconds(5))
+                    try? await Task.sleep(for: .seconds(8))
                     if !Task.isCancelled { withAnimation(.snappy) { router.undo = nil } }
                 }
             }

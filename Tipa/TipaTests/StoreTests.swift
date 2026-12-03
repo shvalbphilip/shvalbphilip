@@ -42,7 +42,12 @@ final class StoreTests: XCTestCase {
 
         // Clearing transactions (≈ refund) removes the entitlement.
         session.clearTransactions()
-        await relaunched.refresh()
+        // The test store applies the clear asynchronously; give it a few seconds.
+        for _ in 0..<20 {
+            await relaunched.refresh()
+            if !relaunched.isPro { break }
+            try? await Task.sleep(nanoseconds: 500_000_000)
+        }
         XCTAssertFalse(relaunched.isPro, "[\(config)] entitlement should disappear after clearing")
     }
 
