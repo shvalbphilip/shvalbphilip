@@ -1,5 +1,0 @@
-Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
-TipaTests/StoreTests.swift:27: error: -[TipaTests.StoreTests testPurchaseUnlocksProAltConfig] : failed - [TipaAlt] product did not load: no product returned
-TipaTests/StoreTests.swift:27: error: -[TipaTests.StoreTests testPurchaseUnlocksPro] : failed - [Tipa] product did not load: no product returned
-TipaUITests/SmokeUITests.swift:143: error: -[TipaUITests.FlowUITests test03QuickAddBarOverspendAndUndo] : XCTAssertTrue failed - missing "undoDelete" Button
-TipaUITests/SmokeUITests.swift:24: error: -[TipaUITests.FlowUITests test06PlanActions] : Failed to get matching snapshots: Timed out while evaluating UI query.
