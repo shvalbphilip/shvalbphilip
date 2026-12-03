@@ -125,7 +125,7 @@ struct ImportSheet: View {
 
     private func runImport(_ rows: [CSVImport.Row]) {
         for r in rows {
-            ctx.insert(Expense(amount: r.amount, title: r.title, categoryID: QuickParser.categorize(r.title, learned: settings.learned), date: r.date))
+            ctx.insert(Expense(amount: r.amount, title: r.title, categoryID: QuickParser.categorize(r.title, learned: settings.learned), date: r.date, holdRaw: r.kind))
         }
         try? ctx.save()
         router.flash(T("יובאו \(rows.count) הוצאות", "Imported \(rows.count) expenses"))

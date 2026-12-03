@@ -39,6 +39,17 @@ final class ImportTests: XCTestCase {
         XCTAssertEqual(r.rows.count, 2)
         XCTAssertEqual(Set(r.rows.map(\.title)), ["ארוחת צהריים", "קפה, גדול"])
         XCTAssertEqual(r.rows.map(\.amount).reduce(0, +), 60.5, accuracy: 0.001)
+        XCTAssertEqual(r.rows.map(\.kind), [0, 0])
+    }
+
+    func testOwnExportKeepsMoneyInAndHolds() {
+        let d = Calendar.app.date(from: DateComponents(year: 2026, month: 12, day: 5, hour: 12))!
+        let csv = DataPort.csv([(d, 200, "refund", "other", "money-in", ""), (d, 50, "deposit", "other", "hold-pending", ""), (d, 14, "coffee", "food", "counted", "")])
+        let r = CSVImport.parse(csv)
+        XCTAssertEqual(r.rows.count, 3)
+        XCTAssertEqual(r.rows.first { $0.title == "refund" }?.kind, 3)
+        XCTAssertEqual(r.rows.first { $0.title == "deposit" }?.kind, 1)
+        XCTAssertEqual(r.rows.first { $0.title == "coffee" }?.kind, 0)
     }
 
     func testGarbageAndDecimalComma() {

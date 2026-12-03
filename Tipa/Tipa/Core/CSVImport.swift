@@ -7,6 +7,8 @@ enum CSVImport {
         var date: Date
         var amount: Double
         var title: String
+        /// Record kind when the file says so (Tipa's own export): 0 expense, 1 pending hold, 2 released hold, 3 money in.
+        var kind: Int = 0
     }
     struct Result: Equatable {
         var rows: [Row] = []
@@ -117,6 +119,10 @@ enum CSVImport {
         }
         let namedTitle = header.firstIndex { h in ["title", "name", "description", "תיאור", "שם", "פירוט", "בית עסק"].contains { h.contains($0) } }
 
+        // Tipa's own export carries a status column; honour it so money-in and holds don't come back as expenses.
+        let statusCol = header.firstIndex(of: "status")
+        let kinds = ["counted": 0, "hold-pending": 1, "hold-released": 2, "money-in": 3]
+
         var result = Result()
         for (n, row) in table.enumerated() {
             guard dateCol < row.count, amountCol < row.count,
@@ -130,7 +136,9 @@ enum CSVImport {
                 title = row.enumerated().filter { $0.offset != dateCol && $0.offset != amountCol && amount(from: $0.element) == nil && date(from: $0.element) == nil }
                     .map(\.element).max(by: { $0.count < $1.count }) ?? ""
             }
-            result.rows.append(Row(date: d, amount: abs(a), title: title))
+            var kind = 0
+            if let sc = statusCol, sc < row.count { kind = kinds[row[sc].lowercased()] ?? 0 }
+            result.rows.append(Row(date: d, amount: abs(a), title: title, kind: kind))
         }
         return result
     }
