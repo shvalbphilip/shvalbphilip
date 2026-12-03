@@ -221,7 +221,14 @@
       "outcome": "Type 'pizza 120/3' and only your share (40) is logged; the full bill stays in the note",
       "check": "ParserTests.testSplitBill + FlowUITests.test18",
       "passes": true
+    },
+    {
+      "id": "reduce-motion",
+      "tier": "core",
+      "outcome": "With the system Reduce Motion setting on, the drop stays still",
+      "check": "CI probe: two frames 2 s apart are identical with the setting on, different with it off (evidence/reduce-motion.txt)",
+      "passes": true
     }
   ],
-  "verified_run": "CI run 47022300973 (macos-26, Xcode 26.6, iPhone 17 Pro simulator, iOS 26.5; purchase test on iOS 26.2)"
+  "verified_run": "CI run 47032409497 on commit 910e1db (macos-26, Xcode 26.6, iPhone 17 Pro simulator, iOS 26.5; purchase test on iOS 26.2): 53 unit tests (1 skipped on 26.5), 18 UI flows, demo tour - all passed"
 }
