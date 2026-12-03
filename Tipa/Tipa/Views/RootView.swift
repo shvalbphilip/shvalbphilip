@@ -24,6 +24,7 @@ struct MainTabs: View {
     @EnvironmentObject private var router: AppRouter
     @EnvironmentObject private var store: ProStore
     @Environment(\.modelContext) private var ctx
+    @State private var storageAlert = Persistence.storageFailed
 
     var body: some View {
         TabView(selection: $router.tab) {
@@ -41,6 +42,12 @@ struct MainTabs: View {
         .sheet(isPresented: $router.showPaywall) { PaywallView().withAppEnvironment(settings) }
         .sheet(isPresented: $router.showWhatIf) { WhatIfView().withAppEnvironment(settings) }
         .overlay(alignment: .top) { ToastView() }
+        .alert(T("הנתונים לא נשמרים כרגע", "Your data isn't being saved"), isPresented: $storageAlert) {
+            Button(T("הבנתי", "OK"), role: .cancel) {}
+        } message: {
+            Text(T("לא הצלחנו לפתוח את מאגר הנתונים במכשיר. מה שתרשמו עכשיו יימחק כשהאפליקציה תיסגר. נסו לסגור ולפתוח מחדש.",
+                   "The on-device database couldn't be opened. Anything you log now will be lost when the app closes. Try closing and reopening it."))
+        }
         .modifier(ReminderSync())
         .modifier(CycleWrapPresenter())
         .sensoryFeedback(trigger: router.dripTick) { _, _ in settings.hapticsOn ? .impact(weight: .medium) : nil }

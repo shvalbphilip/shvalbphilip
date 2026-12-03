@@ -137,12 +137,15 @@ final class WishItem {
 enum Persistence {
     static let schema = Schema([Expense.self, FixedCharge.self, Debt.self, Goal.self, WishItem.self])
     static var shared: ModelContainer = make(inMemory: false)
+    /// True when the on-disk store could not be opened and the app is running on a temporary one.
+    static var storageFailed = false
 
     static func make(inMemory: Bool) -> ModelContainer {
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory)
         do { return try ModelContainer(for: schema, configurations: [config]) }
         catch {
-            // Last resort so the app still opens: an in-memory store.
+            // Last resort so the app still opens: an in-memory store. The UI warns that nothing will be kept.
+            if !inMemory { storageFailed = true }
             let mem = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
             return try! ModelContainer(for: schema, configurations: [mem])
         }
