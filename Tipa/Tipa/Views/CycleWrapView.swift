@@ -106,7 +106,12 @@ struct CycleWrapPresenter: ViewModifier {
         let current = BudgetEngine.cycle(containing: AppClock.now, payday: settings.paydayDay)
         let key = current.start.dayKey
         defer { settings.lastWrapCycle = key }
-        guard !settings.lastWrapCycle.isEmpty, settings.lastWrapCycle != key else { return }
+        // String day keys sort chronologically; a payday change that moves the cycle start backwards is not a new cycle.
+        guard !settings.lastWrapCycle.isEmpty, settings.lastWrapCycle < key, settings.lastWrapPayday == 0 || settings.lastWrapPayday == settings.paydayDay else {
+            settings.lastWrapPayday = settings.paydayDay
+            return
+        }
+        settings.lastWrapPayday = settings.paydayDay
         let previous = BudgetEngine.cycle(containing: current.start.addingDays(-1), payday: settings.paydayDay)
         guard expenses.contains(where: { $0.isCounted && $0.date >= previous.start && $0.date < previous.end }) else { return }
         wrap = WrapItem(cycle: previous)

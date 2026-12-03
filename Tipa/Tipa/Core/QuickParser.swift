@@ -28,18 +28,19 @@ enum QuickParser {
     static func symbol(for code: String) -> String { foreign.first { $0.code == code }?.symbol ?? code }
 
     private static let dayWords: [(String, Int)] = [("שלשום", -2), ("אתמול", -1), ("yesterday", -1), ("היום", 0), ("today", 0)]
-    private static let numberRegex = try! NSRegularExpression(pattern: "\\d+(?:[.,]\\d+)?")
+    private static let numberRegex = try! NSRegularExpression(pattern: "\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:[.,]\\d+)?")
     /// A number followed by "/n" or "÷n": a bill shared between n people.
     private static let splitRegex = try! NSRegularExpression(pattern: "(\\d+(?:[.,]\\d+)?)\\s*[/÷]\\s*(\\d{1,2})(?![\\d.,/])")
 
-    static func parse(_ raw: String, learned: [String: String] = [:]) -> ParsedExpense {
+    /// `literal` is used when re-opening a saved expense: its title is kept as is (no day words, no bill split).
+    static func parse(_ raw: String, learned: [String: String] = [:], literal: Bool = false) -> ParsedExpense {
         var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         var offset = 0
         let isIncome = text.hasPrefix("+")
         if isIncome { text.removeFirst() }
 
         // Day words
-        for (word, o) in dayWords {
+        for (word, o) in dayWords where !literal {
             if let r = text.range(of: word, options: [.caseInsensitive]) , isWholeWord(text, r) {
                 offset = o
                 text.removeSubrange(r)
@@ -71,7 +72,9 @@ enum QuickParser {
         var amountRange: NSRange?
         var splitBy: Int?
         var splitTotal: Double?
-        if let m = splitRegex.firstMatch(in: text, range: NSRange(location: 0, length: ns.length)),
+        // A split counts only when nothing numeric follows it ("lunch 3/12 45" is 45, not a quarter).
+        if !literal, let m = splitRegex.firstMatch(in: text, range: NSRange(location: 0, length: ns.length)),
+           matches.last.map({ $0.range.location < m.range.location + m.range.length }) ?? true,
            let total = number(from: ns.substring(with: m.range(at: 1))),
            let n = Int(ns.substring(with: m.range(at: 2))), (2...20).contains(n) {
             amount = (total / Double(n) * 100).rounded() / 100
@@ -87,7 +90,20 @@ enum QuickParser {
         var title = text
         if let r = amountRange { title = ns.replacingCharacters(in: r, with: " ") }
         for tok in currencyTokens {
-            title = title.replacingOccurrences(of: tok, with: " ", options: [.caseInsensitive])
+            if tok.first?.isLetter ?? false {
+                // Letter tokens only as whole words, so "tennis" keeps its "nis" and "משחק" its "שח".
+                var from = title.startIndex
+                while let r = title.range(of: tok, options: [.caseInsensitive], range: from..<title.endIndex) {
+                    if isWholeWord(title, r) {
+                        title.replaceSubrange(r, with: " ")
+                        from = title.startIndex
+                    } else {
+                        from = r.upperBound
+                    }
+                }
+            } else {
+                title = title.replacingOccurrences(of: tok, with: " ")
+            }
         }
         title = title.split(whereSeparator: { $0 == " " || $0 == "\t" }).joined(separator: " ")
         title = title.trimmingCharacters(in: CharacterSet(charactersIn: "-–—:,. "))
@@ -97,6 +113,7 @@ enum QuickParser {
     }
 
     static func number(from s: String) -> Double? {
+        if s.contains(",") && s.contains(".") { return Double(s.replacingOccurrences(of: ",", with: "")) }
         if let comma = s.firstIndex(of: ",") {
             let after = s[s.index(after: comma)...]
             // "1,200" → thousands separator; "14,5" → decimal comma

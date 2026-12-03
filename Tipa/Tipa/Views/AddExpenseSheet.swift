@@ -20,7 +20,7 @@ struct AddExpenseSheet: View {
     @State private var note = ""
     @FocusState private var focused: Bool
 
-    private var parsed: ParsedExpense { QuickParser.parse(text, learned: settings.learned) }
+    private var parsed: ParsedExpense { QuickParser.parse(text, learned: settings.learned, literal: context.editing != nil) }
     private var categoryID: String { categoryOverride ?? parsed.categoryID }
     private var effectiveDate: Date { dateTouched ? date : AppClock.now.addingDays(parsed.dayOffset) }
     /// The amount in home currency: converted when the text names the trip currency.

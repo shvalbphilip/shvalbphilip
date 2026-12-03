@@ -71,6 +71,16 @@ final class DataTests: XCTestCase {
         XCTAssertNil(s.converted(4, currency: "EUR"), "no rate, no conversion")
     }
 
+    func testParsedLineResolvesToHomeAmountAndKind() {
+        let s = freshSettings()
+        s.tripCurrency = "EUR"; s.tripRate = 4
+        var r = s.resolved(QuickParser.parse("headphones 50 eur"))
+        XCTAssertEqual(r?.amount, 200); XCTAssertEqual(r?.holdRaw, 0)
+        r = s.resolved(QuickParser.parse("+200 refund"))
+        XCTAssertEqual(r?.amount, 200); XCTAssertEqual(r?.holdRaw, 3)
+        XCTAssertNil(s.resolved(QuickParser.parse("nothing")))
+    }
+
     func testReservedOnlyCountsActiveIncludedCharges() {
         let a = FixedCharge(name: "A", amount: 20, billingDay: 1)
         let b = FixedCharge(name: "B", amount: 30, billingDay: 1); b.isActive = false

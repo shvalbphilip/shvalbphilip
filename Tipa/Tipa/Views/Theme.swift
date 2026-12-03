@@ -178,5 +178,9 @@ struct AmountField: View {
             .multilineTextAlignment(.trailing)
             .onAppear { text = value == 0 ? "" : Money.plain(value) }
             .onChange(of: text) { _, new in value = QuickParser.number(from: new.trimmingCharacters(in: .whitespaces)) ?? 0 }
+            // A form may fill `value` after this field appeared (edit forms load in the parent's onAppear).
+            .onChange(of: value) { _, v in
+                if (QuickParser.number(from: text.trimmingCharacters(in: .whitespaces)) ?? 0) != v { text = v == 0 ? "" : Money.plain(v) }
+            }
     }
 }

@@ -13,11 +13,11 @@ struct LogExpenseIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let settings = AppSettings.shared
         let parsed = QuickParser.parse(text, learned: settings.learned)
-        guard let amount = parsed.amount, amount > 0 else {
+        guard let entry = settings.resolved(parsed) else {
             return .result(dialog: IntentDialog(stringLiteral: T("לא מצאתי סכום. נסו למשל ״קפה 14״.", "I couldn't find an amount. Try “coffee 14”.")))
         }
         let ctx = Persistence.shared.mainContext
-        ctx.insert(Expense(amount: amount, title: parsed.title, categoryID: parsed.categoryID, date: AppClock.now.addingDays(parsed.dayOffset)))
+        ctx.insert(Expense(amount: entry.amount, title: parsed.title, categoryID: parsed.categoryID, date: AppClock.now.addingDays(parsed.dayOffset), holdRaw: entry.holdRaw))
         try ctx.save()
         let snap = IntentSupport.snapshot(ctx: ctx, settings: settings)
         return .result(dialog: IntentDialog(stringLiteral: T("נרשם. נשאר להיום \(Money.plain(snap.leftToday.rounded())) \(Money.symbol).",

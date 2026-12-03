@@ -15,7 +15,7 @@ struct HistoryView: View {
             let matchesFilter: Bool
             switch filter {
             case "all": matchesFilter = true
-            case "holds": matchesFilter = !e.isCounted
+            case "holds": matchesFilter = e.holdRaw == 1 || e.holdRaw == 2
             default: matchesFilter = e.categoryID == filter
             }
             guard matchesFilter else { return false }
@@ -82,7 +82,7 @@ struct HistoryView: View {
                                                 Button { e.holdRaw = 2; try? ctx.save() } label: { Label(T("שוחרר", "Released"), systemImage: "checkmark") }.tint(Theme.good)
                                             } else {
                                                 Button {
-                                                    ctx.insert(Expense(amount: e.amount, title: e.title, categoryID: e.categoryID, date: AppClock.now))
+                                                    ctx.insert(Expense(amount: e.amount, title: e.title, categoryID: e.categoryID, date: AppClock.now, holdRaw: e.isIncome ? 3 : 0))
                                                     try? ctx.save()
                                                     router.dripTick += 1
                                                 } label: { Label(T("שוב היום", "Again today"), systemImage: "arrow.clockwise") }.tint(Theme.accent)

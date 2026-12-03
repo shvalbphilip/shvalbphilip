@@ -151,6 +151,30 @@ final class ParserTests: XCTestCase {
         XCTAssertEqual(p.categoryID, "groceries")
         XCTAssertEqual(p.dayOffset, -1)
     }
+    func testCurrencyWordsInsideOtherWordsSurvive() {
+        XCTAssertEqual(QuickParser.parse("tennis 50").title, "tennis")
+        XCTAssertEqual(QuickParser.parse("משחק 200").title, "משחק")
+        XCTAssertEqual(QuickParser.parse("pilsner 30").title, "pilsner")
+        let p = QuickParser.parse("קפה 14 שח")
+        XCTAssertEqual(p.title, "קפה"); XCTAssertEqual(p.amount, 14)
+        XCTAssertEqual(QuickParser.parse("14 nis bagel").title, "bagel")
+    }
+
+    func testThousandsWithDecimals() {
+        let p = QuickParser.parse("laptop 1,200.50")
+        XCTAssertEqual(p.amount, 1200.5); XCTAssertEqual(p.title, "laptop")
+        XCTAssertEqual(QuickParser.number(from: "1,200.50"), 1200.5)
+    }
+
+    func testSplitNeedsToBeTheLastNumberAndIsOffWhenEditing() {
+        var p = QuickParser.parse("lunch 3/12 45")
+        XCTAssertEqual(p.amount, 45); XCTAssertNil(p.splitBy)
+        p = QuickParser.parse("Today cafe 3/12 150", literal: true)
+        XCTAssertEqual(p.amount, 150); XCTAssertEqual(p.title, "Today cafe 3/12"); XCTAssertEqual(p.dayOffset, 0); XCTAssertNil(p.splitBy)
+        p = QuickParser.parse("gym 24/7", literal: true)
+        XCTAssertNil(p.splitBy)
+    }
+
     func testSplitBill() {
         var p = QuickParser.parse("פיצה 120/3")
         XCTAssertEqual(p.amount, 40); XCTAssertEqual(p.splitBy, 3); XCTAssertEqual(p.splitTotal, 120); XCTAssertEqual(p.title, "פיצה")

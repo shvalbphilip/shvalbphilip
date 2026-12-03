@@ -106,7 +106,7 @@ struct OnboardingView: View {
                         Button { withAnimation(.snappy) { payday = d } } label: { Chip(text: "\(d)", selected: payday == d) }.buttonStyle(.plain)
                             .accessibilityIdentifier("payday-\(d)")
                     }
-                    Stepper("", value: $payday, in: 1...31).labelsHidden()
+                    Stepper(T("יום המשכורת", "Payday"), value: $payday, in: 1...31).labelsHidden()
                 }
             }
             Text(T("זה יוצא בערך \(Money.string(perDay)) ליום", "That's about \(Money.string(perDay)) a day"))

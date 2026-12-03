@@ -269,6 +269,7 @@ struct PlanView: View {
                     .tipaCard()
                     .contentShape(Rectangle())
                     .onTapGesture { sheet = .debt(d) }
+                    .accessibilityAction(named: Text(T("עריכה", "Edit"))) { sheet = .debt(d) }
                 }
             }
         }
@@ -312,6 +313,7 @@ struct PlanView: View {
                     .tipaCard()
                     .contentShape(Rectangle())
                     .onTapGesture { sheet = .goal(g) }
+                    .accessibilityAction(named: Text(T("עריכה", "Edit"))) { sheet = .goal(g) }
                 }
             }
         }

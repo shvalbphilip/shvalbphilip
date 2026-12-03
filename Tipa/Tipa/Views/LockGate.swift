@@ -7,6 +7,9 @@ struct LockGate: ViewModifier {
     @Environment(\.scenePhase) private var scenePhase
     @State private var locked = false
     @State private var failed = false
+    /// Prompt automatically only once per return from the background; after a cancel the user taps "Unlock".
+    @State private var autoPrompt = false
+    @EnvironmentObject private var router: AppRouter
 
     func body(content: Content) -> some View {
         content
@@ -30,11 +33,15 @@ struct LockGate: ViewModifier {
                     .transition(.opacity)
                 }
             }
-            .onAppear { if settings.lockEnabled { locked = true; authenticate() } }
+            .onAppear { if settings.lockEnabled { locked = true; autoPrompt = true } }
             .onChange(of: scenePhase) { _, phase in
                 guard settings.lockEnabled else { return }
-                if phase == .background { locked = true }
-                if phase == .active && locked { authenticate() }
+                if phase == .background {
+                    locked = true; autoPrompt = true
+                    // Sheets would sit above the lock overlay, so close them.
+                    router.addContext = nil; router.showSettings = false; router.showPaywall = false; router.showWhatIf = false
+                }
+                if phase == .active && locked && autoPrompt { autoPrompt = false; authenticate() }
             }
             .onChange(of: settings.lockEnabled) { _, on in if !on { locked = false } }
     }

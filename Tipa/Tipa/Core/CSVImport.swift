@@ -108,7 +108,9 @@ enum CSVImport {
         }
         // Prefer a header that names the amount column; otherwise the most numeric one.
         let header = table[0].map { $0.lowercased() }
-        let namedAmount = header.firstIndex { h in ["amount", "סכום", "חיוב", "sum", "price", "מחיר"].contains { h.contains($0) } }
+        let namedAmount = header.indices.first { i in
+            i != dateCol && amountVotes[i] > 0 && ["amount", "סכום", "חיוב", "sum", "price", "מחיר"].contains { header[i].contains($0) }
+        }
         let votedAmount = amountVotes.indices.filter { $0 != dateCol }.max(by: { amountVotes[$0] < amountVotes[$1] })
         guard let amountCol = namedAmount ?? votedAmount, amountVotes[amountCol] > 0 else {
             return Result(rows: [], skipped: lines.count)

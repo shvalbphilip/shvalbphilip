@@ -25,6 +25,11 @@ final class AppSettings: ObservableObject {
     @Published var tripRate: Double { didSet { d.set(tripRate, forKey: "tripRate") } }
     /// Start-day key of the last cycle whose wrap-up was shown (or skipped).
     @Published var lastWrapCycle: String { didSet { d.set(lastWrapCycle, forKey: "lastWrapCycle") } }
+    /// Payday in force when `lastWrapCycle` was recorded (0 = unknown), so a payday change isn't mistaken for a finished cycle.
+    var lastWrapPayday: Int {
+        get { d.integer(forKey: "lastWrapPayday") }
+        set { d.set(newValue, forKey: "lastWrapPayday") }
+    }
 
     init(defaults: UserDefaults) {
         d = defaults
@@ -57,6 +62,12 @@ final class AppSettings: ObservableObject {
     func converted(_ amount: Double, currency: String?) -> Double? {
         guard tripActive, let currency, currency == tripCurrency else { return nil }
         return (amount * tripRate * 100).rounded() / 100
+    }
+
+    /// What a parsed line means in the books: home-currency amount and the record kind (0 expense, 3 money in).
+    func resolved(_ p: ParsedExpense) -> (amount: Double, holdRaw: Int)? {
+        guard let raw = p.amount, raw > 0 else { return nil }
+        return (converted(raw, currency: p.currency) ?? raw, p.isIncome ? 3 : 0)
     }
 
     var colorScheme: ColorScheme? { appearance == 1 ? .light : (appearance == 2 ? .dark : nil) }

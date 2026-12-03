@@ -18,7 +18,7 @@ struct WhatIfView: View {
     @FocusState private var focused: Bool
 
     private var parsed: ParsedExpense { QuickParser.parse(text, learned: settings.learned) }
-    private var amount: Double { parsed.amount ?? 0 }
+    private var amount: Double { settings.resolved(parsed)?.amount ?? 0 }
     private var before: CycleSnapshot { BudgetMath.snapshot(expenses: expenses, charges: charges, settings: settings) }
     private var after: CycleSnapshot {
         var spends = BudgetMath.spends(expenses)
