@@ -308,12 +308,17 @@ final class FlowUITests: XCTestCase {
         app.buttons["saveExpense"].tap()
         sleep(2)
         app.terminate()
+        sleep(2)   // let the simulator finish tearing the process down before relaunching
         app = launch(["-persist", "-onboarded"])
         waitFor(app.buttons["addExpense"], 30)
         waitFor(app.staticTexts["falafel"], 10)
         shot("80-persisted-after-relaunch")
         app.terminate()
-        launch(["-persist", "-wipe", "-onboarded"]).terminate()   // leave the simulator clean
+        sleep(2)
+        // Leave the simulator clean for the next test.
+        app = launch(["-persist", "-wipe", "-onboarded"])
+        _ = app.buttons["addExpense"].waitForExistence(timeout: 20)
+        app.terminate()
     }
 
     func test13EmptyStates() {
