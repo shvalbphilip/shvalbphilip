@@ -77,10 +77,11 @@ jobs:
           fi
           if [ -f dl/part-demo/demo.mp4 ]; then cp dl/part-demo/demo.mp4 $E/demo.mp4; rm -f $E/motion/*.jpg; cp dl/part-demo/motion/*.jpg $E/motion/ || true; fi
           [ -f dl/part-unit/toolchain.txt ] && cp dl/part-unit/toolchain.txt $E/toolchain.txt
+          for f in storekit.txt runtimes.txt; do [ -f dl/part-unit/$f ] && cp dl/part-unit/$f $E/$f; done
           if [ -d dl/part-unit/Tipa.xcodeproj ]; then rm -rf Tipa/Tipa.xcodeproj; cp -R dl/part-unit/Tipa.xcodeproj Tipa/Tipa.xcodeproj; fi
           { echo "commit ${GITHUB_SHA::7}";
             for p in unit ui-a ui-b demo; do echo "== $p: $(cat dl/part-$p/$p.status 2>/dev/null || echo 'no result')";
-              grep -hE "Test Case .*(passed|failed)|Executed [0-9]+ tests" dl/part-$p/$p.log 2>/dev/null | sed -E "s/ \([0-9.]+ seconds\)//" | awk '!seen[$0]++'; done; } > $E/test-summary.txt
+              grep -hE "Test Case .*(passed|failed|skipped)|Executed [0-9]+ tests" dl/part-$p/$p.log 2>/dev/null | sed -E "s/ \([0-9.]+ seconds\)//" | awk '!seen[$0]++'; done; } > $E/test-summary.txt
           cat dl/part-*/*.log 2>/dev/null | grep -v CoreData | grep -E "error:|XCTAssert|failed -|timed out|Restarting after" \
             | sed -E "s#/Users/runner/work/[^ ]*/Tipa/##" | sort -u | head -80 > $E/failures.txt || true
           cat $E/test-summary.txt | grep -E "^==|failed|Executed" | head -60; cat $E/failures.txt

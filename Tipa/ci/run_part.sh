@@ -14,6 +14,34 @@ case "$PART" in
       -test-timeouts-enabled YES -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 90 \
       2>&1 | tee "out/$PART.log" | brief
     ok
+    # StoreKit Test is reported broken from the xcodebuild CLI on iOS 26.3+ simulators. If the runner also
+    # has an older iOS 26 runtime, run the purchase test there and record the outcome separately.
+    xcrun simctl list runtimes | tee out/runtimes.txt
+    xcrun simctl list devices available -j > devices_all.json
+    OLD=$(python3 - <<'PY'
+import json, re
+best = None
+for rt, items in json.load(open("devices_all.json"))["devices"].items():
+    m = re.search(r"iOS-(\d+)-(\d+)", rt)
+    if not m: continue
+    v = (int(m.group(1)), int(m.group(2)))
+    if not ((26, 0) <= v <= (26, 2)): continue
+    for d in items:
+        if d["name"].startswith("iPhone") and (best is None or v > best[0]):
+            best = (v, d["udid"], "%s iOS %d.%d" % (d["name"], v[0], v[1]))
+if best: print(best[1], best[2].replace(" ", "_"))
+PY
+)
+    if [ -n "$OLD" ]; then
+      read -r OUDID ODESC <<< "$OLD"
+      xcrun simctl boot "$OUDID" || true; xcrun simctl bootstatus "$OUDID" -b
+      xcodebuild test-without-building -project Tipa.xcodeproj -scheme Tipa -destination "platform=iOS Simulator,id=$OUDID" \
+        -derivedDataPath dd -parallel-testing-enabled NO -only-testing:TipaTests/StoreTests 2>&1 | tee out/storekit.log | brief
+      { echo "StoreKit purchase test on $ODESC:"; grep -E "Test Case .*StoreTests.*(passed|failed|skipped)|skipped -|error:" out/storekit.log | grep -v CoreData | head -5; } > out/storekit.txt
+    else
+      echo "StoreKit purchase test: no iOS 26.0-26.2 simulator runtime on this runner; not run on an older runtime." > out/storekit.txt
+    fi
+    cat out/storekit.txt
     cp -R Tipa.xcodeproj out/Tipa.xcodeproj
     xcodebuild -version > out/toolchain.txt; echo "Simulator: ${SIMDESC:-unknown}" >> out/toolchain.txt
     ;;
