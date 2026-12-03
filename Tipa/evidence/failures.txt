@@ -1,0 +1,80 @@
+2026-12-03 00:18:02.111933+0000 Tipa[14326:44423] [error] CoreData: error: Failed to stat path '/Users/runner/Library/Developer/CoreSimulator/Devices/8670E6AF-5319-4748-8377-A0562972F623/data/Containers/Data/Application/D1CD1510-B290-4BF5-B5B5-268C76937497/Library/Application Support/default.store', errno 2 / No such file or directory.
+2026-12-03 00:18:02.112118+0000 Tipa[14326:44423] [error] CoreData: error: Executing as effective user 501
+2026-12-03 00:18:02.112214+0000 Tipa[14326:44423] [error] CoreData: error:   Sandbox access to file-write-create denied
+2026-12-03 00:18:02.112316+0000 Tipa[14326:44423] [error] CoreData: error: Failed to statfs file; errno 2 / No such file or directory.
+2026-12-03 00:18:02.252455+0000 Tipa[14326:44423] [error] CoreData: error: Information for file system
+2026-12-03 00:18:02.252573+0000 Tipa[14326:44423] [error] CoreData: error: ---------------------------
+2026-12-03 00:18:02.252665+0000 Tipa[14326:44423] [error] CoreData: error:   File system type: 		0
+2026-12-03 00:18:02.252714+0000 Tipa[14326:44423] [error] CoreData: error:   File system flags: 		0
+2026-12-03 00:18:02.252771+0000 Tipa[14326:44423] [error] CoreData: error:   Total data blocks: 		0
+2026-12-03 00:18:02.252813+0000 Tipa[14326:44423] [error] CoreData: error:   Free data blocks: 		0
+2026-12-03 00:18:02.252900+0000 Tipa[14326:44423] [error] CoreData: error:   Free blocks for nonsuperuser:	0
+2026-12-03 00:18:02.568094+0000 Tipa[14326:44423] [error] CoreData: error:   Total i-nodes: 			0
+2026-12-03 00:18:02.568216+0000 Tipa[14326:44423] [error] CoreData: error:   File system ID: 		0, 0
+2026-12-03 00:18:02.568305+0000 Tipa[14326:44423] [error] CoreData: error:   Free i-nodes: 			0
+2026-12-03 00:18:02.568393+0000 Tipa[14326:44423] [error] CoreData: error:   Owner UID: 			0
+2026-12-03 00:18:02.568450+0000 Tipa[14326:44423] [error] CoreData: error:   Filesystem type name:
+2026-12-03 00:18:02.568513+0000 Tipa[14326:44423] [error] CoreData: error:   Mount on name:
+2026-12-03 00:18:02.568580+0000 Tipa[14326:44423] [error] CoreData: error:   Mount from name:
+2026-12-03 00:18:02.570442+0000 Tipa[14326:44423] [error] CoreData: error: Failed to stat path '/Users/runner/Library/Developer/CoreSimulator/Devices/8670E6AF-5319-4748-8377-A0562972F623/data/Containers/Data/Application/D1CD1510-B290-4BF5-B5B5-268C76937497/Library/Application Support', errno 2 / No such file or directory.
+2026-12-03 00:18:02.570524+0000 Tipa[14326:44423] [error] CoreData: error: Executing as effective user 501
+2026-12-03 00:18:02.570596+0000 Tipa[14326:44423] [error] CoreData: error:   Sandbox access to file-write-create denied
+2026-12-03 00:18:02.570651+0000 Tipa[14326:44423] [error] CoreData: error: Failed to statfs file; errno 2 / No such file or directory.
+2026-12-03 00:18:02.571504+0000 Tipa[14326:44423] [error] CoreData: error: Information for file system
+2026-12-03 00:18:02.571563+0000 Tipa[14326:44423] [error] CoreData: error: ---------------------------
+2026-12-03 00:18:02.571616+0000 Tipa[14326:44423] [error] CoreData: error:   File system type: 		0
+2026-12-03 00:18:02.571663+0000 Tipa[14326:44423] [error] CoreData: error:   File system flags: 		0
+2026-12-03 00:18:02.571709+0000 Tipa[14326:44423] [error] CoreData: error:   Total data blocks: 		0
+2026-12-03 00:18:02.571751+0000 Tipa[14326:44423] [error] CoreData: error:   Free data blocks: 		0
+2026-12-03 00:18:02.572814+0000 Tipa[14326:44423] [error] CoreData: error:   Free blocks for nonsuperuser:	0
+2026-12-03 00:18:02.572912+0000 Tipa[14326:44423] [error] CoreData: error:   Total i-nodes: 			0
+2026-12-03 00:18:02.572974+0000 Tipa[14326:44423] [error] CoreData: error:   File system ID: 		0, 0
+2026-12-03 00:18:02.573025+0000 Tipa[14326:44423] [error] CoreData: error:   Free i-nodes: 			0
+2026-12-03 00:18:02.573073+0000 Tipa[14326:44423] [error] CoreData: error:   Owner UID: 			0
+2026-12-03 00:18:02.573122+0000 Tipa[14326:44423] [error] CoreData: error:   Filesystem type name:
+2026-12-03 00:18:02.573165+0000 Tipa[14326:44423] [error] CoreData: error:   Mount on name:
+2026-12-03 00:18:02.573235+0000 Tipa[14326:44423] [error] CoreData: error:   Mount from name:
+2026-12-03 00:18:02.574245+0000 Tipa[14326:44423] [error] CoreData: error: Executing as effective user 501
+2026-12-03 00:18:02.574313+0000 Tipa[14326:44423] [error] CoreData: error: Information for /Users/runner/Library/Developer/CoreSimulator/Devices/8670E6AF-5319-4748-8377-A0562972F623/data/Containers/Data/Application/D1CD1510-B290-4BF5-B5B5-268C76937497/Library
+2026-12-03 00:18:02.574376+0000 Tipa[14326:44423] [error] CoreData: error: ---------------------------
+2026-12-03 00:18:02.574422+0000 Tipa[14326:44423] [error] CoreData: error:   File Device ID: 	0
+2026-12-03 00:18:02.574469+0000 Tipa[14326:44423] [error] CoreData: error:   Device ID: 		16777227
+2026-12-03 00:18:02.575270+0000 Tipa[14326:44423] [error] CoreData: error:   File Size: 		192 bytes
+2026-12-03 00:18:02.575336+0000 Tipa[14326:44423] [error] CoreData: error:   File inode: 		3117966
+2026-12-03 00:18:02.575389+0000 Tipa[14326:44423] [error] CoreData: error:   File user ID: 		501
+2026-12-03 00:18:02.575436+0000 Tipa[14326:44423] [error] CoreData: error:   File group ID: 		20
+2026-12-03 00:18:02.575481+0000 Tipa[14326:44423] [error] CoreData: error:   File Permissions:
+2026-12-03 00:18:02.575529+0000 Tipa[14326:44423] [error] CoreData: error: d
+2026-12-03 00:18:02.575616+0000 Tipa[14326:44423] [error] CoreData: error:   755
+2026-12-03 00:18:02.575822+0000 Tipa[14326:44423] [error] CoreData: error:   file is not a symbolic link
+2026-12-03 00:18:02.577760+0000 Tipa[14326:44423] [error] CoreData: error:   Sandbox access to file-write-create allowed
+2026-12-03 00:18:02.577859+0000 Tipa[14326:44423] [error] CoreData: error: Information for file system
+2026-12-03 00:18:02.577930+0000 Tipa[14326:44423] [error] CoreData: error: ---------------------------
+2026-12-03 00:18:02.577977+0000 Tipa[14326:44423] [error] CoreData: error:   File system type: 		0x1a
+2026-12-03 00:18:02.578023+0000 Tipa[14326:44423] [error] CoreData: error:   File system flags: 		0x4909000
+2026-12-03 00:18:02.578069+0000 Tipa[14326:44423] [error] CoreData: error:   MNT_JOURNALED
+2026-12-03 00:18:02.578988+0000 Tipa[14326:44423] [error] CoreData: error:   Total data blocks: 		83758080
+2026-12-03 00:18:02.579052+0000 Tipa[14326:44423] [error] CoreData: error:   Free data blocks: 		24378206
+2026-12-03 00:18:02.579099+0000 Tipa[14326:44423] [error] CoreData: error:   Free blocks for nonsuperuser:	24378206
+2026-12-03 00:18:02.579160+0000 Tipa[14326:44423] [error] CoreData: error:   Total i-nodes: 			977049549
+2026-12-03 00:18:02.579204+0000 Tipa[14326:44423] [error] CoreData: error:   File system ID: 		0x100000b, 0x1a
+2026-12-03 00:18:02.579254+0000 Tipa[14326:44423] [error] CoreData: error:   Free i-nodes: 			975128240
+2026-12-03 00:18:02.579300+0000 Tipa[14326:44423] [error] CoreData: error:   Owner UID: 			0
+2026-12-03 00:18:02.601611+0000 Tipa[14326:44423] [error] CoreData: error:   Filesystem type name: 		apfs
+2026-12-03 00:18:02.601721+0000 Tipa[14326:44423] [error] CoreData: error:   Mount on name: 			/System/Volumes/Data
+2026-12-03 00:18:02.601785+0000 Tipa[14326:44423] [error] CoreData: error:   Mount from name: 		/dev/disk2s5
+2026-12-03 00:18:02.601920+0000 Tipa[14326:44423] [error] CoreData: error: Executing as effective user 501
+2026-12-03 00:18:02.601974+0000 Tipa[14326:44423] [error] CoreData: error: Information for /Users/runner/Library/Developer/CoreSimulator/Devices/8670E6AF-5319-4748-8377-A0562972F623/data/Containers/Data/Application/D1CD1510-B290-4BF5-B5B5-268C76937497
+2026-12-03 00:18:02.603177+0000 Tipa[14326:44423] [error] CoreData: error: ---------------------------
+2026-12-03 00:18:02.603311+0000 Tipa[14326:44423] [error] CoreData: error:   File Device ID: 	0
+2026-12-03 00:18:02.603373+0000 Tipa[14326:44423] [error] CoreData: error:   Device ID: 		16777227
+2026-12-03 00:18:02.603421+0000 Tipa[14326:44423] [error] CoreData: error:   File Size: 		224 bytes
+2026-12-03 00:18:02.603466+0000 Tipa[14326:44423] [error] CoreData: error:   File inode: 		3117964
+2026-12-03 00:18:02.603509+0000 Tipa[14326:44423] [error] CoreData: error:   File user ID: 		501
+2026-12-03 00:18:02.603551+0000 Tipa[14326:44423] [error] CoreData: error:   File group ID: 		20
+2026-12-03 00:18:02.604613+0000 Tipa[14326:44423] [error] CoreData: error:   File Permissions:
+2026-12-03 00:18:02.604697+0000 Tipa[14326:44423] [error] CoreData: error: d
+2026-12-03 00:18:02.604753+0000 Tipa[14326:44423] [error] CoreData: error:   755
+2026-12-03 00:18:02.604798+0000 Tipa[14326:44423] [error] CoreData: error:   file is not a symbolic link
+2026-12-03 00:18:02.604906+0000 Tipa[14326:44423] [error] CoreData: error:   Sandbox access to file-write-create allowed
+2026-12-03 00:18:02.604990+0000 Tipa[14326:44423] [error] CoreData: error: Executing as effective user 501
