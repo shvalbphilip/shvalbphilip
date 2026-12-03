@@ -1,1 +1,1 @@
-TipaUITests/SmokeUITests.swift:158: error: -[TipaUITests.FlowUITests test04EditExpenseAndHold] : XCTAssertTrue failed - could not turn on holdToggle
+TipaUITests/SmokeUITests.swift:11: error: -[TipaUITests.FlowUITests test06PlanActions] : Application 'app.tipa.Tipa' does not have a process ID

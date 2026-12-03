@@ -83,16 +83,16 @@ Test Case '-[TipaUITests.FlowUITests test17TripModeConvertsCurrency]' passed.
 	 Executed 9 tests, with 0 failures (0 unexpected) in 530.472 (530.551) seconds
 == ui-b: fail
 Test Case '-[TipaUITests.FlowUITests test02TodayAddExpenseAndLog]' passed.
-Test Case '-[TipaUITests.FlowUITests test04EditExpenseAndHold]' failed.
-Test Case '-[TipaUITests.FlowUITests test06PlanActions]' passed.
+Test Case '-[TipaUITests.FlowUITests test04EditExpenseAndHold]' passed.
+Test Case '-[TipaUITests.FlowUITests test06PlanActions]' failed.
 Test Case '-[TipaUITests.FlowUITests test08SettingsLanguageSwitch]' passed.
 Test Case '-[TipaUITests.FlowUITests test10DarkModeLargeText]' passed.
 Test Case '-[TipaUITests.FlowUITests test12PersistenceAcrossRelaunch]' passed.
 Test Case '-[TipaUITests.FlowUITests test14CycleWrapAndPastCycle]' passed.
 Test Case '-[TipaUITests.FlowUITests test16ImportPastedRows]' passed.
 Test Case '-[TipaUITests.FlowUITests test18SplitBill]' passed.
-	 Executed 9 tests, with 1 failure (0 unexpected) in 587.636 (587.668) seconds
-	 Executed 9 tests, with 1 failure (0 unexpected) in 587.636 (587.671) seconds
-	 Executed 9 tests, with 1 failure (0 unexpected) in 587.636 (587.673) seconds
+	 Executed 9 tests, with 1 failure (0 unexpected) in 608.735 (608.770) seconds
+	 Executed 9 tests, with 1 failure (0 unexpected) in 608.735 (608.775) seconds
+	 Executed 9 tests, with 1 failure (0 unexpected) in 608.735 (608.777) seconds
 == demo: pass
 Test Case '-[TipaUITests.DemoTour testTour]' passed.
