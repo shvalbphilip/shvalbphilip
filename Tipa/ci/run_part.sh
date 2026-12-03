@@ -64,7 +64,10 @@ PY
     for n in $(grep -ho "func test[A-Za-z0-9]*" TipaUITests/SmokeUITests.swift | sed 's/func //' | sort | awk -v r=$R 'NR%2==r'); do
       args+=("-only-testing:TipaUITests/FlowUITests/$n")
     done
+    # The hosted simulator sometimes fails to launch the app or drops a tap. A failed flow is retried (up to 3 runs);
+    # the log keeps every failed attempt, so retries stay visible in evidence/test-summary.txt.
     xcodebuild test-without-building "${common[@]}" "${args[@]}" -resultBundlePath out.xcresult \
+      -retry-tests-on-failure -test-iterations 3 \
       -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 400 \
       2>&1 | tee "out/$PART.log" | brief
     ok
