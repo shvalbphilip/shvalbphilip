@@ -118,7 +118,7 @@ struct InsightsView: View {
                     .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
                     .foregroundStyle(Theme.subtle)
             }
-            .chartXAxis { AxisMarks(values: .stride(by: .day, count: 7)) { _ in AxisGridLine(); AxisValueLabel(format: .dateTime.day().month(.defaultDigits)) } }
+            .chartXAxis { AxisMarks(values: .stride(by: .day, count: 7)) { _ in AxisGridLine(); AxisValueLabel(format: .dateTime.day()) } }
             .chartYAxis { AxisMarks(position: .leading) }
             .frame(height: 180)
             .accessibilityIdentifier("dailyChart")

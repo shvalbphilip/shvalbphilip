@@ -9,6 +9,8 @@ final class ProStore: ObservableObject {
     @Published private(set) var product: Product?
     @Published private(set) var purchased = false
     @Published private(set) var loadFailed = false
+    /// Technical reason for the last failed product load (diagnostics only, never shown as-is).
+    private(set) var loadError: String?
     @Published var busy = false
     @Published var lastError: String?
     /// Launch-argument / debug override, never set in a store build.
@@ -36,8 +38,10 @@ final class ProStore: ObservableObject {
         do {
             product = try await Product.products(for: [Self.productID]).first
             loadFailed = product == nil
+            if product == nil { loadError = "no product returned" }
         } catch {
             loadFailed = true
+            loadError = String(describing: error)
         }
     }
 

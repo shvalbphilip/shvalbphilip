@@ -20,6 +20,8 @@ final class FlowUITests: XCTestCase {
 
     private func tab(_ app: XCUIApplication, _ he: String) {
         let b = app.tabBars.buttons[he]
+        // The tab bar minimizes while scrolling down; scroll back to expand it.
+        for _ in 0..<3 where !(b.waitForExistence(timeout: 3) && b.isHittable) { app.swipeDown() }
         waitFor(b)
         b.tap()
     }
@@ -29,6 +31,23 @@ final class FlowUITests: XCTestCase {
         waitFor(field)
         field.tap()
         field.typeText(text)
+    }
+
+    /// Scrolls until the element sits comfortably inside the visible area (clear of the nav bar and tab bar).
+    private func reveal(_ app: XCUIApplication, _ e: XCUIElement) {
+        let h = app.windows.firstMatch.frame.height
+        for _ in 0..<8 {
+            if e.exists {
+                let y = e.frame.midY
+                if y > 170 && y < h - 220 { return }
+                let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                let dy: CGFloat = y <= 170 ? 0.22 : -0.22
+                from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5 + dy)))
+            } else {
+                app.swipeUp(velocity: .slow)
+            }
+            usleep(400_000)
+        }
     }
 
     private func dropLabel(_ app: XCUIApplication) -> String { el(app, "drop").label }
@@ -98,9 +117,13 @@ final class FlowUITests: XCTestCase {
         tab(app, "יומן")
         let row = app.staticTexts["jacket"]
         waitFor(row)
-        row.swipeRight()   // trailing edge is on the left in RTL
+        // The delete action is on the trailing edge; which physical side that is depends on layout direction.
         let del = app.buttons["מחיקה"]
-        if del.waitForExistence(timeout: 3) { del.tap() }
+        for attempt in 0..<4 where row.exists && !del.exists {
+            if attempt == 0 || attempt == 3 { row.swipeRight() } else { row.swipeLeft() }
+            if del.waitForExistence(timeout: 2) { break }
+        }
+        if del.exists { del.tap() }
         sleep(1)
         XCTAssertFalse(app.staticTexts["jacket"].exists, "row should be deleted")
         waitFor(app.buttons["undoDelete"], 5)
@@ -158,7 +181,7 @@ final class FlowUITests: XCTestCase {
         shot("30-plan-subscriptions")
         // Add a subscription through the form.
         let add = app.buttons["addCharge"]
-        if !add.isHittable { app.swipeDown() }
+        reveal(app, add)
         waitFor(add)
         add.tap()
         let name = el(app, "chargeName")

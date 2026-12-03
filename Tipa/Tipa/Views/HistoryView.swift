@@ -76,7 +76,7 @@ struct HistoryView: View {
                                                 Label(T("מחיקה", "Delete"), systemImage: "trash")
                                             }
                                         }
-                                        .swipeActions(edge: .leading) {
+                                        .swipeActions(edge: .leading, allowsFullSwipe: false) {
                                             if e.isPendingHold {
                                                 Button { e.holdRaw = 0; try? ctx.save() } label: { Label(T("חויב", "Charged"), systemImage: "creditcard") }.tint(Theme.warn)
                                                 Button { e.holdRaw = 2; try? ctx.save() } label: { Label(T("שוחרר", "Released"), systemImage: "checkmark") }.tint(Theme.good)

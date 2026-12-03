@@ -46,7 +46,7 @@ jobs:
             -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd -resultBundlePath unit.xcresult \
             -only-testing:TipaTests -parallel-testing-enabled NO \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 90 \
-            2>&1 | tee unit.log | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -200 || true
+            2>&1 | tee unit.log | grep -v CoreData | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -200 || true
           grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" unit.log
       - name: UI tests
         id: ui
@@ -59,7 +59,7 @@ jobs:
             -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd -resultBundlePath out.xcresult \
             -only-testing:TipaUITests -parallel-testing-enabled NO \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 150 -maximum-test-execution-time-allowance 200 \
-            2>&1 | tee ui.log | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -300 || true
+            2>&1 | tee ui.log | grep -v CoreData | grep -E "Test Case .*(passed|failed)|error:|XCTAssert|Executed|\*\* TEST" | head -300 || true
           grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" ui.log
       - name: Evidence
         if: "!cancelled()"
@@ -69,7 +69,7 @@ jobs:
           python3 ci/collect.py shots_raw evidence/shots || true
           ls evidence/shots | head -100
           cat unit.log ui.log 2>/dev/null | grep -E "Test Case .*(passed|failed)|Executed [0-9]+ tests|\*\* TEST" | sed -E "s/ \([0-9.]+ seconds\)//" > evidence/test-summary.txt || true
-          cat unit.log ui.log 2>/dev/null | grep -E "error:|XCTAssert|failed -|timed out|Restarting after" | sed -E "s#/Users/runner/work/[^ ]*/Tipa/##" | sort -u | head -80 > evidence/failures.txt || true
+          cat unit.log ui.log 2>/dev/null | grep -v CoreData | grep -E "error:|XCTAssert|failed -|timed out|Restarting after" | sed -E "s#/Users/runner/work/[^ ]*/Tipa/##" | sort -u | head -80 > evidence/failures.txt || true
           xcodebuild -version > evidence/toolchain.txt; echo "iPhone 17 Pro, iOS 26.5 simulator" >> evidence/toolchain.txt
       - name: Commit evidence
         if: "!cancelled()"
