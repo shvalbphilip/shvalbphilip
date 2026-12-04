@@ -7,6 +7,7 @@ struct TodayView: View {
     @EnvironmentObject private var router: AppRouter
     @Environment(\.modelContext) private var ctx
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Query(sort: \Expense.date, order: .reverse) private var expenses: [Expense]
     @Query private var charges: [FixedCharge]
 
@@ -107,7 +108,8 @@ struct TodayView: View {
     }
 
     private func stats(_ s: CycleSnapshot) -> some View {
-        HStack(alignment: .top, spacing: 10) {
+        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(alignment: .top, spacing: 10))
+        return layout {
             StatChip(title: T("נשאר עד המשכורת", "Left this cycle"), value: Money.string(s.leftInCycle),
                      symbol: "calendar", tint: s.leftInCycle >= 0 ? Theme.accent : Theme.bad)
             StatChip(title: T("מחר יהיה לך", "Tomorrow you get"),
@@ -211,6 +213,8 @@ struct DropHero: View {
     @State private var tilt = 0.0
     @State private var appeared = false
     @State private var pulse = 0
+    /// Follows the text-size setting; the drop is a fixed vessel, so growth is capped and the text shrinks to fit.
+    @ScaledMetric(relativeTo: .largeTitle) private var heroSize: CGFloat = 52
 
     var body: some View {
         let s = snap
@@ -239,7 +243,7 @@ struct DropHero: View {
                 Text(s.leftToday >= 0 ? T("נשאר להיום", "Left today") : T("חריגה היום", "Over today"))
                     .font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.9))
                 Text(Money.string(abs(s.leftToday)))
-                    .font(.system(size: 52, weight: .heavy, design: .rounded))
+                    .font(.system(size: min(heroSize, 64), weight: .heavy, design: .rounded))
                     .foregroundStyle(.white)
                     .contentTransition(.numericText(value: s.leftToday))
                     .minimumScaleFactor(0.5).lineLimit(1)
@@ -260,20 +264,18 @@ struct DropHero: View {
         }
         .frame(height: 310)
         .contentShape(Rectangle())
-        // Simultaneous, and only for sideways drags: an exclusive drag here would swallow vertical swipes
-        // and the page could not be scrolled by a finger that starts on the drop.
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 12)
-                .onChanged { v in
-                    guard !reduceMotion, abs(v.translation.width) > abs(v.translation.height) else { return }
-                    tilt = max(-1, min(1, Double(v.translation.width) / 90))
-                    agitation = min(1, Double(abs(v.velocity.width)) / 900 + 0.2)
-                }
-                .onEnded { _ in
-                    withAnimation(.interpolatingSpring(stiffness: 60, damping: 4)) { tilt = 0 }
-                    withAnimation(.easeOut(duration: 1.6)) { agitation = 0 }
-                }
-        )
+        // A pan that begins only for sideways movement. A vertical swipe makes it fail at once,
+        // so the page still scrolls when the finger starts on the drop.
+        .gesture(HorizontalPan(
+            onChange: { dx, vx in
+                guard !reduceMotion else { return }
+                tilt = max(-1, min(1, Double(dx) / 90))
+                agitation = min(1, Double(abs(vx)) / 900 + 0.2)
+            },
+            onEnd: {
+                withAnimation(.interpolatingSpring(stiffness: 60, damping: 4)) { tilt = 0 }
+                withAnimation(.easeOut(duration: 1.6)) { agitation = 0 }
+            }))
         .onTapGesture { splash() }
         .onChange(of: router.dripTick) { _, _ in splash() }
         .onAppear { if !appeared { appeared = true } }
@@ -292,6 +294,36 @@ struct DropHero: View {
         pulse += 1
         agitation = 1
         withAnimation(.easeOut(duration: 1.8)) { agitation = 0 }
+    }
+}
+
+/// UIKit pan recognizer that declines to begin unless the movement is mostly horizontal.
+struct HorizontalPan: UIGestureRecognizerRepresentable {
+    var onChange: (_ translationX: CGFloat, _ velocityX: CGFloat) -> Void
+    var onEnd: () -> Void
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = recognizer as? UIPanGestureRecognizer else { return true }
+            let v = pan.velocity(in: pan.view)
+            return abs(v.x) > abs(v.y)
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
+        switch pan.state {
+        case .changed: onChange(pan.translation(in: pan.view).x, pan.velocity(in: pan.view).x)
+        case .ended, .cancelled, .failed: onEnd()
+        default: break
+        }
     }
 }
 

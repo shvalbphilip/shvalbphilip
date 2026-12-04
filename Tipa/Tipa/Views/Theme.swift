@@ -1,16 +1,17 @@
 import SwiftUI
 
 enum Theme {
-    static let accent = Color(light: 0x0FA79B, dark: 0x3DDBC8)
+    // Light-mode values are dark enough to pass 4.5:1 as text on a white card (and as a fill under white text).
+    static let accent = Color(light: 0x0B7F77, dark: 0x3DDBC8)
     static let bgTop = Color(light: 0xEAF7F5, dark: 0x06141B)
     static let bgBottom = Color(light: 0xF7F4EE, dark: 0x0A1F29)
     static let card = Color(light: 0xFFFFFF, dark: 0x11262F)
     static let cardStroke = Color(light: 0xDDEAE8, dark: 0x1D3A45)
     static let vessel = Color(light: 0x0C2A35, dark: 0x0A222C)
     static let subtle = Color(light: 0x5B6F78, dark: 0x9DB4BC)
-    static let good = Color(hex: 0x19C8B9)
-    static let warn = Color(hex: 0xFFAA33)
-    static let bad = Color(hex: 0xFF5C6C)
+    static let good = Color(light: 0x0A7F76, dark: 0x19C8B9)
+    static let warn = Color(light: 0xB25E00, dark: 0xFFAA33)
+    static let bad = Color(light: 0xD12B45, dark: 0xFF5C6C)
 
     static func liquid(_ s: BudgetStatus) -> [Color] {
         switch s {
@@ -93,7 +94,7 @@ struct StatChip: View {
         VStack(alignment: .leading, spacing: 6) {
             Image(systemName: symbol).font(.footnote.weight(.bold)).foregroundStyle(tint)
             Text(value).rounded(.headline, .bold).contentTransition(.numericText()).minimumScaleFactor(0.7).lineLimit(1)
-            Text(title).font(.caption).foregroundStyle(Theme.subtle).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            Text(title).font(.caption).foregroundStyle(Theme.subtle).fixedSize(horizontal: false, vertical: true)
         }
         .tipaCard(padding: 12)
         .accessibilityElement(children: .combine)

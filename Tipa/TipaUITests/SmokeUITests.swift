@@ -176,10 +176,19 @@ final class FlowUITests: XCTestCase {
         let drop = el(app, "drop")
         waitFor(drop, 30)
         sleep(2)
-        let before = drop.frame.minY
-        drop.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-            .press(forDuration: 0.05, thenDragTo: drop.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.05)))
-        sleep(1)
+        func dragUp(from: CGFloat, to: CGFloat) {
+            drop.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: from))
+                .press(forDuration: 0.05, thenDragTo: drop.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: to)))
+            sleep(1)
+        }
+        // Control: a drag that starts just below the drop scrolls the page.
+        var before = drop.frame.minY
+        dragUp(from: 1.25, to: 0.6)
+        XCTAssertLessThan(drop.frame.minY, before - 60, "control: the Today page must scroll when dragged below the drop")
+        app.swipeDown(); sleep(1)
+        // The case under test: the same slow drag starting on the drop itself.
+        before = drop.frame.minY
+        dragUp(from: 0.75, to: 0.1)
         XCTAssertLessThan(drop.frame.minY, before - 60, "a vertical drag that starts on the drop must scroll the page")
     }
 

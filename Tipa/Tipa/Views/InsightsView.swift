@@ -86,7 +86,7 @@ struct InsightsView: View {
     private func summaryCard(total: Double, spendable: Double, snap: CycleSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Text(Money.string(total)).font(.system(size: 40, weight: .heavy, design: .rounded)).contentTransition(.numericText(value: total))
+                Text(Money.string(total)).font(.system(.largeTitle, design: .rounded, weight: .heavy)).contentTransition(.numericText(value: total))
                 Text(T("מתוך \(Money.string(spendable))", "of \(Money.string(spendable))")).font(.subheadline).foregroundStyle(Theme.subtle)
             }
             ProgressBar(value: spendable > 0 ? total / spendable : 1, tint: total > spendable ? Theme.bad : Theme.accent)
