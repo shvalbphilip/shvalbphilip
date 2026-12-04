@@ -1,1 +1,0 @@
-TipaUITests/SmokeUITests.swift:183: error: -[TipaUITests.FlowUITests test19PageScrollsFromTheDrop] : XCTAssertLessThan failed: ("174.33333333333334") is not less than ("114.33333333333334") - a vertical drag that starts on the drop must scroll the page
