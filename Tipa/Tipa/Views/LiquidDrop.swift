@@ -1,25 +1,5 @@
 import SwiftUI
 
-struct DropShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        let w = rect.width, h = rect.height
-        let r = w / 2
-        let cy = h - r
-        var p = Path()
-        p.move(to: CGPoint(x: rect.midX, y: rect.minY))
-        p.addCurve(to: CGPoint(x: rect.maxX, y: rect.minY + cy),
-                   control1: CGPoint(x: rect.midX + w * 0.06, y: rect.minY + h * 0.16),
-                   control2: CGPoint(x: rect.maxX, y: rect.minY + cy - r * 0.92))
-        p.addArc(center: CGPoint(x: rect.midX, y: rect.minY + cy), radius: r,
-                 startAngle: .degrees(0), endAngle: .degrees(180), clockwise: false)
-        p.addCurve(to: CGPoint(x: rect.midX, y: rect.minY),
-                   control1: CGPoint(x: rect.minX, y: rect.minY + cy - r * 0.92),
-                   control2: CGPoint(x: rect.midX - w * 0.06, y: rect.minY + h * 0.16))
-        p.closeSubpath()
-        return p
-    }
-}
-
 /// The brand element: a glass drop holding today's money as liquid.
 /// `fill`, `agitation` and `tilt` are animatable, so level changes and sloshing spring naturally.
 struct LiquidDrop: View, Animatable {

@@ -144,7 +144,8 @@ struct AddExpenseSheet: View {
                 }
                 .padding(16)
             }
-            .scrollDismissesKeyboard(.interactively)
+            // Everything below the text field sits under the keyboard; any scroll towards it puts the keyboard away.
+            .scrollDismissesKeyboard(.immediately)
             .background(AppBackground())
             .navigationTitle(context.editing == nil ? T("הוצאה חדשה", "New expense") : T("עריכת הוצאה", "Edit expense"))
             .navigationBarTitleDisplayMode(.inline)

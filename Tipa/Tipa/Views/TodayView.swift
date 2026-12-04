@@ -1,23 +1,23 @@
 import SwiftUI
 import SwiftData
+import Combine
 
 struct TodayView: View {
     @EnvironmentObject private var settings: AppSettings
     @EnvironmentObject private var router: AppRouter
     @Environment(\.modelContext) private var ctx
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \Expense.date, order: .reverse) private var expenses: [Expense]
     @Query private var charges: [FixedCharge]
 
     @State private var now = AppClock.now
-    @State private var agitation = 0.0
-    @State private var tilt = 0.0
-    @State private var appeared = false
     @State private var celebrate = 0
 
     private var snap: CycleSnapshot { BudgetMath.snapshot(expenses: expenses, charges: charges, settings: settings, now: now) }
-    private var todays: [Expense] { expenses.filter { $0.date.dayKey == now.dayKey } }
+    private var todays: [Expense] {
+        let start = now.startOfDay, end = now.startOfDay.addingDays(1)
+        return expenses.filter { $0.date >= start && $0.date < end }
+    }
     private var pendingHolds: [Expense] { expenses.filter(\.isPendingHold) }
     private var streak: Int {
         BudgetEngine.streak(activeDayKeys: BudgetMath.activeDayKeys(expenses: expenses, settings: settings), now: now)
@@ -29,7 +29,7 @@ struct TodayView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     header(s)
-                    hero(s)
+                    DropHero(snap: s)
                     Text(Mood.line(s))
                         .font(.subheadline).foregroundStyle(Theme.subtle)
                         .multilineTextAlignment(.center).padding(.horizontal, 24)
@@ -67,11 +67,10 @@ struct TodayView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in if phase == .active { now = AppClock.now } }
-        .onChange(of: router.dripTick) { _, _ in splash() }
-        .onAppear {
-            now = AppClock.now
-            if !appeared { appeared = true }
-        }
+        // An app left open across midnight must start the new day on its own.
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in now = AppClock.now }
+        .onAppear { now = AppClock.now }
+        .sensoryFeedback(trigger: celebrate) { _, _ in settings.hapticsOn ? .success : nil }
     }
 
     // MARK: Pieces
@@ -85,70 +84,6 @@ struct TodayView: View {
         }
         .padding(.top, 4)
         .accessibilityElement(children: .combine)
-    }
-
-    private func hero(_ s: CycleSnapshot) -> some View {
-        ZStack {
-            // The falling drip that plays when an expense lands.
-            Circle()
-                .fill(LinearGradient(colors: Theme.liquid(s.status), startPoint: .top, endPoint: .bottom))
-                .frame(width: 14, height: 14)
-                .phaseAnimator([0, 1, 2], trigger: router.dripTick) { view, phase in
-                    view.offset(y: phase == 0 ? 120 : (phase == 1 ? 150 : 215))
-                        .opacity(phase == 1 ? 1 : 0)
-                        .scaleEffect(phase == 2 ? 0.4 : 1)
-                } animation: { phase in
-                    phase == 1 ? .easeOut(duration: 0.12) : (phase == 2 ? .easeIn(duration: 0.45) : .linear(duration: 0.01))
-                }
-                .accessibilityHidden(true)
-
-            LiquidDrop(fill: appeared ? s.fill : 0, agitation: agitation, tilt: tilt, status: s.status, reduceMotion: reduceMotion)
-                .frame(width: 236, height: 300)
-                .shadow(color: Theme.statusColor(s.status).opacity(0.35), radius: 28, y: 14)
-                .animation(.spring(duration: 0.9, bounce: 0.25), value: s.fill)
-                .animation(.spring(duration: 0.9, bounce: 0.25), value: appeared)
-                .animation(.easeInOut(duration: 0.6), value: s.status)
-
-            VStack(spacing: 2) {
-                Text(s.leftToday >= 0 ? T("נשאר להיום", "Left today") : T("חריגה היום", "Over today"))
-                    .font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.8))
-                Text(Money.string(abs(s.leftToday)))
-                    .font(.system(size: 52, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.white)
-                    .contentTransition(.numericText(value: s.leftToday))
-                    .minimumScaleFactor(0.5).lineLimit(1)
-                    .shadow(color: .black.opacity(0.25), radius: 4, y: 2)
-                    .accessibilityIdentifier("leftToday")
-                Text(T("מתוך \(Money.string(s.todayAllowance))", "of \(Money.string(s.todayAllowance))"))
-                    .font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.75))
-            }
-            .frame(width: 190)
-            .offset(y: 46)
-            .animation(.snappy(duration: 0.5), value: s.leftToday)
-            .allowsHitTesting(false)
-        }
-        .frame(height: 310)
-        .contentShape(Rectangle())
-        .gesture(
-            DragGesture(minimumDistance: 4)
-                .onChanged { v in
-                    guard !reduceMotion else { return }
-                    tilt = max(-1, min(1, Double(v.translation.width) / 90))
-                    agitation = min(1, Double(abs(v.velocity.width)) / 900 + 0.2)
-                }
-                .onEnded { _ in
-                    withAnimation(.interpolatingSpring(stiffness: 60, damping: 4)) { tilt = 0 }
-                    withAnimation(.easeOut(duration: 1.6)) { agitation = 0 }
-                }
-        )
-        .onTapGesture { splash() }
-        .sensoryFeedback(trigger: celebrate) { _, _ in settings.hapticsOn ? .impact(flexibility: .soft) : nil }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(s.leftToday >= 0
-            ? T("נשאר להיום \(Money.plain(s.leftToday.rounded())) מתוך \(Money.plain(s.todayAllowance.rounded()))",
-                "\(Money.plain(s.leftToday.rounded())) left today out of \(Money.plain(s.todayAllowance.rounded()))")
-            : T("חריגה היום של \(Money.plain((-s.leftToday).rounded()))", "Over today by \(Money.plain((-s.leftToday).rounded()))"))
-        .accessibilityIdentifier("drop")
     }
 
     private var actions: some View {
@@ -261,10 +196,100 @@ struct TodayView: View {
             }
         }
     }
+}
+
+/// The drop with today's number. It owns its own motion state, so tilting or splashing it redraws only this view
+/// and not the whole screen (which would recompute the budget from every stored expense on each frame).
+struct DropHero: View {
+    let snap: CycleSnapshot
+    @EnvironmentObject private var settings: AppSettings
+    @EnvironmentObject private var router: AppRouter
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    @State private var agitation = 0.0
+    @State private var tilt = 0.0
+    @State private var appeared = false
+    @State private var pulse = 0
+
+    var body: some View {
+        let s = snap
+        ZStack {
+            // The falling drip that plays when an expense lands.
+            Circle()
+                .fill(LinearGradient(colors: Theme.liquid(s.status), startPoint: .top, endPoint: .bottom))
+                .frame(width: 14, height: 14)
+                .phaseAnimator([0, 1, 2], trigger: router.dripTick) { view, phase in
+                    view.offset(y: phase == 0 ? 120 : (phase == 1 ? 150 : 215))
+                        .opacity(phase == 1 ? 1 : 0)
+                        .scaleEffect(phase == 2 ? 0.4 : 1)
+                } animation: { phase in
+                    phase == 1 ? .easeOut(duration: 0.12) : (phase == 2 ? .easeIn(duration: 0.45) : .linear(duration: 0.01))
+                }
+                .accessibilityHidden(true)
+
+            LiquidDrop(fill: appeared ? s.fill : 0, agitation: agitation, tilt: tilt, status: s.status, reduceMotion: reduceMotion)
+                .frame(width: 236, height: 300)
+                .shadow(color: Theme.statusColor(s.status).opacity(0.35), radius: 28, y: 14)
+                .animation(.spring(duration: 0.9, bounce: 0.25), value: s.fill)
+                .animation(.spring(duration: 0.9, bounce: 0.25), value: appeared)
+                .animation(.easeInOut(duration: 0.6), value: s.status)
+
+            VStack(spacing: 2) {
+                Text(s.leftToday >= 0 ? T("נשאר להיום", "Left today") : T("חריגה היום", "Over today"))
+                    .font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.9))
+                Text(Money.string(abs(s.leftToday)))
+                    .font(.system(size: 52, weight: .heavy, design: .rounded))
+                    .foregroundStyle(.white)
+                    .contentTransition(.numericText(value: s.leftToday))
+                    .minimumScaleFactor(0.5).lineLimit(1)
+                    .accessibilityIdentifier("leftToday")
+                Text(T("מתוך \(Money.string(s.todayAllowance))", "of \(Money.string(s.todayAllowance))"))
+                    .font(.caption.weight(.medium)).foregroundStyle(.white.opacity(0.9))
+            }
+            .shadow(color: .black.opacity(0.35), radius: 5, y: 2)
+            .frame(width: 190)
+            // White figures sit on bright liquid when the drop is full; a soft dark halo keeps them readable.
+            .background {
+                Ellipse().fill(Theme.vessel.opacity(contrast == .increased ? 0.8 : 0.42))
+                    .frame(width: 200, height: 118).blur(radius: 22)
+            }
+            .offset(y: 46)
+            .animation(.snappy(duration: 0.5), value: s.leftToday)
+            .allowsHitTesting(false)
+        }
+        .frame(height: 310)
+        .contentShape(Rectangle())
+        // Simultaneous, and only for sideways drags: an exclusive drag here would swallow vertical swipes
+        // and the page could not be scrolled by a finger that starts on the drop.
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 12)
+                .onChanged { v in
+                    guard !reduceMotion, abs(v.translation.width) > abs(v.translation.height) else { return }
+                    tilt = max(-1, min(1, Double(v.translation.width) / 90))
+                    agitation = min(1, Double(abs(v.velocity.width)) / 900 + 0.2)
+                }
+                .onEnded { _ in
+                    withAnimation(.interpolatingSpring(stiffness: 60, damping: 4)) { tilt = 0 }
+                    withAnimation(.easeOut(duration: 1.6)) { agitation = 0 }
+                }
+        )
+        .onTapGesture { splash() }
+        .onChange(of: router.dripTick) { _, _ in splash() }
+        .onAppear { if !appeared { appeared = true } }
+        .sensoryFeedback(trigger: pulse) { _, _ in settings.hapticsOn ? .impact(flexibility: .soft) : nil }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(s.leftToday >= 0
+            ? T("נשאר להיום \(Money.plain(s.leftToday.rounded())) מתוך \(Money.plain(s.todayAllowance.rounded()))",
+                "\(Money.plain(s.leftToday.rounded())) left today out of \(Money.plain(s.todayAllowance.rounded()))")
+            : T("חריגה היום של \(Money.plain((-s.leftToday).rounded()))", "Over today by \(Money.plain((-s.leftToday).rounded()))"))
+        .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityIdentifier("drop")
+    }
 
     private func splash() {
         guard !reduceMotion else { return }
-        celebrate += 1
+        pulse += 1
         agitation = 1
         withAnimation(.easeOut(duration: 1.8)) { agitation = 0 }
     }
@@ -297,12 +322,15 @@ struct WeekStrip: View {
     let now: Date
     let baseDaily: Double
 
+    /// One pass over the expenses instead of one filter per day.
     private var days: [(date: Date, total: Double)] {
-        (0..<7).reversed().map { back in
-            let d = now.addingDays(-back)
-            let total = expenses.filter { $0.isCounted && $0.date.dayKey == d.dayKey }.reduce(0) { $0 + $1.amount }
-            return (d, total)
+        let start = now.startOfDay.addingDays(-6)
+        var totals = [Double](repeating: 0, count: 7)
+        for e in expenses where e.isCounted && e.date >= start {
+            let i = Calendar.app.dateComponents([.day], from: start, to: e.date.startOfDay).day ?? -1
+            if i >= 0 && i < 7 { totals[i] += e.amount }
         }
+        return (0..<7).map { (start.addingDays($0), totals[$0]) }
     }
 
     var body: some View {
@@ -335,10 +363,5 @@ struct WeekStrip: View {
         .tipaCard()
     }
 
-    private func weekday(_ d: Date) -> String {
-        let f = DateFormatter()
-        f.locale = Lang.locale
-        f.dateFormat = "EEEEE"
-        return f.string(from: d)
-    }
+    private func weekday(_ d: Date) -> String { DayFormat.string(d, template: "EEEEE") }
 }

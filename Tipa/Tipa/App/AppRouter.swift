@@ -39,6 +39,15 @@ final class AppRouter: ObservableObject {
     func add(prefill: String = "") { addContext = AddContext(editing: nil, prefill: prefill) }
     func edit(_ e: Expense) { addContext = AddContext(editing: e) }
 
+    private var addPending = false
+    /// Opens the add sheet now, or as soon as the lock screen clears. `resume` only replays a request that was waiting.
+    func addWhenUnlocked(resume: Bool = false) {
+        if resume && !addPending { return }
+        if locked { addPending = true; return }
+        addPending = false
+        if addContext == nil { add() }
+    }
+
     func flash(_ message: String) {
         toast = message
         let current = message

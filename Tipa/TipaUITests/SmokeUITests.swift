@@ -58,6 +58,12 @@ final class FlowUITests: XCTestCase {
         let sw = app.switches[id].firstMatch
         waitFor(sw, file: file, line: line)
         func isOn() -> Bool { (sw.value as? String) == "1" }
+        // The switches of a sheet sit below the keyboard while a text field is being edited.
+        if app.keyboards.firstMatch.exists {
+            app.swipeUp(velocity: .slow)
+            usleep(900_000)
+        }
+        if !sw.isHittable { reveal(app, sw) }
         for dx in [0.5, 0.08, 0.92] where !isOn() {
             sw.coordinate(withNormalizedOffset: CGVector(dx: dx, dy: 0.5)).tap()
             usleep(600_000)
@@ -163,6 +169,18 @@ final class FlowUITests: XCTestCase {
         tab(app, "תכנון")
         waitFor(app.buttons["holdCharged"])
         shot("07-plan-top")
+    }
+
+    func test19PageScrollsFromTheDrop() {
+        let app = launch(["-seedDemo", "-pro"])
+        let drop = el(app, "drop")
+        waitFor(drop, 30)
+        sleep(2)
+        let before = drop.frame.minY
+        drop.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+            .press(forDuration: 0.05, thenDragTo: drop.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.05)))
+        sleep(1)
+        XCTAssertLessThan(drop.frame.minY, before - 60, "a vertical drag that starts on the drop must scroll the page")
     }
 
     func test05Insights() {

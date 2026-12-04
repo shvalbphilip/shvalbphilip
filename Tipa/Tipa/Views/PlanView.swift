@@ -330,12 +330,7 @@ struct PlanView: View {
         return T("עוד \(m) הפקדות · \(monthYear(end))", "\(m) deposits to go · \(monthYear(end))")
     }
 
-    private func monthYear(_ d: Date) -> String {
-        let f = DateFormatter()
-        f.locale = Lang.locale
-        f.setLocalizedDateFormatFromTemplate("MMMyyyy")
-        return f.string(from: d)
-    }
+    private func monthYear(_ d: Date) -> String { DayFormat.string(d, template: "MMMyyyy") }
 
     private func emptyHint(_ symbol: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {

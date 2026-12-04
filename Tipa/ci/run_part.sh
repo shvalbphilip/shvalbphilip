@@ -10,7 +10,9 @@ ok() { grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" "out/$PART.log" && echo 
 
 case "$PART" in
   unit)
-    xcodebuild test-without-building "${common[@]}" -only-testing:TipaTests \
+    # TEST_RUNNER_-prefixed variables reach the test process without the prefix: the widget render test writes its images there.
+    mkdir -p out/widget
+    TEST_RUNNER_GLANCE_OUT="$PWD/out/widget" xcodebuild test-without-building "${common[@]}" -only-testing:TipaTests \
       -test-timeouts-enabled YES -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 90 \
       2>&1 | tee "out/$PART.log" | brief
     ok
@@ -54,6 +56,15 @@ PY
         echo "  control (string that must be present): $(grep -rlaE "app.tipa.pro.lifetime" "$APP" | wc -l | tr -d ' ') file(s) contain the product id"
       fi; } > out/release-hooks.txt
     cat out/release-hooks.txt
+    # The widget must be built into the app, in debug and in release.
+    { echo "Widget extension:"
+      for cfg in dd/Build/Products/Debug-iphonesimulator ddrel/Build/Products/Release-iphonesimulator; do
+        X="$cfg/Tipa.app/PlugIns/TipaWidgets.appex"
+        if [ -d "$X" ]; then echo "  embedded in $(basename "$cfg"): $(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$X/Info.plist" 2>/dev/null), bundle id $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$X/Info.plist" 2>/dev/null)"
+        else echo "  MISSING from $(basename "$cfg")"; echo fail > "out/$PART.status"; fi
+      done
+      echo "  rendered layouts: $(ls out/widget 2>/dev/null | tr '\n' ' ')"; } > out/widget.txt
+    cat out/widget.txt
     cp -R Tipa.xcodeproj out/Tipa.xcodeproj
     xcodebuild -version > out/toolchain.txt; echo "Simulator: ${SIMDESC:-unknown}" >> out/toolchain.txt
     ;;
@@ -105,6 +116,14 @@ PY
       echo "  Reduce Motion OFF: $(rm_probe NO)"; } > out/reduce-motion.txt || true
     ffmpeg -loglevel error -y -i rm_YES_a.png -vf scale=644:-2 -q:v 4 out/reduce-motion-on.jpg || true
     cat out/reduce-motion.txt
+    # Apple's accessibility audit over the main screens. Findings are recorded, not enforced.
+    xcrun simctl terminate "$UDID" app.tipa.Tipa >/dev/null 2>&1 || true
+    xcodebuild test-without-building "${common[@]}" -only-testing:TipaUITests/AuditUITests \
+      -test-timeouts-enabled YES -default-test-execution-time-allowance 420 -maximum-test-execution-time-allowance 480 > out/audit.log 2>&1 || true
+    { echo "Accessibility audit (XCUIApplication.performAccessibilityAudit): screen | check | element | finding"
+      grep -ho "A11Y|.*" out/audit.log | sed 's/^A11Y|//' | awk '!seen[$0]++' | head -200
+      grep -q "A11Y|" out/audit.log || echo "  no audit output was captured"; } > out/a11y-audit.txt
+    cat out/a11y-audit.txt | head -80
     ;;
 esac
 cat "out/$PART.status"

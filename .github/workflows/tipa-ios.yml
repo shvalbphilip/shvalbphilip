@@ -13,7 +13,7 @@ jobs:
   test:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
@@ -47,7 +47,7 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
       - name: Run ${{ matrix.part }}
-        timeout-minutes: 25
+        timeout-minutes: 35
         run: ci/run_part.sh "${{ matrix.part }}"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -80,8 +80,9 @@ jobs:
           fi
           if [ -f dl/part-demo/demo.mp4 ]; then cp dl/part-demo/demo.mp4 $E/demo.mp4; rm -f $E/motion/*.jpg; cp dl/part-demo/motion/*.jpg $E/motion/ || true; fi
           [ -f dl/part-unit/toolchain.txt ] && cp dl/part-unit/toolchain.txt $E/toolchain.txt
-          for f in reduce-motion.txt reduce-motion-on.jpg; do [ -f dl/part-demo/$f ] && cp dl/part-demo/$f $E/$f; done
-          for f in storekit.txt runtimes.txt release-hooks.txt; do [ -f dl/part-unit/$f ] && cp dl/part-unit/$f $E/$f; done
+          for f in reduce-motion.txt reduce-motion-on.jpg a11y-audit.txt; do [ -f dl/part-demo/$f ] && cp dl/part-demo/$f $E/$f; done
+          for f in storekit.txt runtimes.txt release-hooks.txt widget.txt; do [ -f dl/part-unit/$f ] && cp dl/part-unit/$f $E/$f; done
+          if ls dl/part-unit/widget/*.png >/dev/null 2>&1; then mkdir -p $E/widget; cp dl/part-unit/widget/*.png $E/widget/; fi
           if [ -d dl/part-unit/Tipa.xcodeproj ]; then rm -rf Tipa/Tipa.xcodeproj; cp -R dl/part-unit/Tipa.xcodeproj Tipa/Tipa.xcodeproj; fi
           { echo "commit ${GITHUB_SHA::7}";
             for p in unit ui-a ui-b demo; do echo "== $p: $(cat dl/part-$p/$p.status 2>/dev/null || echo 'no result')";

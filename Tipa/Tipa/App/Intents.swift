@@ -19,6 +19,7 @@ struct LogExpenseIntent: AppIntent {
         let ctx = Persistence.shared.mainContext
         ctx.insert(Expense(amount: entry.amount, title: InputGuard.title(parsed.title), categoryID: parsed.categoryID, date: AppClock.now.addingDays(parsed.dayOffset), holdRaw: entry.holdRaw))
         try ctx.save()
+        GlancePublisher.publish(ctx: ctx, settings: settings)
         let snap = IntentSupport.snapshot(ctx: ctx, settings: settings)
         return .result(dialog: IntentDialog(stringLiteral: T("נרשם. נשאר להיום \(Money.plain(snap.leftToday.rounded())) \(Money.symbol).",
                                                               "Logged. \(Money.symbol)\(Money.plain(snap.leftToday.rounded())) left today.")))

@@ -49,6 +49,14 @@ struct MainTabs: View {
                    "The on-device database couldn't be opened. Anything you log now will be lost when the app closes. Try closing and reopening it."))
         }
         .modifier(ReminderSync())
+        .modifier(GlanceSync())
+        // The widget's "+" opens the app with tipa://add. While the app is locked the sheet waits for the unlock.
+        .onOpenURL { url in
+            guard url.scheme == "tipa" else { return }
+            router.tab = 0
+            if url.host == "add" { router.addWhenUnlocked() }
+        }
+        .onChange(of: router.locked) { _, locked in if !locked { router.addWhenUnlocked(resume: true) } }
         .modifier(CycleWrapPresenter())
         .sensoryFeedback(trigger: router.dripTick) { _, _ in settings.hapticsOn ? .impact(weight: .medium) : nil }
         .sensoryFeedback(trigger: router.tab) { _, _ in settings.hapticsOn ? .selection : nil }

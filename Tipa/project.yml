@@ -31,6 +31,26 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SWIFT_EMIT_LOC_STRINGS: NO
+        CODE_SIGN_ENTITLEMENTS: Tipa/Tipa.entitlements
+    dependencies:
+      - target: TipaWidgets
+  TipaWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TipaWidgets
+      - path: Tipa/Glance
+      - path: Tipa/Core/BudgetEngine.swift
+      - path: Tipa/Core/Lang.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.tipa.Tipa.widgets
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: TipaWidgets/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "טיפה"
+        CODE_SIGN_ENTITLEMENTS: TipaWidgets/TipaWidgets.entitlements
+        SWIFT_EMIT_LOC_STRINGS: NO
+        SKIP_INSTALL: YES
   TipaTests:
     type: bundle.unit-test
     platform: iOS
