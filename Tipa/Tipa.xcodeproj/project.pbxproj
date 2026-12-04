@@ -8,15 +8,19 @@
 
 /* Begin PBXBuildFile section */
 		00976FAE2430290750972740 /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CB8662BBA9ABB4B6E9EA570 /* PlanView.swift */; };
+		06F64AAD7B9DC662F77815BB /* GlanceSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C396BE373DDE1F3DB1ED18EA /* GlanceSync.swift */; };
 		0863BA59AFE066C8F2048A2D /* AddExpenseSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B47207EE7AAC4484A5923C6D /* AddExpenseSheet.swift */; };
 		09FDBED6147D348D22B62F8E /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 587B421C6B8FCDF287FBB8B9 /* SmokeTests.swift */; };
+		110D1F57B9179BDFC0113EAF /* AuditUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9C7C0CDA3AC678145535D7 /* AuditUITests.swift */; };
 		13AC0D9440CB366C73C98323 /* ShotHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E1F9D10424F1B5F4FE3B043 /* ShotHelpers.swift */; };
 		1DC830CBB0C5899F0564769E /* InputGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D1A891661EB3FB1A16396F /* InputGuard.swift */; };
 		2977375BDB88C499CE1E86E4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2E8C7E737B2570D25537CC34 /* Assets.xcassets */; };
 		31F2B18752561977AD76BC87 /* ImportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8C1CC168A6B2F95E711A9B /* ImportSheet.swift */; };
+		39EE8B0C6A50752572567DFD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 120A04AAEA09F5326ED182DF /* PrivacyInfo.xcprivacy */; };
 		3C9AD757959C6414D622138C /* DemoTour.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F26748A8EF9345EDF1871D3 /* DemoTour.swift */; };
 		3D6AAB728668499DDDE98810 /* CSVImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EC48E7C14C3E3D89B13DB /* CSVImport.swift */; };
 		413A5020C210437E4B8DD65A /* AttackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF84D8E2ADE8DD81B6AB5AF /* AttackTests.swift */; };
+		5BC976ABFBC5C74961EA1096 /* TipaWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99095696123A74562F081F7B /* TipaWidgets.swift */; };
 		5FD0616CD90A497763ACACC2 /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F408D7AA37A4DEBB4147147 /* StoreTests.swift */; };
 		620E47801D89B0BFA97A9F32 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89B1C271ED0FAAD31FB3D352 /* InsightsView.swift */; };
 		6250B19A3391CCF588B97101 /* SmokeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56684920164011D7B0E60BC7 /* SmokeUITests.swift */; };
@@ -24,12 +28,17 @@
 		6D5496F5D0F05CD978E81951 /* Tipa.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1693866D7957FBC2771B051 /* Tipa.storekit */; };
 		731A7B0C90D2C871474D5196 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5ADA712BE0B16F7FC27995 /* DemoData.swift */; };
 		82CF7E0886865CC5DB4545AF /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF0DE90108BEF7C4E9682A5 /* AppRouter.swift */; };
+		84B7C0EB5214F8EE928EEC44 /* GlanceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 011EA4A84A9C06CF0222C3DB /* GlanceViews.swift */; };
+		90DE51447EC2FF65E17843B3 /* TipaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3975E2BE8BB7F39A4B4F0CE2 /* TipaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		946E296A647B7F87B8C13D0F /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD9F10A11640AF6924CFB38 /* Intents.swift */; };
 		973B5CACD26463CD143A2B98 /* ImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709F517EEAC9B50EF6EC7397 /* ImportTests.swift */; };
 		9A514DD6A0A4DED23391FA21 /* Tipa.storekit in Resources */ = {isa = PBXBuildFile; fileRef = B1693866D7957FBC2771B051 /* Tipa.storekit */; };
+		A261F8DA281C8F3EF1316187 /* Glance.swift in Sources */ = {isa = PBXBuildFile; fileRef = C845D452B5FAD05AF91F2B11 /* Glance.swift */; };
 		AE0B052E40EFA93EFD88D91A /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = B107EE4EC9A64F6E45A5E706 /* AppSettings.swift */; };
+		AE78788D59624A1BC04AA9E7 /* GlanceViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 011EA4A84A9C06CF0222C3DB /* GlanceViews.swift */; };
 		B3450682919E625AAE2686E1 /* PlanForms.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9272B445EFC51552F32E442 /* PlanForms.swift */; };
 		B4B4DBAFFBEFBC7932AB7394 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 15EC2C7441B37380AEC4301E /* PrivacyInfo.xcprivacy */; };
+		B4F61491071B539AF03A546B /* Glance.swift in Sources */ = {isa = PBXBuildFile; fileRef = C845D452B5FAD05AF91F2B11 /* Glance.swift */; };
 		B678E2393D0618971199DCE6 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD15EABFF2BB14806A4473A8 /* Models.swift */; };
 		BAF2BCF3E1EFE557B41E9555 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B22CF7A3BF8667CBABDEF02F /* RootView.swift */; };
 		BF6323755C75C4A5069E8425 /* Lang.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224292801E2C12DD394FF166 /* Lang.swift */; };
@@ -39,12 +48,15 @@
 		CAFDD827F6E141883D9F2B0A /* TipaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B07273EDE02D391EFD9586C /* TipaApp.swift */; };
 		CB79F4A726542CFDB597B4A2 /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463EAD282FFF9CA70A004325 /* Reminders.swift */; };
 		CCCFA7E6349D596FDBCCB6BC /* BudgetEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14D0392A1A7306F22EA80D43 /* BudgetEngine.swift */; };
+		D448A0A59045A293947C2B85 /* GlanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0CE1BE30165D62FA601620A /* GlanceTests.swift */; };
 		D469EEA4BFBABBE38CDE69BF /* LockGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE721383CAB7B64B22B7AC4D /* LockGate.swift */; };
+		D5B9C76766EA38FA0A108ED3 /* Lang.swift in Sources */ = {isa = PBXBuildFile; fileRef = 224292801E2C12DD394FF166 /* Lang.swift */; };
 		D5E7D0C8A5F82D4F48DFF93B /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F24FDCD841545723F35FA1D /* OnboardingView.swift */; };
 		DD85317ECED5FB89DEB87EE2 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6683C6AFA77A8D9FEA317B86 /* Theme.swift */; };
 		DE19392845260C1D81E9A706 /* LiquidDrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C60AA311D2C4385AECF7F16 /* LiquidDrop.swift */; };
 		EC7320A9A738D3A64C55E2C7 /* DataPort.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DB5A986806C53CB4836EF25 /* DataPort.swift */; };
 		ED345D28797A4D49BDEFC090 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2CFE00C6740CBD9F4D9CAAC /* PaywallView.swift */; };
+		ED64E1BBDAC685BC172B655C /* BudgetEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14D0392A1A7306F22EA80D43 /* BudgetEngine.swift */; };
 		ED7ACFDB9A281EC59FD7A020 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935E09D18F17863E21ACDE27 /* SettingsView.swift */; };
 		F4A4E3662AD666C7F2CDE424 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2E5316D45AA8C7CBD027492 /* TodayView.swift */; };
 		F8612D5AD6CFC511389547B0 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0817A2E680C980B804617F /* HistoryView.swift */; };
@@ -53,6 +65,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		707580C5915ECF53A23474E5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7CEE0E58796B15FAEE9A3FB9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CDB9D3E9676D2A4D0F6D87C4;
+			remoteInfo = TipaWidgets;
+		};
 		ADF91422AEDE8E0A31CE6CAB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 7CEE0E58796B15FAEE9A3FB9 /* Project object */;
@@ -69,9 +88,28 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		0E72CACB0822C61C3B73A0A8 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				90DE51447EC2FF65E17843B3 /* TipaWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		002FD72AB718C5735DA69122 /* WhatIfView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatIfView.swift; sourceTree = "<group>"; };
+		010FB0740696587727AD1BF1 /* Tipa.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tipa.entitlements; sourceTree = "<group>"; };
+		011EA4A84A9C06CF0222C3DB /* GlanceViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlanceViews.swift; sourceTree = "<group>"; };
 		0229F9A6ED949E7C88B19DE8 /* Categories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Categories.swift; sourceTree = "<group>"; };
+		0E9C7C0CDA3AC678145535D7 /* AuditUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditUITests.swift; sourceTree = "<group>"; };
+		120A04AAEA09F5326ED182DF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		13EEB9BB5067797BDAFE510E /* TipaWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TipaWidgets.entitlements; sourceTree = "<group>"; };
 		14D0392A1A7306F22EA80D43 /* BudgetEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetEngine.swift; sourceTree = "<group>"; };
 		15EC2C7441B37380AEC4301E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1656D22DB25860A975A99405 /* QuickParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickParser.swift; sourceTree = "<group>"; };
@@ -82,6 +120,7 @@
 		29B254131032BF787726BF35 /* CycleWrapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CycleWrapView.swift; sourceTree = "<group>"; };
 		2E8C7E737B2570D25537CC34 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2F408D7AA37A4DEBB4147147 /* StoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreTests.swift; sourceTree = "<group>"; };
+		3975E2BE8BB7F39A4B4F0CE2 /* TipaWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = TipaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3CB8662BBA9ABB4B6E9EA570 /* PlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanView.swift; sourceTree = "<group>"; };
 		3DB5A986806C53CB4836EF25 /* DataPort.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataPort.swift; sourceTree = "<group>"; };
 		463EAD282FFF9CA70A004325 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
@@ -99,6 +138,8 @@
 		7FD9F10A11640AF6924CFB38 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		89B1C271ED0FAAD31FB3D352 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
 		935E09D18F17863E21ACDE27 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		99095696123A74562F081F7B /* TipaWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipaWidgets.swift; sourceTree = "<group>"; };
+		A0CE1BE30165D62FA601620A /* GlanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlanceTests.swift; sourceTree = "<group>"; };
 		AE721383CAB7B64B22B7AC4D /* LockGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockGate.swift; sourceTree = "<group>"; };
 		B107EE4EC9A64F6E45A5E706 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		B1693866D7957FBC2771B051 /* Tipa.storekit */ = {isa = PBXFileReference; path = Tipa.storekit; sourceTree = "<group>"; };
@@ -111,10 +152,13 @@
 		BF31B4D12E5CCCBBB347CC78 /* Tipa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Tipa.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0CD8536CF0DCCAA8BAC4882 /* TipaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TipaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2D1A891661EB3FB1A16396F /* InputGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputGuard.swift; sourceTree = "<group>"; };
+		C396BE373DDE1F3DB1ED18EA /* GlanceSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlanceSync.swift; sourceTree = "<group>"; };
+		C845D452B5FAD05AF91F2B11 /* Glance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glance.swift; sourceTree = "<group>"; };
 		C9272B445EFC51552F32E442 /* PlanForms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanForms.swift; sourceTree = "<group>"; };
 		CB0817A2E680C980B804617F /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		DC8C1CC168A6B2F95E711A9B /* ImportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportSheet.swift; sourceTree = "<group>"; };
 		DD9EC48E7C14C3E3D89B13DB /* CSVImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSVImport.swift; sourceTree = "<group>"; };
+		F66BB1C0886601715CA97306 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -134,6 +178,7 @@
 			children = (
 				1AF84D8E2ADE8DD81B6AB5AF /* AttackTests.swift */,
 				70C87D33E7788C0D27778C7F /* DataTests.swift */,
+				A0CE1BE30165D62FA601620A /* GlanceTests.swift */,
 				709F517EEAC9B50EF6EC7397 /* ImportTests.swift */,
 				587B421C6B8FCDF287FBB8B9 /* SmokeTests.swift */,
 				2F408D7AA37A4DEBB4147147 /* StoreTests.swift */,
@@ -141,9 +186,21 @@
 			path = TipaTests;
 			sourceTree = "<group>";
 		};
+		53A153E130CDC1A8C126EAE9 /* TipaWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				F66BB1C0886601715CA97306 /* Info.plist */,
+				120A04AAEA09F5326ED182DF /* PrivacyInfo.xcprivacy */,
+				13EEB9BB5067797BDAFE510E /* TipaWidgets.entitlements */,
+				99095696123A74562F081F7B /* TipaWidgets.swift */,
+			);
+			path = TipaWidgets;
+			sourceTree = "<group>";
+		};
 		5C15E7AFD6D3A8E4472DF8FB /* TipaUITests */ = {
 			isa = PBXGroup;
 			children = (
+				0E9C7C0CDA3AC678145535D7 /* AuditUITests.swift */,
 				5F26748A8EF9345EDF1871D3 /* DemoTour.swift */,
 				1E1F9D10424F1B5F4FE3B043 /* ShotHelpers.swift */,
 				56684920164011D7B0E60BC7 /* SmokeUITests.swift */,
@@ -179,8 +236,10 @@
 			isa = PBXGroup;
 			children = (
 				15EC2C7441B37380AEC4301E /* PrivacyInfo.xcprivacy */,
+				010FB0740696587727AD1BF1 /* Tipa.entitlements */,
 				C22F781F850F982FA28291DD /* App */,
 				5C7FBE2E0E3707DC233BF1E2 /* Core */,
+				DC9359A6AB1BEE7E445D141D /* Glance */,
 				169FE8D06B9538776E12FA81 /* Models */,
 				875D4773358E377C2CDAF4D3 /* Resources */,
 				F358DBFF4FE9D23553378162 /* Views */,
@@ -194,6 +253,7 @@
 				8E96A6BC6C4B7E0EBAEA29AA /* Tipa */,
 				4EF098E9BFBCEFABF8FCB853 /* TipaTests */,
 				5C15E7AFD6D3A8E4472DF8FB /* TipaUITests */,
+				53A153E130CDC1A8C126EAE9 /* TipaWidgets */,
 				BD621E4DC09A1E21042A5F4D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -204,6 +264,7 @@
 				BF31B4D12E5CCCBBB347CC78 /* Tipa.app */,
 				BED4F73911151430BC54E5AA /* TipaTests.xctest */,
 				C0CD8536CF0DCCAA8BAC4882 /* TipaUITests.xctest */,
+				3975E2BE8BB7F39A4B4F0CE2 /* TipaWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -212,10 +273,20 @@
 			isa = PBXGroup;
 			children = (
 				6EF0DE90108BEF7C4E9682A5 /* AppRouter.swift */,
+				C396BE373DDE1F3DB1ED18EA /* GlanceSync.swift */,
 				7FD9F10A11640AF6924CFB38 /* Intents.swift */,
 				4B07273EDE02D391EFD9586C /* TipaApp.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		DC9359A6AB1BEE7E445D141D /* Glance */ = {
+			isa = PBXGroup;
+			children = (
+				C845D452B5FAD05AF91F2B11 /* Glance.swift */,
+				011EA4A84A9C06CF0222C3DB /* GlanceViews.swift */,
+			);
+			path = Glance;
 			sourceTree = "<group>";
 		};
 		F358DBFF4FE9D23553378162 /* Views */ = {
@@ -250,10 +321,12 @@
 			buildPhases = (
 				327D2216FAE57797903A226F /* Sources */,
 				3A229841FC60E2A93A2FE33C /* Resources */,
+				0E72CACB0822C61C3B73A0A8 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				2B91716310AA0838DDCA99A4 /* PBXTargetDependency */,
 			);
 			name = Tipa;
 			packageProductDependencies = (
@@ -279,6 +352,24 @@
 			productName = TipaUITests;
 			productReference = C0CD8536CF0DCCAA8BAC4882 /* TipaUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CDB9D3E9676D2A4D0F6D87C4 /* TipaWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6D57BAFE89825F6C63AD84F /* Build configuration list for PBXNativeTarget "TipaWidgets" */;
+			buildPhases = (
+				CCD6567A96102E6256467BB6 /* Sources */,
+				9122659404E75A23307F66F5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TipaWidgets;
+			packageProductDependencies = (
+			);
+			productName = TipaWidgets;
+			productReference = 3975E2BE8BB7F39A4B4F0CE2 /* TipaWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 		DC813756F46088460C917FAE /* TipaTests */ = {
 			isa = PBXNativeTarget;
@@ -315,6 +406,9 @@
 						DevelopmentTeam = "";
 						TestTargetID = 373B5BAE7E985DE4EF02B20D;
 					};
+					CDB9D3E9676D2A4D0F6D87C4 = {
+						DevelopmentTeam = "";
+					};
 					DC813756F46088460C917FAE = {
 						DevelopmentTeam = "";
 					};
@@ -335,6 +429,7 @@
 			projectRoot = "";
 			targets = (
 				373B5BAE7E985DE4EF02B20D /* Tipa */,
+				CDB9D3E9676D2A4D0F6D87C4 /* TipaWidgets */,
 				DC813756F46088460C917FAE /* TipaTests */,
 				7006E4437D75C1C64DEF5B9F /* TipaUITests */,
 			);
@@ -360,6 +455,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9122659404E75A23307F66F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39EE8B0C6A50752572567DFD /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -376,6 +479,9 @@
 				C6E719BC780604034488057C /* CycleWrapView.swift in Sources */,
 				EC7320A9A738D3A64C55E2C7 /* DataPort.swift in Sources */,
 				731A7B0C90D2C871474D5196 /* DemoData.swift in Sources */,
+				B4F61491071B539AF03A546B /* Glance.swift in Sources */,
+				06F64AAD7B9DC662F77815BB /* GlanceSync.swift in Sources */,
+				AE78788D59624A1BC04AA9E7 /* GlanceViews.swift in Sources */,
 				F8612D5AD6CFC511389547B0 /* HistoryView.swift in Sources */,
 				31F2B18752561977AD76BC87 /* ImportSheet.swift in Sources */,
 				1DC830CBB0C5899F0564769E /* InputGuard.swift in Sources */,
@@ -405,6 +511,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				110D1F57B9179BDFC0113EAF /* AuditUITests.swift in Sources */,
 				3C9AD757959C6414D622138C /* DemoTour.swift in Sources */,
 				13AC0D9440CB366C73C98323 /* ShotHelpers.swift in Sources */,
 				6250B19A3391CCF588B97101 /* SmokeUITests.swift in Sources */,
@@ -417,15 +524,33 @@
 			files = (
 				413A5020C210437E4B8DD65A /* AttackTests.swift in Sources */,
 				BFCDB0A79BBA743039F3017F /* DataTests.swift in Sources */,
+				D448A0A59045A293947C2B85 /* GlanceTests.swift in Sources */,
 				973B5CACD26463CD143A2B98 /* ImportTests.swift in Sources */,
 				09FDBED6147D348D22B62F8E /* SmokeTests.swift in Sources */,
 				5FD0616CD90A497763ACACC2 /* StoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CCD6567A96102E6256467BB6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED64E1BBDAC685BC172B655C /* BudgetEngine.swift in Sources */,
+				A261F8DA281C8F3EF1316187 /* Glance.swift in Sources */,
+				84B7C0EB5214F8EE928EEC44 /* GlanceViews.swift in Sources */,
+				D5B9C76766EA38FA0A108ED3 /* Lang.swift in Sources */,
+				5BC976ABFBC5C74961EA1096 /* TipaWidgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		2B91716310AA0838DDCA99A4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CDB9D3E9676D2A4D0F6D87C4 /* TipaWidgets */;
+			targetProxy = 707580C5915ECF53A23474E5 /* PBXContainerItemProxy */;
+		};
 		7C7F1FAB80BAF021585ED53C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 373B5BAE7E985DE4EF02B20D /* Tipa */;
@@ -444,6 +569,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Tipa/Tipa.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "טיפה";
@@ -484,6 +610,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Tipa/Tipa.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "טיפה";
@@ -665,6 +792,46 @@
 			};
 			name = Debug;
 		};
+		D67C2C6A60257524FEA0962D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TipaWidgets/TipaWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TipaWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "טיפה";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.tipa.Tipa.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E7A01E200282EDE0ECFC995E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = TipaWidgets/TipaWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TipaWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "טיפה";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.tipa.Tipa.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		F5EFB6CC13C02CFD3D05E3BB /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -717,6 +884,15 @@
 			buildConfigurations = (
 				AB53144DB459779683E20AFD /* Debug */,
 				A0FB7AC8099F945F8A242724 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D6D57BAFE89825F6C63AD84F /* Build configuration list for PBXNativeTarget "TipaWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7A01E200282EDE0ECFC995E /* Debug */,
+				D67C2C6A60257524FEA0962D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

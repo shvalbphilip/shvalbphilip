@@ -1,0 +1,108 @@
+Accessibility audit (XCUIApplication.performAccessibilityAudit): screen | check | element | finding
+today-dark-en|dynamicType|48:9|Dynamic Type font sizes are partially unsupported
+today-dark-en|dynamicType|48:leftToday|Dynamic Type font sizes are unsupported
+today-dark-en|textClipped|48:⁦₪159⁩|Text clipped
+today-dark-en|textClipped|48:Left this cycle|Text clipped
+today-dark-en|textClipped|48:⁦₪3,330⁩|Text clipped
+today-dark-en|textClipped|48:Tomorrow you get|Text clipped
+today-dark-en|textClipped|48:⁦₪1,291⁩|Text clipped
+today-dark-en|textClipped|48:Projected leftover|Text clipped
+today-dark-en|contrast|48:New expense… e.g. “coffee 14”|Contrast failed
+today-dark-en|contrast|48:avg ⁦₪116⁩|Contrast failed
+today-dark-en|contrast|48:of ⁦₪155⁩|Contrast nearly passed
+today-dark-en|contrast|48:Expense|Contrast failed
+today-dark-en|contrast|48:What if?|Contrast failed
+today-dark-en|contrast|48:Tomorrow you get|Contrast failed
+today-dark-en|contrast|48:F|Contrast failed
+today-dark-en|contrast|48:S|Contrast failed
+today-dark-en|contrast|48:M|Contrast failed
+today-dark-en|contrast|48:T|Contrast failed
+today-dark-en|contrast|48:W|Contrast failed
+today-dark-en|TOTAL|21|
+settings-dark-en|dynamicType|48:Abroad? Type "coffee 4 eur" and the amount is converted into your b|Dynamic Type font sizes are partially unsupported
+settings-dark-en|dynamicType|9:settingsDone|Dynamic Type font sizes are partially unsupported
+settings-dark-en|dynamicType|48:After fixed charges|Dynamic Type font sizes are partially unsupported
+settings-dark-en|TOTAL|3|
+today|dynamicType|48:leftToday|Dynamic Type font sizes are unsupported
+today|dynamicType|48:9|Dynamic Type font sizes are partially unsupported
+today|textClipped|48:⁦₪3,330⁩|Text clipped
+today|textClipped|48:צפוי להישאר בסוף|Text clipped
+today|textClipped|48:⁦₪159⁩|Text clipped
+today|textClipped|48:מחר יהיה לך|Text clipped
+today|textClipped|48:נשאר עד המשכורת|Text clipped
+today|textClipped|48:⁦₪1,291⁩|Text clipped
+today|contrast|48:הוצאה חדשה… למשל ״קפה 14״|Contrast failed
+today|contrast|48:7 ימים אחרונים|Contrast failed
+today|contrast|48:ממוצע ⁦₪116⁩|Contrast failed
+today|contrast|48:יום חמישי, 10 בדצמ׳|Contrast nearly passed
+today|contrast|48:יום 10 מתוך 31 · עוד 22 ימים למשכורת|Contrast nearly passed
+today|contrast|48:נשאר להיום|Contrast failed
+today|contrast|48:מתוך ⁦₪155⁩|Contrast nearly passed
+today|contrast|48:הוצאה|Contrast failed
+today|contrast|48:מה אם?|Contrast failed
+today|contrast|48:ו׳|Contrast failed
+today|contrast|48:ש׳|Contrast failed
+today|contrast|48:א׳|Contrast failed
+today|contrast|48:ב׳|Contrast failed
+today|contrast|48:ג׳|Contrast failed
+today|contrast|48:ד׳|Contrast failed
+today|contrast|48:ה׳|Contrast failed
+today|TOTAL|24|
+log|textClipped|45:חיפוש לפי שם, קטגוריה או סכום|Text clipped
+log|description|48:⁦₪232.40⁩|Label not human-readable
+log|contrast|48:הוצאה חדשה… למשל ״קפה 14״|Contrast failed
+log|contrast|48:היום|Contrast nearly passed
+log|contrast|48:⁦₪79⁩|Contrast nearly passed
+log|contrast|48:אתמול|Contrast nearly passed
+log|contrast|48:⁦₪232.40⁩|Contrast nearly passed
+log|contrast|48:יום שלישי, 8 בדצמ׳|Contrast failed
+log|contrast|48:⁦₪75.80⁩|Contrast failed
+log|contrast|48:אוכל בחוץ ובילוי|Contrast failed
+log|contrast|48:שופרסל|Contrast failed
+log|contrast|48:מזון ומכולת|Contrast failed
+log|contrast|48:⁦₪82.40⁩|Contrast failed
+log|contrast|48:פיקדון קורקינט|Contrast failed
+log|contrast|48:תחבורה שיתופית|Contrast failed
+log|contrast|48:פיקדון ממתין|Contrast failed
+log|contrast|48:⁦₪52.50⁩|Contrast failed
+log|contrast|9:filter-all|Contrast failed
+log|TOTAL|19|
+insights|hitRegion|1:|Hit area is too small
+insights|dynamicType|48:⁦₪971⁩|Dynamic Type font sizes are unsupported
+insights|contrast|48:⁨1 בדצמ׳⁩ – ⁨31 בדצמ׳⁩|Contrast nearly passed
+insights|contrast|48:מתוך ⁦₪4,300⁩|Contrast failed
+insights|contrast|48:paceLine|Contrast failed
+insights|contrast|48:סה״כ|Contrast failed
+insights|contrast|48:⁦₪971⁩|Contrast failed
+insights|TOTAL|8|
+plan|textClipped|48:פיקדון קורקינט|Text clipped
+plan|contrast|48:הוצאה חדשה… למשל ״קפה 14״|Contrast failed
+plan|contrast|48:נשארו אצלך ⁦₪280⁩|Contrast nearly passed
+plan|contrast|48:⁦₪200⁩ לחודש · ⁦₪2,398⁩ לשנה|Contrast failed
+plan|contrast|48:ויתרתי|Contrast failed
+plan|contrast|48:קניתי|Contrast failed
+plan|contrast|48:פיקדון ממתין|Contrast failed
+plan|contrast|48:שוחרר|Contrast failed
+plan|contrast|48:חויב בסוף|Contrast failed
+plan|contrast|48:חדר כושר|Contrast failed
+plan|contrast|48:מתחדש בעוד 22 ימים · 1 בינו׳|Contrast failed
+plan|contrast|48:⁦₪75⁩|Contrast failed
+plan|contrast|48:Duolingo|Contrast failed
+plan|contrast|48:לבטל בתוך 4 ימים|Contrast failed
+plan|contrast|48:⁦₪89⁩|Contrast failed
+plan|TOTAL|19|
+add-sheet|dynamicType|9:saveExpense|Dynamic Type font sizes are partially unsupported
+add-sheet|dynamicType|9:ביטול|Dynamic Type font sizes are partially unsupported
+add-sheet|description|1:|Element has no description
+add-sheet|contrast|9:ביטול|Contrast failed
+add-sheet|contrast|9:saveExpense|Contrast failed
+add-sheet|contrast|48:⁨אחר⁩ · ⁨היום⁩|Contrast failed
+add-sheet|contrast|48:שוב אותו דבר?|Contrast nearly passed
+add-sheet|contrast|48:פיקדון / תפיסת מסגרת|Contrast failed
+add-sheet|contrast|48:לא נספר בתקציב עד שיתברר אם חויב|Contrast failed
+add-sheet|contrast|48:כסף שנכנס|Contrast failed
+add-sheet|contrast|48:החזר, מתנה, ביט מחבר. מגדיל את התקציב של המחזור. אפשר גם להקליד ‎+2|Contrast failed
+add-sheet|contrast|9:שופרסל · ⁦₪82.40⁩|Contrast failed
+add-sheet|contrast|48:מזון ומכולת|Contrast failed
+add-sheet|contrast|48:אוכל בחוץ ובילוי|Contrast failed
+add-sheet|TOTAL|16|

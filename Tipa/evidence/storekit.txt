@@ -1,2 +1,2 @@
 StoreKit purchase test on iPhone_17_Pro_iOS_26.2:
-Test Case '-[TipaTests.StoreTests testPurchaseUnlocksPro]' passed (2.754 seconds).
+Test Case '-[TipaTests.StoreTests testPurchaseUnlocksPro]' passed (7.792 seconds).

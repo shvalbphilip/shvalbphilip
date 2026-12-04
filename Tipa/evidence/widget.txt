@@ -1,0 +1,4 @@
+Widget extension:
+  embedded in Debug-iphonesimulator: com.apple.widgetkit-extension, bundle id app.tipa.Tipa.widgets
+  embedded in Release-iphonesimulator: com.apple.widgetkit-extension, bundle id app.tipa.Tipa.widgets
+  rendered layouts: widget-lock-rect.png widget-medium.png widget-small-locked.png widget-small.png 
