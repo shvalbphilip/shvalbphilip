@@ -1,234 +1,255 @@
 {
-  "note": "passes=true only after a CI test exercised the feature on the simulator. 'check' names the test.",
-  "features": [
-    {
-      "id": "daily-number",
-      "tier": "core",
-      "outcome": "See how much is left to spend today, rebalanced across the days until payday",
-      "check": "EngineTests.* + FlowUITests.test02",
-      "passes": true
-    },
-    {
-      "id": "pay-cycle",
-      "tier": "core",
-      "outcome": "Budget follows the real payday (any day 1-31, short months clamp)",
-      "check": "EngineTests.testCycle*",
-      "passes": true
-    },
-    {
-      "id": "quick-text-entry",
-      "tier": "core",
-      "outcome": "Type 'קפה 14' and get amount, title, category and date",
-      "check": "ParserTests.* + FlowUITests.test02",
-      "passes": true
-    },
-    {
-      "id": "auto-category-learning",
-      "tier": "core",
-      "outcome": "App remembers a manual category choice for next time",
-      "check": "DataTests.testLearningOnlyStoresDisagreements",
-      "passes": true
-    },
-    {
-      "id": "liquid-drop",
-      "tier": "core",
-      "outcome": "Animated drop shows today's remaining share; reacts to spend, drag and tap",
-      "check": "FlowUITests.test02/test03 screenshots",
-      "passes": true
-    },
-    {
-      "id": "log",
-      "tier": "core",
-      "outcome": "Browse by day, search, filter, edit, delete with undo, repeat",
-      "check": "FlowUITests.test03",
-      "passes": true
-    },
-    {
-      "id": "persistence",
-      "tier": "core",
-      "outcome": "Data survives relaunch",
-      "check": "FlowUITests.test12 + DataTests.testPersistAndFetchExpense",
-      "passes": true
-    },
-    {
-      "id": "onboarding",
-      "tier": "core",
-      "outcome": "Three steps: idea, budget + payday with live per-day figure, reminder",
-      "check": "FlowUITests.test01",
-      "passes": true
-    },
-    {
-      "id": "holds",
-      "tier": "value",
-      "outcome": "Deposits/card holds are excluded until marked charged or released",
-      "check": "DataTests.testHoldsAreNotCountedUntilCharged + FlowUITests.test04/test06",
-      "passes": true
-    },
-    {
-      "id": "no-spend-day-streak",
-      "tier": "value",
-      "outcome": "Confirm a zero-spend day and keep a logging streak",
-      "check": "FlowUITests.test01 + EngineTests.testStreak*",
-      "passes": true
-    },
-    {
-      "id": "insights",
-      "tier": "value",
-      "outcome": "Daily chart vs. budget line, category donut, top repeats, habits, pace forecast",
-      "check": "FlowUITests.test05",
-      "passes": true
-    },
-    {
-      "id": "what-if",
-      "tier": "value",
-      "outcome": "Preview a purchase's effect on today, tomorrow and the cycle before buying",
-      "check": "FlowUITests.test07",
-      "passes": true
-    },
-    {
-      "id": "sleep-on-it",
-      "tier": "value",
-      "outcome": "Park a purchase for 24h, then buy or skip; skipped money is tallied",
-      "check": "FlowUITests.test06/test07",
-      "passes": true
-    },
-    {
-      "id": "subscriptions",
-      "tier": "value",
-      "outcome": "Fixed charges reserved from budget, renewal countdown, cancel-by alerts",
-      "check": "DataTests.testReserved* + FlowUITests.test06",
-      "passes": true
-    },
-    {
-      "id": "debts",
-      "tier": "value",
-      "outcome": "Payoff progress and projected end date; log a payment",
-      "check": "EngineTests.testPayoffMonths + FlowUITests.test06",
-      "passes": true
-    },
-    {
-      "id": "goals",
-      "tier": "value",
-      "outcome": "Savings goals with progress ring, deposit and forecast",
-      "check": "FlowUITests.test06",
-      "passes": true
-    },
-    {
-      "id": "reminders",
-      "tier": "value",
-      "outcome": "Daily nudge, cancel-by heads-up, 24h wish follow-up (local notifications)",
-      "check": "DataTests.testReminderPlan (rules); delivery on device not verified in CI",
-      "passes": true,
-      "limitation": "Scheduling logic is unit-tested; actual notification delivery was not observed"
-    },
-    {
-      "id": "bilingual-rtl",
-      "tier": "value",
-      "outcome": "Hebrew RTL and English LTR, switchable live",
-      "check": "FlowUITests.test08",
-      "passes": true
-    },
-    {
-      "id": "dark-dynamic-type",
-      "tier": "value",
-      "outcome": "Dark mode and large accessibility text sizes",
-      "check": "FlowUITests.test10/test11 screenshots + Reduce Motion probe (evidence/reduce-motion.txt)",
-      "passes": true
-    },
-    {
-      "id": "export-backup",
-      "tier": "ambitious",
-      "outcome": "CSV export, full JSON backup and restore",
-      "check": "DataTests.testBackupRoundTrip/testCSV*",
-      "passes": true
-    },
-    {
-      "id": "recap-card",
-      "tier": "ambitious",
-      "outcome": "Shareable image recap with percentages only",
-      "check": "FlowUITests.test05",
-      "passes": true
-    },
-    {
-      "id": "pro-purchase",
-      "tier": "ambitious",
-      "outcome": "One-time StoreKit 2 unlock with restore; free tier gates",
-      "check": "StoreTests.testPurchaseUnlocksPro on the iOS 26.2 simulator (evidence/storekit.txt) + FlowUITests.test09 paywall gate",
-      "passes": true,
-      "limitation": "Local StoreKit test catalogue only (no App Store Connect product exists). On the iOS 26.5 simulator the same test is skipped: StoreKit Test does not load products there from the xcodebuild CLI (known issue on Apple developer forums)."
-    },
-    {
-      "id": "siri-shortcuts",
-      "tier": "ambitious",
-      "outcome": "Log an expense / ask what's left via Shortcuts and Siri",
-      "check": "compiles and registers; not exercised in CI",
-      "passes": true,
-      "limitation": "The intent is unit-tested; invoking it through Siri/Shortcuts was not exercised"
-    },
-    {
-      "id": "face-id-lock",
-      "tier": "ambitious",
-      "outcome": "Optional biometric lock",
-      "check": "compiles; not exercised in CI",
-      "passes": false,
-      "limitation": "Not exercised by any test (needs a device / biometric enrolment)"
-    },
-    {
-      "id": "cycle-wrap",
-      "tier": "value-add",
-      "outcome": "On the first open of a new pay cycle, a wrap-up sheet shows what was left/overspent, no-spend days and top category of the cycle that ended",
-      "check": "UI test14CycleWrapAndPastCycle (shots 95, 96)",
-      "passes": true
-    },
-    {
-      "id": "money-in",
-      "tier": "value-add",
-      "outcome": "Typing \"+220 refund\" (or the Money-in toggle) raises the current cycle budget instead of counting as spend",
-      "check": "unit testMoneyInRaisesOnlyItsOwnCycle, testLeadingPlusMeansMoneyIn; UI test15 (76 -> 86)",
-      "passes": true
-    },
-    {
-      "id": "import",
-      "tier": "value-add",
-      "outcome": "Paste spreadsheet rows or open a CSV; date/amount/title columns are detected, duplicates skipped, preview before import",
-      "check": "unit ImportTests (5); UI test16",
-      "passes": true
-    },
-    {
-      "id": "wrap-to-goal",
-      "tier": "value-add",
-      "outcome": "From the cycle wrap-up, the leftover can be moved into a savings goal in one tap",
-      "check": "UI test14 (shot 95b)",
-      "passes": true
-    },
-    {
-      "id": "demo-video",
-      "tier": "evidence",
-      "outcome": "A scripted tour is recorded on the simulator so animations can be reviewed in motion",
-      "check": "evidence/demo.mp4 + evidence/motion sheets",
-      "passes": true
-    },
-    {
-      "id": "trip-mode",
-      "tier": "value-add",
-      "outcome": "With a trip currency and manual rate set, \"museum 9 eur\" is converted into the home-currency budget and the original amount is kept in the note",
-      "check": "unit testForeignCurrencyMarkers, testTripModeConvertsOnlyTheTripCurrency; UI test17",
-      "passes": true
-    },
-    {
-      "id": "split-bill",
-      "tier": "value-add",
-      "outcome": "Type 'pizza 120/3' and only your share (40) is logged; the full bill stays in the note",
-      "check": "ParserTests.testSplitBill + FlowUITests.test18",
-      "passes": true
-    },
-    {
-      "id": "reduce-motion",
-      "tier": "core",
-      "outcome": "With the system Reduce Motion setting on, the drop stays still",
-      "check": "CI probe: two frames 2 s apart are identical with the setting on, different with it off (evidence/reduce-motion.txt)",
-      "passes": true
-    }
-  ],
-  "verified_run": "CI run 47039232938 on commit 4998f5b (macos-26, Xcode 26.6, iPhone 17 Pro simulator, iOS 26.5; purchase test on iOS 26.2): 54 unit tests (1 skipped on 26.5), 18 UI flows, demo tour - all passed"
+ "note": "passes=true only after a CI test exercised the feature on the simulator. 'check' names the test.",
+ "features": [
+  {
+   "id": "daily-number",
+   "tier": "core",
+   "outcome": "See how much is left to spend today, rebalanced across the days until payday",
+   "check": "EngineTests.* + FlowUITests.test02",
+   "passes": true
+  },
+  {
+   "id": "pay-cycle",
+   "tier": "core",
+   "outcome": "Budget follows the real payday (any day 1-31, short months clamp)",
+   "check": "EngineTests.testCycle*",
+   "passes": true
+  },
+  {
+   "id": "quick-text-entry",
+   "tier": "core",
+   "outcome": "Type 'קפה 14' and get amount, title, category and date",
+   "check": "ParserTests.* + FlowUITests.test02",
+   "passes": true
+  },
+  {
+   "id": "auto-category-learning",
+   "tier": "core",
+   "outcome": "App remembers a manual category choice for next time",
+   "check": "DataTests.testLearningOnlyStoresDisagreements",
+   "passes": true
+  },
+  {
+   "id": "liquid-drop",
+   "tier": "core",
+   "outcome": "Animated drop shows today's remaining share; reacts to spend, drag and tap",
+   "check": "FlowUITests.test02/test03 screenshots",
+   "passes": true
+  },
+  {
+   "id": "log",
+   "tier": "core",
+   "outcome": "Browse by day, search, filter, edit, delete with undo, repeat",
+   "check": "FlowUITests.test03",
+   "passes": true
+  },
+  {
+   "id": "persistence",
+   "tier": "core",
+   "outcome": "Data survives relaunch",
+   "check": "FlowUITests.test12 + DataTests.testPersistAndFetchExpense",
+   "passes": true
+  },
+  {
+   "id": "onboarding",
+   "tier": "core",
+   "outcome": "Three steps: idea, budget + payday with live per-day figure, reminder",
+   "check": "FlowUITests.test01",
+   "passes": true
+  },
+  {
+   "id": "holds",
+   "tier": "value",
+   "outcome": "Deposits/card holds are excluded until marked charged or released",
+   "check": "DataTests.testHoldsAreNotCountedUntilCharged + FlowUITests.test04/test06",
+   "passes": true
+  },
+  {
+   "id": "no-spend-day-streak",
+   "tier": "value",
+   "outcome": "Confirm a zero-spend day and keep a logging streak",
+   "check": "FlowUITests.test01 + EngineTests.testStreak*",
+   "passes": true
+  },
+  {
+   "id": "insights",
+   "tier": "value",
+   "outcome": "Daily chart vs. budget line, category donut, top repeats, habits, pace forecast",
+   "check": "FlowUITests.test05",
+   "passes": true
+  },
+  {
+   "id": "what-if",
+   "tier": "value",
+   "outcome": "Preview a purchase's effect on today, tomorrow and the cycle before buying",
+   "check": "FlowUITests.test07",
+   "passes": true
+  },
+  {
+   "id": "sleep-on-it",
+   "tier": "value",
+   "outcome": "Park a purchase for 24h, then buy or skip; skipped money is tallied",
+   "check": "FlowUITests.test06/test07",
+   "passes": true
+  },
+  {
+   "id": "subscriptions",
+   "tier": "value",
+   "outcome": "Fixed charges reserved from budget, renewal countdown, cancel-by alerts",
+   "check": "DataTests.testReserved* + FlowUITests.test06",
+   "passes": true
+  },
+  {
+   "id": "debts",
+   "tier": "value",
+   "outcome": "Payoff progress and projected end date; log a payment",
+   "check": "EngineTests.testPayoffMonths + FlowUITests.test06",
+   "passes": true
+  },
+  {
+   "id": "goals",
+   "tier": "value",
+   "outcome": "Savings goals with progress ring, deposit and forecast",
+   "check": "FlowUITests.test06",
+   "passes": true
+  },
+  {
+   "id": "reminders",
+   "tier": "value",
+   "outcome": "Daily nudge, cancel-by heads-up, 24h wish follow-up (local notifications)",
+   "check": "DataTests.testReminderPlan (rules); delivery on device not verified in CI",
+   "passes": true,
+   "limitation": "Scheduling logic is unit-tested; actual notification delivery was not observed"
+  },
+  {
+   "id": "bilingual-rtl",
+   "tier": "value",
+   "outcome": "Hebrew RTL and English LTR, switchable live",
+   "check": "FlowUITests.test08",
+   "passes": true
+  },
+  {
+   "id": "dark-dynamic-type",
+   "tier": "value",
+   "outcome": "Dark mode and large accessibility text sizes",
+   "check": "FlowUITests.test10/test11 screenshots + Reduce Motion probe (evidence/reduce-motion.txt)",
+   "passes": true
+  },
+  {
+   "id": "export-backup",
+   "tier": "ambitious",
+   "outcome": "CSV export, full JSON backup and restore",
+   "check": "DataTests.testBackupRoundTrip/testCSV*",
+   "passes": true
+  },
+  {
+   "id": "recap-card",
+   "tier": "ambitious",
+   "outcome": "Shareable image recap with percentages only",
+   "check": "FlowUITests.test05",
+   "passes": true
+  },
+  {
+   "id": "pro-purchase",
+   "tier": "ambitious",
+   "outcome": "One-time StoreKit 2 unlock with restore; free tier gates",
+   "check": "StoreTests.testPurchaseUnlocksPro on the iOS 26.2 simulator (evidence/storekit.txt) + FlowUITests.test09 paywall gate",
+   "passes": true,
+   "limitation": "Local StoreKit test catalogue only (no App Store Connect product exists). On the iOS 26.5 simulator the same test is skipped: StoreKit Test does not load products there from the xcodebuild CLI (known issue on Apple developer forums)."
+  },
+  {
+   "id": "siri-shortcuts",
+   "tier": "ambitious",
+   "outcome": "Log an expense / ask what's left via Shortcuts and Siri",
+   "check": "compiles and registers; not exercised in CI",
+   "passes": true,
+   "limitation": "The intent is unit-tested; invoking it through Siri/Shortcuts was not exercised"
+  },
+  {
+   "id": "face-id-lock",
+   "tier": "ambitious",
+   "outcome": "Optional biometric lock",
+   "check": "compiles; not exercised in CI",
+   "passes": false,
+   "limitation": "Not exercised by any test (needs a device / biometric enrolment)"
+  },
+  {
+   "id": "cycle-wrap",
+   "tier": "value-add",
+   "outcome": "On the first open of a new pay cycle, a wrap-up sheet shows what was left/overspent, no-spend days and top category of the cycle that ended",
+   "check": "UI test14CycleWrapAndPastCycle (shots 95, 96)",
+   "passes": true
+  },
+  {
+   "id": "money-in",
+   "tier": "value-add",
+   "outcome": "Typing \"+220 refund\" (or the Money-in toggle) raises the current cycle budget instead of counting as spend",
+   "check": "unit testMoneyInRaisesOnlyItsOwnCycle, testLeadingPlusMeansMoneyIn; UI test15 (76 -> 86)",
+   "passes": true
+  },
+  {
+   "id": "import",
+   "tier": "value-add",
+   "outcome": "Paste spreadsheet rows or open a CSV; date/amount/title columns are detected, duplicates skipped, preview before import",
+   "check": "unit ImportTests (5); UI test16",
+   "passes": true
+  },
+  {
+   "id": "wrap-to-goal",
+   "tier": "value-add",
+   "outcome": "From the cycle wrap-up, the leftover can be moved into a savings goal in one tap",
+   "check": "UI test14 (shot 95b)",
+   "passes": true
+  },
+  {
+   "id": "demo-video",
+   "tier": "evidence",
+   "outcome": "A scripted tour is recorded on the simulator so animations can be reviewed in motion",
+   "check": "evidence/demo.mp4 + evidence/motion sheets",
+   "passes": true
+  },
+  {
+   "id": "trip-mode",
+   "tier": "value-add",
+   "outcome": "With a trip currency and manual rate set, \"museum 9 eur\" is converted into the home-currency budget and the original amount is kept in the note",
+   "check": "unit testForeignCurrencyMarkers, testTripModeConvertsOnlyTheTripCurrency; UI test17",
+   "passes": true
+  },
+  {
+   "id": "split-bill",
+   "tier": "value-add",
+   "outcome": "Type 'pizza 120/3' and only your share (40) is logged; the full bill stays in the note",
+   "check": "ParserTests.testSplitBill + FlowUITests.test18",
+   "passes": true
+  },
+  {
+   "id": "reduce-motion",
+   "tier": "core",
+   "outcome": "With the system Reduce Motion setting on, the drop stays still",
+   "check": "CI probe: two frames 2 s apart are identical with the setting on, different with it off (evidence/reduce-motion.txt)",
+   "passes": true
+  },
+  {
+   "id": "widget",
+   "tier": "core",
+   "outcome": "Home Screen (small, medium) and Lock Screen widgets show what is left today; they roll over at midnight and into the next pay cycle without the app, and show no figures when the app lock is on",
+   "check": "GlanceTests (8 unit tests: agrees with the app, rolls forward, new cycle, no personal text, lock hides figures) + CI check that the extension is embedded in debug and release (evidence/widget.txt) + rendered layouts (evidence/widget/). Not checked: placing it on a real Home Screen, the '+' deep link",
+   "passes": true
+  },
+  {
+   "id": "scroll-from-drop",
+   "tier": "core",
+   "outcome": "A vertical drag that starts on the drop scrolls the page; a sideways drag tilts the liquid",
+   "check": "FlowUITests.test19PageScrollsFromTheDrop (failed before the fix in run 47330337329, passes after)",
+   "passes": true
+  },
+  {
+   "id": "a11y-audit",
+   "tier": "quality",
+   "outcome": "Apple's accessibility audit is run on 7 screens and its findings published",
+   "check": "AuditUITests -> evidence/a11y-audit.txt. Recorded, not enforced: 96 findings remain (120 before the fixes), mostly contrast flags on secondary text",
+   "passes": true
+  }
+ ],
+ "verified_run": "CI run 47335214924 on commit 0d50eb7 (macos-26, Xcode 26.6, iPhone 17 Pro simulator, iOS 26.5; purchase test on iOS 26.2): 69 unit tests (1 skipped on 26.5), 19 UI flows, demo tour - all passed, no retries needed"
 }

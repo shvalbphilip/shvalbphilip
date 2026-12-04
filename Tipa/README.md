@@ -21,10 +21,18 @@ xcodebuild test -project Tipa.xcodeproj -scheme Tipa \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' CODE_SIGNING_ALLOWED=NO
 ```
 - `TipaTests` — מנוע התקציב, פרסר הטקסט, שמירה, גיבוי/שחזור, ייבוא CSV, מצב טיול, תזכורות.
-- `TipaUITests` — 17 זרימות מלאות דרך הממשק בסימולטור (כולל צילומי מסך) וסיור הדגמה מוקלט.
+- `TipaUITests` — 19 זרימות מלאות דרך הממשק בסימולטור (כולל צילומי מסך) וסיור הדגמה מוקלט.
 - ה-CI (`.github/workflows/tipa-ios.yml`) מריץ הכול ב-4 עבודות מקבילות על `macos-26` ושומר ראיות ב-`evidence/`:
   [`test-summary.txt`](evidence/test-summary.txt) · [`shots/`](evidence/shots) · [`demo.mp4`](evidence/demo.mp4) · [`motion/`](evidence/motion) (פריימים מהאנימציות) · [`reduce-motion.txt`](evidence/reduce-motion.txt) · [`storekit.txt`](evidence/storekit.txt).
 - סטטוס כל פיצ'ר והבדיקה שמוכיחה אותו: [`docs/features.json`](docs/features.json).
+
+### ווידג'ט
+- יעד `TipaWidgets` (WidgetKit): קטן, בינוני ומסך נעילה. האפליקציה כותבת ל-App Group ‏`group.app.tipa.Tipa` תמונת מצב בלי שמות, הערות או קטגוריות; הווידג'ט מחשב ממנה את "נשאר להיום" גם בימים הבאים ובמחזור הבא. כשנעילת האפליקציה פעילה מוצג רק מפלס הטיפה.
+- להרצה על מכשיר צריך לרשום את ה-App Group בחשבון המפתח ולחתום את שני היעדים. בסימולטור זה עובד בלי חשבון.
+- נבדק: לוגיקה (8 בדיקות), הטמעה בבילד debug ו-release, ורינדור הפריסות ל-[`evidence/widget/`](evidence/widget). **לא נבדק:** הצבה על מסך הבית, רענון בזמן אמת, וכפתור ה-"+" (קישור `tipa://add`).
+
+### נגישות
+- [`evidence/a11y-audit.txt`](evidence/a11y-audit.txt): תוצאות `performAccessibilityAudit` של Apple על 7 מסכים. הבדיקה מתעדת ואינה מכשילה. אחרי התיקונים נותרו 96 ממצאים (מתוך 120), רובם התרעות ניגודיות על טקסט משני שלפי חישוב עומד ב-4.5:1; לא אומת מול VoiceOver אמיתי.
 
 ### מגבלות ידועות
 - **רכישת Pro** נבדקה מול קטלוג StoreKit מקומי בסימולטור iOS 26.2 (עברה: רכישה, שמירה אחרי הפעלה מחדש, ביטול). בסימולטור iOS 26.5 אותה בדיקה מדווחת "skipped" כי StoreKit Test לא נטען שם מ-xcodebuild (תקלה מוכרת). אין מוצר אמיתי ב-App Store Connect, ולכן לא בוצעה רכישת sandbox מול Apple.
@@ -38,6 +46,7 @@ xcodebuild test -project Tipa.xcodeproj -scheme Tipa \
 | `Tipa/Core` | `BudgetEngine` (חישוב מחזור ויום), `QuickParser` (טקסט חופשי → הוצאה, כולל מטבע זר), קטגוריות, תזכורות, ייצוא וייבוא CSV |
 | `Tipa/Models` | מודלי SwiftData, הגדרות, StoreKit 2, נתוני הדגמה |
 | `Tipa/Views` | המסכים: היום, יומן, תובנות, תכנון, מה-אם, הגדרות, Pro, אונבורדינג |
+| `Tipa/Glance`, `TipaWidgets` | תמונת המצב המשותפת, תצוגות הווידג'ט, והרחבת ה-WidgetKit |
 | `Tipa/App` | כניסה לאפליקציה, ניתוב, App Intents (Siri / קיצורים) |
 | `docs` | נימוק הבחירה, תוכנית מסחרית, טיוטת דף App Store, פרטיות, רשימת פיצ'רים |
 | `site` | דף נחיתה (תבנית + סקריפט שמטמיע את צילומי המסך) |
