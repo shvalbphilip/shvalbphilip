@@ -1,2 +1,4 @@
 embedded: com.apple.share-services, bundle id app.rega.Rega.share
-no app-group entitlement found in signature
+RegaShare: app group in binary entitlements: 4
+Rega: app group in binary entitlements: 4
+Rega.debug.dylib: app group in binary entitlements: 2
