@@ -28,6 +28,7 @@
 		6861B61C2D74FFD0234455D6 /* RegaShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 75925FC08789AACF5F3FA042 /* RegaShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		693E0AAB463203C5F4342294 /* InboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D868B1AFE50B22EBF1922C59 /* InboxTests.swift */; };
 		6A0D270792EED39EE376E053 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 69B4DAAE27B76C7F3C9EE022 /* PrivacyInfo.xcprivacy */; };
+		6F22EED1BEB801B50A27530B /* DemoTour.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF58DA1FA6BC912FC153CD8F /* DemoTour.swift */; };
 		7029B84D8A5A07C6B3B0F187 /* ItemDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E108635A0583AF40A86D514 /* ItemDetailView.swift */; };
 		718F70BAA40FFEE2F64BA476 /* CaptureInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE5B0A4B3B90938B787997D3 /* CaptureInbox.swift */; };
 		71E1C1A679409F46A457C572 /* RegaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF87CAB5DF18F884A97A9E9 /* RegaApp.swift */; };
@@ -146,6 +147,7 @@
 		AF3991F7A0AD2B2631A644F6 /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
 		B5518984C69596D419421726 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		BE8D7F075D9C759B4B44E978 /* ItemDetailStepSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemDetailStepSections.swift; sourceTree = "<group>"; };
+		BF58DA1FA6BC912FC153CD8F /* DemoTour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTour.swift; sourceTree = "<group>"; };
 		C33CC5A0D991E5C5C51FE691 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		C4E0A6087473FD960323AB0D /* ItemAddSourceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemAddSourceSheet.swift; sourceTree = "<group>"; };
 		C5C014ED12DF5E410CA1B59F /* RegaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = RegaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -210,6 +212,7 @@
 		570D9D8A6CF3CDA8A6C875E3 /* RegaUITests */ = {
 			isa = PBXGroup;
 			children = (
+				BF58DA1FA6BC912FC153CD8F /* DemoTour.swift */,
 				7224797EBA0B9046F0767D23 /* FlowUITests.swift */,
 				D95012C2AAAE91F9304D28E1 /* ShareUITests.swift */,
 			);
@@ -530,6 +533,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6F22EED1BEB801B50A27530B /* DemoTour.swift in Sources */,
 				B3CFD7EC25C5D69FB932FB3D /* FlowUITests.swift in Sources */,
 				D4B84E7D337FF06421E2C923 /* ShareUITests.swift in Sources */,
 			);
