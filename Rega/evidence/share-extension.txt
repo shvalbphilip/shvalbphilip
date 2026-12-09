@@ -1,0 +1,2 @@
+embedded: com.apple.share-services, bundle id app.rega.Rega.share
+no app-group entitlement found in signature
