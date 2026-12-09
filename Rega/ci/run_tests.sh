@@ -1,0 +1,36 @@
+#!/bin/bash
+# Runs unit tests, then UI tests, on the booted simulator ($UDID). Leaves logs, statuses and screenshots in out/.
+set -o pipefail
+mkdir -p out/shots
+common=(-project Rega.xcodeproj -scheme Rega -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath dd -parallel-testing-enabled NO)
+brief() { grep -v CoreData | grep -E "Test Case .*(passed|failed|skipped)|error:|XCTAssert|Executed|\*\* TEST|Fatal error|crashed" | head -300 || true; }
+status() { grep -q "TEST EXECUTE SUCCEEDED\|TEST SUCCEEDED" "out/$1.log" && echo pass > "out/$1.status" || echo fail > "out/$1.status"; }
+
+xcodebuild test-without-building "${common[@]}" -only-testing:RegaTests \
+  -test-timeouts-enabled YES -default-test-execution-time-allowance 60 2>&1 | tee out/unit.log | brief
+status unit
+
+# The share extension must be embedded in the app.
+X="dd/Build/Products/Debug-iphonesimulator/Rega.app/PlugIns/RegaShare.appex"
+if [ -d "$X" ]; then
+  echo "embedded: $(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$X/Info.plist"), bundle id $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$X/Info.plist")" > out/share-extension.txt
+  codesign -d --entitlements - "$X" 2>/dev/null | grep -A3 application-groups >> out/share-extension.txt || echo "no app-group entitlement found in signature" >> out/share-extension.txt
+else
+  echo "MISSING: RegaShare.appex is not embedded" > out/share-extension.txt
+fi
+cat out/share-extension.txt
+
+# UI flows. A failed flow is retried (hosted simulators drop taps); every attempt stays in the log.
+xcodebuild test-without-building "${common[@]}" -only-testing:RegaUITests -resultBundlePath out.xcresult \
+  -retry-tests-on-failure -test-iterations 2 \
+  -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 360 \
+  2>&1 | tee out/ui.log | brief
+status ui
+mkdir -p shots_raw
+xcrun xcresulttool export attachments --path out.xcresult --output-path shots_raw || true
+python3 ci/collect.py shots_raw out/shots || true
+ls out/shots | tr '\n' ' '
+
+cp -R Rega.xcodeproj out/Rega.xcodeproj
+{ xcodebuild -version; echo "Simulator: ${SIMDESC:-unknown}"; } > out/toolchain.txt
+echo "unit: $(cat out/unit.status)  ui: $(cat out/ui.status)"

@@ -1,0 +1,7 @@
+dd/
+ddrel/
+out/
+*.xcresult
+shots_raw/
+xcuserdata/
+.DS_Store

@@ -1,0 +1,94 @@
+name: rega-ios
+on:
+  push:
+    branches: ['claude/gifted-cray-ptoar5']
+    paths: ['Rega/**', '.github/workflows/rega-ios.yml']
+# Least privilege: the test job only reads; the publish job alone may push evidence back.
+permissions:
+  contents: read
+concurrency:
+  group: rega-ios
+  cancel-in-progress: true
+jobs:
+  test:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: Rega
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: |
+          xcodebuild -version
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Build all targets
+        run: |
+          set -o pipefail
+          mkdir -p out
+          # Ad-hoc signing (no team) so the App Group entitlement is present on the simulator.
+          xcodebuild build-for-testing -project Rega.xcodeproj -scheme Rega \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee build.log | grep -E "error:|BUILD|\*\*" | sort -u | head -200 || true
+          grep -E "error:|warning: var|BUILD (SUCCEEDED|FAILED)" build.log | sed -E "s#/Users/runner/work/[^ ]*/Rega/##" | awk '!seen[$0]++' | head -300 > out/build.txt
+          grep -q "TEST BUILD SUCCEEDED" build.log
+      - name: Boot simulator
+        timeout-minutes: 10
+        run: |
+          xcrun simctl list devices available -j > devices.json
+          read -r UDID SIMDESC < <(python3 ci/pick_sim.py devices.json)
+          echo "SIMDESC=$SIMDESC" >> "$GITHUB_ENV"
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+      - name: Tests
+        timeout-minutes: 40
+        run: ci/run_tests.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          path: Rega/out
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Verdict
+        run: test "$(cat out/unit.status)" = pass && test "$(cat out/ui.status)" = pass
+  publish:
+    needs: test
+    if: "always() && !contains(github.event.head_commit.message, '[skip ci]')"
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl
+      - name: Assemble evidence
+        run: |
+          E=Rega/evidence
+          mkdir -p $E/shots
+          ls -R dl | head -80
+          cp dl/out/build.txt $E/build.txt 2>/dev/null || echo "no build output" > $E/build.txt
+          if ls dl/out/shots/*.jpg >/dev/null 2>&1; then rm -f $E/shots/*.jpg; cp dl/out/shots/*.jpg $E/shots/; fi
+          for f in toolchain.txt share-extension.txt; do [ -f dl/out/$f ] && cp dl/out/$f $E/$f; done
+          if [ -d dl/out/Rega.xcodeproj ]; then rm -rf Rega/Rega.xcodeproj; cp -R dl/out/Rega.xcodeproj Rega/Rega.xcodeproj; fi
+          { echo "commit ${GITHUB_SHA::7}";
+            for p in unit ui; do echo "== $p: $(cat dl/out/$p.status 2>/dev/null || echo 'no result')";
+              grep -hE "Test Case .*(passed|failed|skipped)|Executed [0-9]+ tests" dl/out/$p.log 2>/dev/null | sed -E "s/ \([0-9.]+ seconds\)//" | awk '!seen[$0]++'; done; } > $E/test-summary.txt
+          cat dl/out/*.log 2>/dev/null | grep -v CoreData | grep -E "error:|XCTAssert|failed -|Fatal error|timed out" \
+            | sed -E "s#/Users/runner/work/[^ ]*/Rega/##" | awk '!seen[$0]++' | head -120 > $E/failures.txt || true
+          grep -E "^==|Executed" $E/test-summary.txt; cat $E/build.txt | head -60; cat $E/failures.txt
+      - name: Commit evidence
+        run: |
+          git config user.name "rega-ci"; git config user.email "ci@users.noreply.github.com"
+          git add -f Rega/evidence Rega/Rega.xcodeproj
+          git commit -qm "CI evidence for ${GITHUB_SHA::7} [skip ci]" || exit 0
+          for i in 1 2 3 4; do
+            git pull --no-rebase --no-edit -q origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && break
+            sleep $((i * 5))
+          done

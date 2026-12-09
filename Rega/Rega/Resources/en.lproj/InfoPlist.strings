@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Rega";
+"NSMicrophoneUsageDescription" = "Rega uses the microphone only when you start a recording, to save it in an item.";
+"NSSpeechRecognitionUsageDescription" = "Rega transcribes a recording only when you ask, so you can read and search it.";

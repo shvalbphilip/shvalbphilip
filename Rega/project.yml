@@ -1,0 +1,88 @@
+name: Rega
+options:
+  bundleIdPrefix: app.rega
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: he
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_EMIT_LOC_STRINGS: NO
+targets:
+  Rega:
+    type: application
+    platform: iOS
+    sources:
+      - path: Rega
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.rega.Rega
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "רגע"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "רגע משתמש במיקרופון רק כשאתה מתחיל הקלטה, כדי לשמור אותה בפריט."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "רגע מתמלל הקלטה רק כשאתה מבקש, כדי שתוכל לקרוא ולחפש בה."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: Rega/Rega.entitlements
+    dependencies:
+      - target: RegaShare
+  RegaShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: RegaShare
+      - path: Shared
+      - path: Rega/DesignSystem/Theme.swift
+      - path: Rega/Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.rega.Rega.share
+        INFOPLIST_FILE: RegaShare/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: RegaShare/RegaShare.entitlements
+        SKIP_INSTALL: YES
+  RegaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RegaTests
+    dependencies:
+      - target: Rega
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: app.rega.RegaTests
+  RegaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: RegaUITests
+    dependencies:
+      - target: Rega
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: app.rega.RegaUITests
+schemes:
+  Rega:
+    build:
+      targets:
+        Rega: all
+        RegaTests: [test]
+        RegaUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - RegaTests
+        - RegaUITests
