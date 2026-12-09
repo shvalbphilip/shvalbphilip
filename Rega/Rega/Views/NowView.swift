@@ -15,7 +15,7 @@ struct NowView: View {
             VStack(alignment: .leading, spacing: Theme.Space.xl) {
                 if !items.isEmpty { timeChooser }
                 Group {
-                    if let pick = result.primary, let item = item(for: pick) {
+                    if let pick = result.primary, let item = lookup(pick) {
                         NowPrimaryCard(item: item, pick: pick)
                             .id(item.id)
                         alternatives(result.alternatives)
@@ -33,7 +33,7 @@ struct NowView: View {
         .navigationTitle("עכשיו")
     }
 
-    private func item(for pick: NowPick) -> Item? {
+    private func lookup(_ pick: NowPick) -> Item? {
         items.first { $0.id == pick.id }
     }
 
@@ -71,7 +71,7 @@ struct NowView: View {
                 SectionLabel(title: "או אולי")
                     .padding(.horizontal, Theme.Space.xs)
                 ForEach(picks, id: \.id) { pick in
-                    if let item = item(for: pick) {
+                    if let item = lookup(pick) {
                         NowAlternativeRow(item: item, pick: pick) { model.open(item.id) }
                     }
                 }
