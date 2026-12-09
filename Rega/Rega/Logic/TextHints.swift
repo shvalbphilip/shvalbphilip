@@ -30,11 +30,11 @@ enum TextHintParser {
 
             if hints.decision == nil, let match = decisionMatch {
                 // When both triggers share one clause, the decision ends where the next-step trigger begins.
-                let limit = stepMatch.flatMap { $0.triggerStart > match.triggerStart ? $0.triggerStart : nil }
+                let limit: Int? = stepMatch.flatMap { $0.triggerStart > match.triggerStart ? $0.triggerStart : nil }
                 hints.decision = value(of: match, in: ns, endingBefore: limit)
             }
             if hints.nextStep == nil, let match = stepMatch {
-                let limit = decisionMatch.flatMap { $0.triggerStart > match.triggerStart ? $0.triggerStart : nil }
+                let limit: Int? = decisionMatch.flatMap { $0.triggerStart > match.triggerStart ? $0.triggerStart : nil }
                 hints.nextStep = value(of: match, in: ns, endingBefore: limit)
             }
         }

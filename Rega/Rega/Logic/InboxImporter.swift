@@ -41,9 +41,15 @@ struct InboxImporter {
         }
         for (index, attachment) in payload.attachments.enumerated() {
             let fileURL = inbox.fileURL(attachment.fileName, in: payload.id)
-            let data = try Data(contentsOf: fileURL)
+            // A missing file must not block the rest of the capture forever.
+            guard let data = try? Data(contentsOf: fileURL) else { continue }
             let ext = fileURL.pathExtension.isEmpty ? "jpg" : fileURL.pathExtension
             sources.append(.image(data, fileExtension: ext, caption: index == 0 && link == nil ? text : ""))
+        }
+        if sources.isEmpty, !text.isEmpty { sources.append(.text(text)) }
+        guard !sources.isEmpty else {
+            // Nothing readable is left (text-less capture whose files are gone): drop it instead of retrying forever.
+            return
         }
         try store.create(title: Self.title(for: payload), sources: sources, nextStep: payload.nextStep,
                          captureID: payload.id, createdAt: payload.createdAt)

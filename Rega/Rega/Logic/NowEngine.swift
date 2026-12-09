@@ -64,7 +64,9 @@ enum NowEngine {
         ranked.sort { a, b in
             if a.rank != b.rank { return a.rank < b.rank }
             if a.unknown != b.unknown { return !a.unknown }
-            if let da = a.candidate.dueDate, let db = b.candidate.dueDate, da != db { return da < db }
+            // A missing date sorts as "far away" so the ordering stays consistent.
+            let da = a.candidate.dueDate ?? .distantFuture, db = b.candidate.dueDate ?? .distantFuture
+            if da != db { return da < db }
             if a.candidate.updatedAt != b.candidate.updatedAt { return a.candidate.updatedAt > b.candidate.updatedAt }
             return a.candidate.id.uuidString < b.candidate.id.uuidString
         }
@@ -90,7 +92,8 @@ enum NowEngine {
             let dueDay = calendar.startOfDay(for: due)
             if dueDay < today { return (.overdue, 1) }
             if dueDay == today { return (.dueToday, 2) }
-            if let days = calendar.dateComponents([.day], from: today, to: dueDay).day, days <= 3 { return (.dueSoon, 4) }
+            if c.status != .waiting,
+               let days = calendar.dateComponents([.day], from: today, to: dueDay).day, days <= 3 { return (.dueSoon, 4) }
         }
         if c.status == .waiting { return (.backFromWaiting, 3) }
         return (.recent, 5)

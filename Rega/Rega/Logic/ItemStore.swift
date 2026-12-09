@@ -274,10 +274,18 @@ final class ItemStore {
 
     /// Permanent. Removes media files and the scheduled notification as well.
     func delete(_ item: Item) throws {
-        reminders.cancel(id: item.reminderIdentifier)
-        item.sources.compactMap(\.fileName).forEach(MediaStore.delete)
+        let reminderID = item.reminderIdentifier
+        let files = item.sources.compactMap(\.fileName)
         context.delete(item)
-        try context.save()
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+        // Clean up only after the deletion is durable, so a failed save never leaves an item without its media.
+        reminders.cancel(id: reminderID)
+        files.forEach(MediaStore.delete)
     }
 
     // MARK: Reminders
@@ -293,8 +301,16 @@ final class ItemStore {
             // Same identifier replaces the pending request, so moving a reminder never leaves a stale one.
             try await reminders.schedule(id: item.reminderIdentifier, title: item.title,
                                          body: item.hasNextStep ? item.nextStep : "", at: date, itemID: item.id)
+            let previous = item.reminderAt
             item.reminderAt = date
-            try touchAndSave(item)
+            do {
+                try touchAndSave(item)
+            } catch {
+                // Keep the notification and the stored date in agreement.
+                item.reminderAt = previous
+                reminders.cancel(id: item.reminderIdentifier)
+                return .failed
+            }
             return .scheduled
         } catch {
             return .failed
