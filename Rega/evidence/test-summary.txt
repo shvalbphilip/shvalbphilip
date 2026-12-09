@@ -1,4 +1,4 @@
-commit df9b8f9
+commit 15325bc
 == unit: pass
 Test Case '-[RegaTests.AppGroupTests testSharedContainerIsAvailableToTheApp]' passed.
 Test Case '-[RegaTests.InboxTests testCaptureWithMissingAttachmentKeepsItsTextAndIsNotRetriedForever]' passed.
@@ -36,7 +36,7 @@ Test Case '-[RegaTests.InboxTests testWriteThenPendingRoundTrips]' passed.
 Test Case '-[RegaTests.InboxTests testWriteWithEmptyContentThrows]' passed.
 Test Case '-[RegaTests.InboxTests testWriteWithWhitespaceOnlyTextThrows]' passed.
 Test Case '-[RegaTests.InboxTests testWritingTheSameIDAgainReplacesTheCapture]' passed.
-	 Executed 35 tests, with 0 failures (0 unexpected) in 0.762 (1.021) seconds
+	 Executed 35 tests, with 0 failures (0 unexpected) in 0.730 (1.785) seconds
 Test Case '-[RegaTests.ItemStoreTests testAddNoteStoresTrimmedTextAndIgnoresEmpty]' passed.
 Test Case '-[RegaTests.ItemStoreTests testAddSourceAndDeleteSourceHandleTheFile]' passed.
 Test Case '-[RegaTests.ItemStoreTests testArchiveAndUndo]' passed.
@@ -113,7 +113,7 @@ Test Case '-[RegaTests.ItemStoreTests testUndoFinishDoesNotRescheduleAReminderTh
 Test Case '-[RegaTests.ItemStoreTests testUndoFinishReschedulesFutureReminder]' passed.
 Test Case '-[RegaTests.ItemStoreTests testUndoFinishRestoresPreviousState]' passed.
 Test Case '-[RegaTests.ItemStoreTests testUndoFinishRestoresWaiting]' passed.
-	 Executed 76 tests, with 0 failures (0 unexpected) in 2.009 (2.557) seconds
+	 Executed 76 tests, with 0 failures (0 unexpected) in 1.252 (1.294) seconds
 Test Case '-[RegaTests.NowEngineTests testArchivedIsExcluded]' passed.
 Test Case '-[RegaTests.NowEngineTests testAtMostTwoAlternatives]' passed.
 Test Case '-[RegaTests.NowEngineTests testBackFromWaitingComesBeforeDueSoon]' passed.
@@ -159,7 +159,7 @@ Test Case '-[RegaTests.NowEngineTests testWaitingWithFutureDateIsExcluded]' pass
 Test Case '-[RegaTests.NowEngineTests testWaitingWithoutDateIsExcluded]' passed.
 Test Case '-[RegaTests.NowEngineTests testWaitingWithPastDateIsEligible]' passed.
 Test Case '-[RegaTests.NowEngineTests testWithoutBudgetNothingIsHidden]' passed.
-	 Executed 45 tests, with 0 failures (0 unexpected) in 0.252 (0.816) seconds
+	 Executed 45 tests, with 0 failures (0 unexpected) in 0.086 (0.149) seconds
 Test Case '-[RegaTests.TextHintsTests testDateDoesNotBecomeAStepOrDecision]' passed.
 Test Case '-[RegaTests.TextHintsTests testDatesAreSortedAndOnlyFutureOnesKept]' passed.
 Test Case '-[RegaTests.TextHintsTests testDateThatAlreadyPassedIsDropped]' passed.
@@ -207,17 +207,16 @@ Test Case '-[RegaTests.TextHintsTests testUndecidedIsNotADecision]' passed.
 Test Case '-[RegaTests.TextHintsTests testURLAloneGivesOnlyTheLink]' passed.
 Test Case '-[RegaTests.TextHintsTests testURLInsideStepIsNotSplitAtItsDots]' passed.
 Test Case '-[RegaTests.TextHintsTests testWwwLinkIsAccepted]' passed.
-	 Executed 47 tests, with 0 failures (0 unexpected) in 0.799 (0.898) seconds
-	 Executed 204 tests, with 0 failures (0 unexpected) in 3.825 (5.297) seconds
-	 Executed 204 tests, with 0 failures (0 unexpected) in 3.825 (5.298) seconds
-== ui: fail
-Test Case '-[RegaUITests.FlowUITests testCaptureRelaunchContinueAndFinish]' failed.
+	 Executed 47 tests, with 0 failures (0 unexpected) in 0.105 (0.260) seconds
+	 Executed 204 tests, with 0 failures (0 unexpected) in 2.180 (3.520) seconds
+	 Executed 204 tests, with 0 failures (0 unexpected) in 2.180 (3.523) seconds
+== ui: pass
+Test Case '-[RegaUITests.FlowUITests testCaptureRelaunchContinueAndFinish]' passed.
+Test Case '-[RegaUITests.FlowUITests testFirstSaveTiming]' passed.
 Test Case '-[RegaUITests.FlowUITests testScreensDark]' passed.
 Test Case '-[RegaUITests.FlowUITests testScreensEnglish]' passed.
 Test Case '-[RegaUITests.FlowUITests testScreensLargeText]' passed.
-	 Executed 5 tests, with 2 failures (0 unexpected) in 233.346 (233.352) seconds
-Test Case '-[RegaUITests.ShareUITests testShareSheetSavesThroughTheExtensionAndImportsOnce]' failed.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 226.060 (226.067) seconds
 Test Case '-[RegaUITests.ShareUITests testShareSheetSavesThroughTheExtensionAndImportsOnce]' passed.
-	 Executed 2 tests, with 1 failure (0 unexpected) in 118.811 (118.813) seconds
-	 Executed 7 tests, with 3 failures (0 unexpected) in 352.157 (352.167) seconds
-	 Executed 7 tests, with 3 failures (0 unexpected) in 352.157 (352.170) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 291.959 (291.968) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 291.959 (291.975) seconds
