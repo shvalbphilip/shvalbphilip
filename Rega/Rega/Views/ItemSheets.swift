@@ -244,8 +244,7 @@ struct StopNoteSheet: View {
                 ChipButton(title: "מה החלטתי", isSelected: isDecision) { isDecision = true }
                     .accessibilityIdentifier("stop.kind.decision")
             }
-            TextField(isDecision ? "למשל: הולכים על האפשרות הפשוטה" : "למשל: נשאר לבדוק את המחיר",
-                      text: $text, axis: .vertical)
+            TextField(placeholder, text: $text, axis: .vertical)
                 .lineLimit(2...6)
                 .focused($focused)
                 .regaField()
@@ -258,6 +257,10 @@ struct StopNoteSheet: View {
                 .accessibilityIdentifier("stop.save")
         }
         .onAppear { focused = true }
+    }
+
+    private var placeholder: LocalizedStringKey {
+        isDecision ? "למשל: הולכים על האפשרות הפשוטה" : "למשל: נשאר לבדוק את המחיר"
     }
 
     private func save() {

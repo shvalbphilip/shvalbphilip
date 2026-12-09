@@ -55,14 +55,15 @@ struct SettingsView: View {
 
     private var appearanceSection: some View {
         Section {
-            Picker("מראה", selection: $appearance) {
+            Picker("ערכת צבעים", selection: $appearance) {
                 Text("לפי המכשיר").tag(AppearanceChoice.system.rawValue)
                 Text("בהיר").tag(AppearanceChoice.light.rawValue)
                 Text("כהה").tag(AppearanceChoice.dark.rawValue)
             }
+            .pickerStyle(.segmented)
             .accessibilityIdentifier("settings.appearance")
         } header: {
-            Text("מראה")
+            header("מראה")
         }
         .listRowBackground(Theme.Colors.surface)
     }
@@ -73,19 +74,20 @@ struct SettingsView: View {
         Section {
             switch notifications {
             case .some(.authorized):
-                explanation("התראות מופעלות. תזכורת נשלחת רק כשאתה קובע אותה לפריט.")
+                explanation("התראות מופעלות. תזכורת נשלחת רק אם קבעת אותה לפריט.")
             case .some(.denied):
                 explanation("ההתראות כבויות, ולכן תזכורות לא יופיעו. כל השאר עובד כרגיל. אם תרצה תזכורות, אפשר להפעיל אותן בהגדרות המכשיר.")
                 Button("פתיחת הגדרות המכשיר") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
+                .buttonStyle(QuietButtonStyle())
             case .some(.notDetermined):
                 explanation("האפליקציה תבקש רשות להתראות רק כשתקבע תזכורת.")
             case .none:
                 explanation("בודק את מצב ההתראות…")
             }
         } header: {
-            Text("התראות")
+            header("התראות")
         }
         .listRowBackground(Theme.Colors.surface)
     }
@@ -96,7 +98,7 @@ struct SettingsView: View {
         Section {
             explanation(onDeviceText(AIService.shared.onDeviceStatus))
         } header: {
-            Text("הצעות חכמות (AI)")
+            header("הצעות חכמות (AI)")
         } footer: {
             Text("האפליקציה עובדת במלואה גם בלי הצעות חכמות. כל הצעה מסומנת כהצעה, ונכנסת רק אם תאשר אותה.")
         }
@@ -131,21 +133,23 @@ struct SettingsView: View {
                     ai.removeExternalKey()
                     keyFailed = false
                 }
+                .buttonStyle(QuietButtonStyle(tint: Theme.Colors.bg, foreground: Theme.Colors.danger))
             } else {
                 SecureField("מפתח API", text: $keyDraft)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .onChange(of: keyDraft) { _, _ in keyFailed = false }
                 Button("שמירת המפתח") { saveKey() }
+                    .buttonStyle(QuietButtonStyle())
                     .disabled(keyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 if keyFailed {
-                    failure("לא הצלחנו לשמור את המפתח. בדוק אותו ונסה שוב.")
+                    failure("לא הצלחנו לשמור את המפתח. כדאי לבדוק אותו ולנסות שוב.")
                 }
             }
-            Toggle("אני מסכים לשלוח את הטקסט שאבחר לשירות החיצוני", isOn: $ai.externalConsent)
+            Toggle("הסכמה לשליחת הטקסט שאבחר לשירות החיצוני", isOn: $ai.externalConsent)
                 .tint(Theme.Colors.action)
         } header: {
-            Text("שירות חיצוני (לא חובה)")
+            header("שירות חיצוני (לא חובה)")
         } footer: {
             Text("המפתח נשמר ב־Keychain של המכשיר. אפשר להסיר אותו או לבטל את ההסכמה בכל רגע.")
         }
@@ -173,6 +177,7 @@ struct SettingsView: View {
                     demoFailed = false
                     DemoData.seed(into: model.store)
                 }
+                .buttonStyle(QuietButtonStyle())
             } else {
                 Button("למחוק את הדוגמאות", role: .destructive) {
                     do {
@@ -182,12 +187,13 @@ struct SettingsView: View {
                         demoFailed = true
                     }
                 }
+                .buttonStyle(QuietButtonStyle(tint: Theme.Colors.bg, foreground: Theme.Colors.danger))
             }
             if demoFailed {
-                failure("לא הצלחנו למחוק את הדוגמאות. נסה שוב.")
+                failure("לא הצלחנו למחוק את הדוגמאות. אפשר לנסות שוב.")
             }
         } header: {
-            Text("דוגמאות")
+            header("דוגמאות")
         } footer: {
             Text("הדוגמאות מסומנות ״דוגמה״ ונמחקות בלי לגעת בדברים שלך.")
         }
@@ -198,22 +204,27 @@ struct SettingsView: View {
 
     private var privacySection: some View {
         Section {
-            explanation("כל מה שאתה שומר נשאר במכשיר הזה. אין חשבון ואין סנכרון. הקלטה מתומללת רק כשאתה מבקש.")
+            explanation("כל מה ששמרת נשאר במכשיר הזה. אין חשבון ואין סנכרון. הקלטה מתומללת רק לפי בקשה.")
             if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
                 LabeledContent("גרסה", value: version)
             }
         } header: {
-            Text("פרטיות")
+            header("פרטיות")
         }
         .listRowBackground(Theme.Colors.surface)
     }
 
     // MARK: Pieces
 
+    /// Section header in the app's own voice instead of the stock grey caps.
+    private func header(_ title: LocalizedStringKey) -> some View {
+        SectionLabel(title: title).textCase(nil)
+    }
+
     private func explanation(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(Theme.Fonts.body)
-            .foregroundStyle(Theme.Colors.textSecondary)
+            .foregroundStyle(Theme.Colors.textPrimary)
             .fixedSize(horizontal: false, vertical: true)
     }
 

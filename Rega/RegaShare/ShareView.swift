@@ -130,7 +130,7 @@ struct ShareView: View {
                 }
 
                 VStack(alignment: .leading, spacing: Theme.Space.s) {
-                    SectionLabel(title: "צעד הבא")
+                    SectionLabel(title: "הצעד הבא")
                     TextField("צעד הבא (לא חובה)", text: $model.nextStep, axis: .vertical)
                         .lineLimit(1...3)
                         .font(Theme.Fonts.body)

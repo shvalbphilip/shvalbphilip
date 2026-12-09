@@ -110,7 +110,7 @@ final class AppModel {
     /// Runs a store change and reports failure in plain words instead of failing silently.
     func attempt(_ work: () throws -> Void) {
         do { try work() } catch {
-            say(String(localized: "לא הצלחנו לשמור את השינוי. נסה שוב."), isError: true)
+            say(String(localized: "לא הצלחנו לשמור את השינוי. אפשר לנסות שוב."), isError: true)
         }
     }
 
