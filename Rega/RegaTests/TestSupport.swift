@@ -172,7 +172,7 @@ class StoreTestCase: XCTestCase {
 
     /// Lets work started with `Task { }` on the main actor finish, up to a short timeout.
     @MainActor
-    func waitUntil(timeout: TimeInterval = 2, _ condition: () -> Bool) async {
+    func waitUntil(timeout: TimeInterval = 2, _ condition: @escaping () -> Bool) async {
         let deadline = Date().addingTimeInterval(timeout)
         while !condition() && Date() < deadline {
             await Task.yield()

@@ -86,7 +86,7 @@ jobs:
       - name: Commit evidence
         run: |
           git config user.name "rega-ci"; git config user.email "ci@users.noreply.github.com"
-          git add -f Rega/evidence Rega/Rega.xcodeproj
+          git add -f Rega/evidence; [ -d Rega/Rega.xcodeproj ] && git add -f Rega/Rega.xcodeproj
           git commit -qm "CI evidence for ${GITHUB_SHA::7} [skip ci]" || exit 0
           for i in 1 2 3 4; do
             git pull --no-rebase --no-edit -q origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && break
