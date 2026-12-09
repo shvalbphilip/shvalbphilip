@@ -25,7 +25,7 @@ fi
 cat out/share-extension.txt
 
 # UI flows. A failed flow is retried (hosted simulators drop taps); every attempt stays in the log.
-xcodebuild test-without-building "${common[@]}" -only-testing:RegaUITests -resultBundlePath out.xcresult \
+xcodebuild test-without-building "${common[@]}" -only-testing:RegaUITests -skip-testing:RegaUITests/DemoTour -resultBundlePath out.xcresult \
   -retry-tests-on-failure -test-iterations 2 \
   -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 360 \
   2>&1 | tee out/ui.log | brief
@@ -34,6 +34,15 @@ mkdir -p shots_raw
 xcrun xcresulttool export attachments --path out.xcresult --output-path shots_raw || true
 python3 ci/collect.py shots_raw out/shots || true
 ls out/shots | tr '\n' ' '
+
+# Demo video: record the simulator while the paced tour runs. Informational only; never affects the verdict.
+which ffmpeg >/dev/null || brew install ffmpeg >/dev/null 2>&1 || true
+xcrun simctl io "$UDID" recordVideo --codec h264 --force demo_raw.mov & REC=$!
+sleep 3
+xcodebuild test-without-building "${common[@]}" -only-testing:RegaUITests/DemoTour 2>&1 | tee out/demo.log | brief
+kill -INT $REC; wait $REC || true
+ffmpeg -loglevel error -y -i demo_raw.mov -vf "scale=590:-2" -r 30 -c:v libx264 -pix_fmt yuv420p -crf 27 -preset veryfast -an -movflags +faststart out/demo.mp4 || true
+ls -la out/demo.mp4 || true
 
 cp -R Rega.xcodeproj out/Rega.xcodeproj
 { xcodebuild -version; echo "Simulator: ${SIMDESC:-unknown}"; } > out/toolchain.txt

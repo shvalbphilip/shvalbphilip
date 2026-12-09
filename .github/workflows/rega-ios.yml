@@ -75,6 +75,7 @@ jobs:
           ls -R dl | head -80
           cp dl/out/build.txt $E/build.txt 2>/dev/null || echo "no build output" > $E/build.txt
           if ls dl/out/shots/*.jpg >/dev/null 2>&1; then rm -f $E/shots/*.jpg; cp dl/out/shots/*.jpg $E/shots/; fi
+          [ -f dl/out/demo.mp4 ] && cp dl/out/demo.mp4 $E/demo.mp4
           for f in toolchain.txt share-extension.txt; do [ -f dl/out/$f ] && cp dl/out/$f $E/$f; done
           if [ -d dl/out/Rega.xcodeproj ]; then rm -rf Rega/Rega.xcodeproj; cp -R dl/out/Rega.xcodeproj Rega/Rega.xcodeproj; fi
           { echo "commit ${GITHUB_SHA::7}";
