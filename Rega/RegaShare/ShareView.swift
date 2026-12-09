@@ -28,12 +28,24 @@ final class ShareViewModel {
 
     var canSave: Bool { !isLoading && phase == .editing }
 
+    /// How long saving waits for the host app to hand over the content before it is allowed anyway.
+    private static let loadTimeoutNanoseconds: UInt64 = 8_000_000_000
+
     func load(from items: [NSExtensionItem]) async {
+        // A host that never answers must not leave "שמירה" disabled forever: a typed note can still be saved.
+        let timeout = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: ShareViewModel.loadTimeoutNanoseconds)
+            guard !Task.isCancelled else { return }
+            self?.isLoading = false
+        }
         let loaded = await ShareLoader.load(from: items)
+        timeout.cancel()
+        isLoading = false
+        // Content that arrives after a save has started belongs to nothing any more.
+        guard phase == .editing else { return }
         content = loaded
         // Do not overwrite something typed while the content was loading.
         if note.isEmpty { note = loaded.text }
-        isLoading = false
     }
 
     func cancel() {

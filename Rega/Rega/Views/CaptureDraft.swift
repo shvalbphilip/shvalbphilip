@@ -55,7 +55,8 @@ final class CaptureDraft {
 
     /// If a recording is still running, close it so it is part of what gets saved.
     func finishRecordingIfNeeded() {
-        guard recorder.state == .recording else { return }
+        // `.failed` still holds what was recorded before an interruption.
+        guard recorder.state == .recording || recorder.state == .failed else { return }
         if let result = recorder.stop() {
             clip = RecordedClip(fileURL: result.fileURL, duration: result.duration)
         }

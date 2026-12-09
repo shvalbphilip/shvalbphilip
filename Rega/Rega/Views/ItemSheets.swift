@@ -181,6 +181,8 @@ struct AfterStepSheet: View {
             try model.store.setNextStep(item, text: newStep, minutes: minutes)
             failed = false
             stepSaved = true
+            // The "step done" toast behind this sheet offers an undo that no longer applies.
+            model.toast = nil
             model.hapticSuccess()
             Task { await model.store.refreshReminderText(item) }
             // Close unless there is still an unsaved sentence in the other field.

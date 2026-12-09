@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // MARK: Audio
 
@@ -15,6 +16,9 @@ struct AudioSourceView: View {
     @State private var isEditingTranscript = false
     @State private var transcriptDraft = ""
     @State private var transcriptSaveFailed = false
+    /// Speech recognition is switched off for the app; a retry cannot help until it is allowed in Settings.
+    @State private var speechNotAllowed = false
+    @Environment(\.openURL) private var openURL
 
     private var player: AudioPlayer? { sharedPlayer ?? ownPlayer }
     private var fileURL: URL? {
@@ -26,10 +30,7 @@ struct AudioSourceView: View {
     private var transcript: String { (entry.transcript ?? "").trimmed }
     private var durationText: String? { entry.durationSeconds.map(SourceFormat.duration) }
 
-    private static var locale: Locale {
-        let isHebrew = Bundle.main.preferredLocalizations.first?.hasPrefix("he") ?? true
-        return Locale(identifier: isHebrew ? "he-IL" : "en-US")
-    }
+    private static var locale: Locale { Transcriber.preferredLocale() }
 
     var body: some View {
         if compact { compactBody } else { fullBody }
@@ -141,7 +142,15 @@ struct AudioSourceView: View {
                 Text("מתמלל…").font(Theme.Fonts.caption).foregroundStyle(Theme.Colors.textSecondary)
             }
         } else if fileURL != nil {
-            if transcriptionFailed {
+            if speechNotAllowed {
+                Text("אין הרשאה לזיהוי דיבור, ולכן אי אפשר לתמלל כרגע. ההקלטה שמורה. אפשר לאפשר זיהוי דיבור בהגדרות המכשיר.")
+                    .font(Theme.Fonts.caption)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                Button("פתיחת הגדרות המכשיר") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+                .buttonStyle(TextButtonStyle())
+            } else if transcriptionFailed {
                 Text("התמלול לא הצליח. ההקלטה שמורה ואפשר להשמיע אותה או להוסיף טקסט.")
                     .font(Theme.Fonts.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
@@ -192,6 +201,7 @@ struct AudioSourceView: View {
         guard let url = fileURL, !isTranscribing else { return }
         isTranscribing = true
         transcriptionFailed = false
+        speechNotAllowed = false
         let locale = Self.locale
         Task {
             do {
@@ -202,6 +212,8 @@ struct AudioSourceView: View {
                     entry.transcript = text.trimmed
                     try? entry.modelContext?.save()
                 }
+            } catch Transcriber.Failure.notAuthorized {
+                speechNotAllowed = true
             } catch {
                 transcriptionFailed = true
             }

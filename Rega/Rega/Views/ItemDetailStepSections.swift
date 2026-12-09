@@ -107,7 +107,7 @@ struct ItemNextStepSection: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("detail.editStep")
             ItemFlowLayout(spacing: Theme.Space.s) {
-                if AIService.shared.activeProvider != nil, !item.combinedSourceText.trimmed.isEmpty {
+                if AIService.shared.provider(for: item.combinedSourceText) != nil {
                     Button("הצעה לצעד הבא", action: onSuggest)
                         .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
                 }

@@ -45,6 +45,10 @@ struct RecordingControl: View {
     let recorder: AudioRecorder
     let player: AudioPlayer
     @Binding var clip: RecordedClip?
+    /// What happened to a recording that stopped on its own (a call, another app, an error).
+    @State private var interruption: Interruption?
+
+    private enum Interruption { case keptPartial, nothingKept }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Space.s) {
@@ -53,18 +57,42 @@ struct RecordingControl: View {
                 recordingRow
             case .denied:
                 deniedMessage
-            case .failed:
-                Text("ההקלטה לא הצליחה. אפשר לנסות שוב או להמשיך לכתוב.")
-                    .font(Theme.Fonts.caption)
-                    .foregroundStyle(Theme.Colors.textSecondary)
-            case .idle:
+            case .failed, .idle:
                 EmptyView()
+            }
+            if recorder.state != .recording, let interruption {
+                if interruption == .nothingKept {
+                    Text("ההקלטה לא הצליחה. אפשר לנסות שוב או להמשיך לכתוב.")
+                        .font(Theme.Fonts.caption)
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                } else if clip != nil {
+                    Text("ההקלטה נעצרה; מה שהוקלט נשמר")
+                        .font(Theme.Fonts.caption)
+                        .foregroundStyle(Theme.Colors.textSecondary)
+                }
             }
             if let clip, recorder.state != .recording {
                 clipChip(clip)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .onChange(of: recorder.state) { _, state in
+            switch state {
+            case .failed:
+                // Collect what was recorded until the interruption, so the next tap on the microphone
+                // cannot throw it away.
+                if let result = recorder.stop() {
+                    clip = RecordedClip(fileURL: result.fileURL, duration: result.duration)
+                    interruption = .keptPartial
+                } else {
+                    interruption = .nothingKept
+                }
+            case .recording:
+                interruption = nil
+            case .idle, .denied:
+                break
+            }
+        }
     }
 
     private var recordingRow: some View {

@@ -58,7 +58,7 @@ struct SuggestionSheet: View {
                     .font(Theme.Fonts.body)
                     .foregroundStyle(Theme.Colors.textPrimary)
             }
-            if AIService.shared.activeProvider == .external {
+            if AIService.shared.provider(for: item.combinedSourceText) == .external {
                 Text("הטקסט של הפריט נשלח לשירות החיצוני שהגדרת בהגדרות.")
                     .font(Theme.Fonts.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
@@ -188,7 +188,7 @@ struct SuggestionSheet: View {
             return
         }
         // The service enforces consent for the external provider as well; this is the first gate.
-        guard AIService.shared.activeProvider != nil else {
+        guard AIService.shared.provider(for: text) != nil else {
             phase = .error(.noProvider)
             return
         }

@@ -205,12 +205,17 @@ struct ItemDetailContent: View {
     private var moreMenu: some View {
         let pinned = model.store.isPinnedToday(item)
         return Menu {
-            Button(pinned ? "הסרת נעיצה" : "נעיצה להיום", systemImage: pinned ? "pin.slash" : "pin") {
-                model.attempt { try model.store.setPinnedToday(item, !pinned) }
+            // A finished or archived item is not pinned to today and gets no new reminder.
+            if item.status != .done && !item.isArchived {
+                Button(pinned ? "הסרת נעיצה" : "נעיצה להיום", systemImage: pinned ? "pin.slash" : "pin") {
+                    model.attempt { try model.store.setPinnedToday(item, !pinned) }
+                }
+                Button("תזכורת…", systemImage: "bell") { sheet = .reminder(nil) }
+                    .accessibilityIdentifier("detail.reminder")
             }
-            Button("תזכורת…", systemImage: "bell") { sheet = .reminder(nil) }
-                .accessibilityIdentifier("detail.reminder")
-            if item.status == .waiting {
+            if item.isArchived {
+                EmptyView()
+            } else if item.status == .waiting {
                 Button("החזרה לפעילים", systemImage: "arrow.uturn.backward") {
                     model.attempt { try model.store.clearWaiting(item) }
                 }

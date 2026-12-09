@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 /// "עכשיו": one thing to get back to, with what was already decided and the material in front of you.
 struct NowView: View {
@@ -8,8 +9,13 @@ struct NowView: View {
     @Query private var items: [Item]
     /// Minutes the user has right now; nil means no limit. Not persisted on purpose.
     @State private var budget: Int?
+    /// Bumped when time may have moved on (back to the foreground, midnight, clock change), so the
+    /// recommendation is worked out again: a waiting date may have arrived, yesterday's pin has expired.
+    @State private var clockTick = 0
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        let _ = clockTick
         let result = NowEngine.recommend(items.map(\.nowCandidate), availableMinutes: budget, now: .now)
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Space.xl) {
@@ -31,6 +37,12 @@ struct NowView: View {
         }
         .regaScreen()
         .navigationTitle("עכשיו")
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { clockTick += 1 }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            clockTick += 1
+        }
     }
 
     private func lookup(_ pick: NowPick) -> Item? {

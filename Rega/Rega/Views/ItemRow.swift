@@ -86,9 +86,15 @@ struct ItemRow<MenuContent: View>: View {
         return [SourceKind.text, .link, .image, .audio].filter { present.contains($0.rawValue) }
     }
 
+    /// A reminder that already fired is history, not something to show on the row.
+    private var futureReminder: Date? {
+        guard let at = item.reminderAt, at > Date.now else { return nil }
+        return at
+    }
+
     private var hasMeta: Bool {
         item.isDemo || statusTag != nil || isPinned || item.status == .waiting
-            || item.reminderAt != nil || !sourceKinds.isEmpty
+            || futureReminder != nil || !sourceKinds.isEmpty
     }
 
     @ViewBuilder
@@ -118,7 +124,7 @@ struct ItemRow<MenuContent: View>: View {
                 }
             }
         }
-        if let reminder = item.reminderAt {
+        if let reminder = futureReminder {
             Label {
                 Text(reminder, format: Date.FormatStyle.dateTime.day().month().hour().minute())
             } icon: {
