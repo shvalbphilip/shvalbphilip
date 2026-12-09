@@ -41,6 +41,13 @@ final class AppModel {
     var showCapture = false
     var showSettings = false
     var toast: Toast?
+    /// Set when a step was completed outside the item screen ("עכשיו"); the item screen then offers "what now?".
+    var pendingAfterStepID: UUID?
+    var pendingAfterStepUndo: UndoableAction?
+    /// True while a sheet holds unsaved input (capture, add material). Such a sheet is never force-closed.
+    var hasOpenDraft = false
+    /// An item to open once the current draft sheet is closed by the user.
+    private(set) var pendingOpenID: UUID?
 
     init(container: ModelContainer, reminders: ReminderScheduling) {
         self.container = container
@@ -63,10 +70,21 @@ final class AppModel {
             say(String(localized: "הפריט הזה כבר לא קיים"), isError: true)
             return
         }
-        showCapture = false
+        if showCapture || hasOpenDraft {
+            // Do not throw away what the user is typing or recording; open the item when they are done.
+            pendingOpenID = id
+            return
+        }
         showSettings = false
         tab = .items
         itemsPath = [id]
+    }
+
+    /// Call when a draft sheet was dismissed: opens the item a notification asked for meanwhile.
+    func routePendingOpen() {
+        guard let id = pendingOpenID, !showCapture, !hasOpenDraft else { return }
+        pendingOpenID = nil
+        openFromOutside(id)
     }
 
     // MARK: Feedback

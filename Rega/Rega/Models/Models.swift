@@ -80,6 +80,10 @@ final class Item {
         sortedNotes.first { $0.kind == .decision || $0.kind == .stoppedAt }
     }
 
+    /// The newest decision and the newest "stopped at" line are shown side by side, so one never hides the other.
+    var latestDecision: ProgressNote? { sortedNotes.first { $0.kind == .decision } }
+    var latestStop: ProgressNote? { sortedNotes.first { $0.kind == .stoppedAt } }
+
     var reminderIdentifier: String { "item-\(id.uuidString)" }
 }
 
