@@ -1,0 +1,3 @@
+Xcode 26.6
+Build version 17F113
+Simulator: iPhone 17 Pro,_iOS_26.5
