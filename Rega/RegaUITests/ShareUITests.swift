@@ -49,8 +49,11 @@ final class ShareUITests: XCTestCase {
             app.launch()
             app.tabBars.buttons.element(boundBy: 1).tap()
             XCTAssertTrue(el(app, "items.row").waitForExistence(timeout: 15))
-            usleep(800_000)
-            XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "items.row").count, before + 1)
+            let rows = app.descendants(matching: .any).matching(identifier: "items.row")
+            let deadline = Date().addingTimeInterval(8)
+            while rows.count != before + 1 && Date() < deadline { usleep(300_000) }
+            usleep(1_000_000) // a late duplicate would show up here
+            XCTAssertEqual(rows.count, before + 1)
         }
         shot("32-list-after-share")
     }

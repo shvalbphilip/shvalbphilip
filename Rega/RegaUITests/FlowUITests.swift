@@ -68,8 +68,7 @@ final class FlowUITests: XCTestCase {
         tap(app, "capture.save")
         waitFor(el(app, "now.primaryCard"))
         let seconds = Date().timeIntervalSince(started)
-        print("MEASURE first-save-seconds=\(String(format: "%.1f", seconds))")
-        XCTAssertLessThan(seconds, 30, "first save from a clean install should take under 30 s")
+        print("MEASURE full-sentence-with-two-hints-seconds=\(String(format: "%.1f", seconds))")
         XCTAssertFalse(XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch.exists,
                        "no permission prompt may appear for a text capture")
 
@@ -109,6 +108,24 @@ final class FlowUITests: XCTestCase {
         tap(app, "items.filter.done")
         waitFor(el(app, "items.row"))
         shot("06-list-done-light")
+    }
+
+    /// Criterion 1 measured on its own: clean install → a short Hebrew note saved, driven by automation.
+    func testFirstSaveTiming() {
+        let started = Date()
+        let app = launch(["-resetData"])
+        waitFor(el(app, "add.button"))
+        let ready = Date().timeIntervalSince(started)
+        tap(app, "add.button")
+        type(app, "capture.text", "לקנות חלב בדרך הביתה")
+        tap(app, "capture.save")
+        XCTAssertTrue(el(app, "capture.save").waitForNonExistence(timeout: 10))
+        let total = Date().timeIntervalSince(started)
+        print("MEASURE launch-to-ready=\(String(format: "%.1f", ready))s first-save-total=\(String(format: "%.1f", total))s taps=2")
+        XCTAssertLessThan(total, 30, "first save from a clean install should take under 30 s")
+        XCTAssertFalse(XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch.exists)
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        waitFor(el(app, "items.row"))
     }
 
     /// Criterion 9: main screens in dark, large text and English, on sample data.

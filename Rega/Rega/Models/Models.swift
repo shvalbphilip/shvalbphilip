@@ -141,7 +141,9 @@ enum RegaSchema {
     static let models: [any PersistentModel.Type] = [Item.self, SourceEntry.self, ProgressNote.self]
 
     static func container(inMemory: Bool = false) throws -> ModelContainer {
-        let config = ModelConfiguration("Rega", isStoredInMemoryOnly: inMemory)
+        // The database stays in the app's own sandbox. Without `.none` SwiftData would move it into the App Group
+        // container as soon as the entitlement exists; the share extension hands over files and never opens the database.
+        let config = ModelConfiguration("Rega", isStoredInMemoryOnly: inMemory, groupContainer: .none, cloudKitDatabase: .none)
         return try ModelContainer(for: Item.self, SourceEntry.self, ProgressNote.self, configurations: config)
     }
 }
