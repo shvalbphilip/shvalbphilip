@@ -14,7 +14,11 @@ status unit
 X="dd/Build/Products/Debug-iphonesimulator/Rega.app/PlugIns/RegaShare.appex"
 if [ -d "$X" ]; then
   echo "embedded: $(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$X/Info.plist"), bundle id $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$X/Info.plist")" > out/share-extension.txt
-  codesign -d --entitlements - "$X" 2>/dev/null | grep -A3 application-groups >> out/share-extension.txt || echo "no app-group entitlement found in signature" >> out/share-extension.txt
+  # Simulator builds carry entitlements in the binary's __entitlements section rather than in the signature.
+  for B in "$X/RegaShare" "dd/Build/Products/Debug-iphonesimulator/Rega.app/Rega" "dd/Build/Products/Debug-iphonesimulator/Rega.app/Rega.debug.dylib"; do
+    [ -f "$B" ] && echo "$(basename "$B"): app group in binary entitlements: $(strings -a "$B" | grep -c 'group.app.rega.Rega')" >> out/share-extension.txt
+  done
+  codesign -d --entitlements - "$X" 2>&1 | grep -E "application-groups|group\.app" >> out/share-extension.txt || true
 else
   echo "MISSING: RegaShare.appex is not embedded" > out/share-extension.txt
 fi

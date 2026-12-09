@@ -9,7 +9,9 @@ final class FlowUITests: XCTestCase {
     @discardableResult
     private func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = extra
+        // The simulator defaults to English; the product is Hebrew-first, so flows run in Hebrew unless a test says otherwise.
+        let language = extra.contains("-AppleLanguages") ? [] : ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launchArguments = extra + language
         app.launch()
         return app
     }
@@ -103,7 +105,7 @@ final class FlowUITests: XCTestCase {
         tap(app, "after.finish")
         app.terminate()
         app = launch()
-        app.tabBars.buttons["הדברים שלי"].firstMatch.tap()
+        app.tabBars.buttons.element(boundBy: 1).tap()
         tap(app, "items.filter.done")
         waitFor(el(app, "items.row"))
         shot("06-list-done-light")
@@ -136,7 +138,7 @@ final class FlowUITests: XCTestCase {
         waitFor(el(app, "detail.title"))
         shot("11-detail-\(suffix)")
         app.navigationBars.buttons.firstMatch.tap()
-        app.tabBars.buttons["הדברים שלי"].firstMatch.tap()
+        app.tabBars.buttons.element(boundBy: 1).tap()
         waitFor(el(app, "items.row"))
         shot("12-list-\(suffix)")
         tap(app, "add.button")

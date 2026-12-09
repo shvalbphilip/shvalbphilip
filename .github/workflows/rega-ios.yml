@@ -31,7 +31,7 @@ jobs:
           # Ad-hoc signing (no team) so the App Group entitlement is present on the simulator.
           xcodebuild build-for-testing -project Rega.xcodeproj -scheme Rega \
             -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath dd CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO 2>&1 | tee build.log | grep -E "error:|BUILD|\*\*" | sort -u | head -200 || true
+            -derivedDataPath dd CODE_SIGN_IDENTITY=- 2>&1 | tee build.log | grep -E "error:|BUILD|\*\*" | sort -u | head -200 || true
           grep -E "error:|warning: var|BUILD (SUCCEEDED|FAILED)" build.log | sed -E "s#/Users/runner/work/[^ ]*/Rega/##" | awk '!seen[$0]++' | head -300 > out/build.txt
           grep -q "TEST BUILD SUCCEEDED" build.log
       - name: Boot simulator

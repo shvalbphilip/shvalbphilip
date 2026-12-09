@@ -507,3 +507,14 @@ final class InboxTests: StoreTestCase {
         XCTAssertNotEqual(imageTitle, genericTitle)
     }
 }
+
+/// Runs inside the app on the simulator: the shared container the share extension writes to must exist.
+final class AppGroupTests: XCTestCase {
+    func testSharedContainerIsAvailableToTheApp() throws {
+        let url = try XCTUnwrap(AppGroup.containerURL, "App Group container is nil: the entitlement is missing from this build")
+        let probe = url.appendingPathComponent("probe-\(UUID().uuidString)")
+        try Data("ok".utf8).write(to: probe, options: .atomic)
+        XCTAssertEqual(try Data(contentsOf: probe), Data("ok".utf8))
+        try FileManager.default.removeItem(at: probe)
+    }
+}

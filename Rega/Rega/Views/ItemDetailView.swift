@@ -241,6 +241,9 @@ struct ItemDetailContent: View {
             } else {
                 Button("ארכיון", systemImage: "archivebox") { archive() }
             }
+            if !item.combinedSourceText.trimmed.isEmpty {
+                ShareLink(item: item.combinedSourceText) { Label("שיתוף", systemImage: "square.and.arrow.up") }
+            }
             Divider()
             Button("מחיקה", systemImage: "trash", role: .destructive) { confirmDelete = true }
         } label: {
