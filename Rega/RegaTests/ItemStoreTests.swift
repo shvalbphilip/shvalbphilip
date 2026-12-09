@@ -977,7 +977,7 @@ final class ItemStoreTests: StoreTestCase {
         XCTAssertNil(reminders.scheduled[identifier])
 
         action.undo()
-        await waitUntil { reminders.scheduled[identifier] != nil }
+        await waitUntil { reminders.scheduled[identifier] != nil && item.reminderAt != nil }
 
         XCTAssertEqual(reminders.scheduled[identifier], date)
         XCTAssertEqual(item.reminderAt, date)
@@ -994,7 +994,7 @@ final class ItemStoreTests: StoreTestCase {
         let action = try store.archive(item)
 
         action.undo()
-        await waitUntil { reminders.scheduled[identifier] != nil }
+        await waitUntil { reminders.scheduled[identifier] != nil && item.reminderAt != nil }
 
         XCTAssertEqual(reminders.scheduled[identifier], date)
         XCTAssertEqual(item.reminderAt, date)
