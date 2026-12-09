@@ -40,19 +40,19 @@ struct NowView: View {
     // MARK: Time chooser
 
     private var timeChooser: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Theme.Space.s) {
-                Text("יש לי")
-                    .font(Theme.Fonts.label)
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                    .padding(.trailing, Theme.Space.xs)
-                chip("5 דק׳", minutes: 5, id: "now.time.5")
-                chip("10 דק׳", minutes: 10, id: "now.time.10")
-                chip("25 דק׳", minutes: 25, id: "now.time.25")
-                chip("בלי הגבלה", minutes: nil, id: "now.time.any")
-            }
-            .padding(.horizontal, Theme.Space.l)
+        // Wraps instead of scrolling sideways, so the selected option is always on screen.
+        ItemFlowLayout(spacing: Theme.Space.s) {
+            Text("יש לי")
+                .font(Theme.Fonts.label)
+                .foregroundStyle(Theme.Colors.textSecondary)
+                .padding(.trailing, Theme.Space.xs)
+                .frame(minHeight: 44)
+            chip("5 דק׳", minutes: 5, id: "now.time.5")
+            chip("10 דק׳", minutes: 10, id: "now.time.10")
+            chip("25 דק׳", minutes: 25, id: "now.time.25")
+            chip("בלי הגבלה", minutes: nil, id: "now.time.any")
         }
+        .padding(.horizontal, Theme.Space.l)
     }
 
     private func chip(_ title: LocalizedStringKey, minutes: Int?, id: String) -> some View {
@@ -102,7 +102,7 @@ struct NowView: View {
         if items.isEmpty {
             EmptyStateCard(symbol: "leaf", tint: Theme.Colors.sage,
                            title: "מה היית רוצה להמשיך?",
-                           message: "שמור כאן דבר אחד אמיתי שחשוב לך לחזור אליו — מחשבה, קישור, צילום או הקלטה. כשיהיה לך רגע פנוי, הוא יחכה כאן עם ההקשר.",
+                           message: "אפשר לשמור כאן דבר אחד שחשוב לך לחזור אליו — מחשבה, קישור, צילום או הקלטה. כשיהיה לך רגע פנוי, הוא יחכה כאן עם ההקשר.",
                            identifier: "now.empty") {
                 Button("לשמור משהו") { model.showCapture = true }
                     .buttonStyle(PrimaryButtonStyle())
@@ -120,7 +120,7 @@ struct NowView: View {
         } else {
             EmptyStateCard(symbol: "tray", tint: Theme.Colors.peach,
                            title: "אין כרגע צעד פתוח",
-                           message: "אפשר להגדיר צעד הבא לאחד הדברים שלך, והוא יופיע כאן.",
+                           message: "אפשר להגדיר צעד הבא לאחד הפריטים, והוא יופיע כאן.",
                            identifier: "now.empty") {
                 Button("לדברים שלי") { model.tab = .items }
                     .buttonStyle(PrimaryButtonStyle())
@@ -138,7 +138,7 @@ private func reasonText(_ reason: NowReason) -> LocalizedStringKey {
     case .dueToday: return "קבעת את זה להיום"
     case .dueSoon: return "המועד שקבעת מתקרב"
     case .backFromWaiting: return "הגיע המועד שקבעת לחזור לזה"
-    case .recent: return "נגעת בזה לאחרונה"
+    case .recent: return "עודכן לאחרונה"
     }
 }
 
@@ -160,12 +160,13 @@ private struct NowPrimaryCard: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.openURL) private var openURL
-    @State private var showContext = false
-    @State private var didAutoOpen = false
+    /// Open from the start: nothing moves under the thumb after the card appears.
+    @State private var showContext = true
 
-    private var marker: ProgressNote? { item.latestMarker }
+    private var decision: ProgressNote? { item.latestDecision }
+    private var stop: ProgressNote? { item.latestStop }
     private var source: SourceEntry? { item.sortedSources.first }
-    private var hasContext: Bool { marker != nil || source != nil }
+    private var hasContext: Bool { decision != nil || stop != nil || source != nil }
     private var isPinned: Bool { model.store.isPinnedToday(item) }
 
     private var linkURL: URL? {
@@ -188,25 +189,18 @@ private struct NowPrimaryCard: View {
                     .accessibilityAddTraits(.isHeader)
             }
             stepBlock
+            actions
             if hasContext {
+                // The toggle sits above what it reveals, and the actions above both, so they never move.
+                contextToggle
                 if showContext {
                     contextBlock.transition(contextTransition)
                 }
-                contextToggle
             }
-            actions
         }
         .regaCard(tint: Theme.Colors.sage, padding: Theme.Space.xl)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("now.primaryCard")
-        .task {
-            // Opens once, gently, shortly after the card appears. Nothing waits for it.
-            guard hasContext, !didAutoOpen else { return }
-            didAutoOpen = true
-            try? await Task.sleep(for: .milliseconds(350))
-            guard !Task.isCancelled else { return }
-            withAnimation(Theme.motion(reduce: reduceMotion)) { showContext = true }
-        }
     }
 
     private var reasonLine: some View {
@@ -235,7 +229,7 @@ private struct NowPrimaryCard: View {
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
             if let minutes = item.nextStepMinutes {
-                Text("כ־\(minutes) דק׳ (לפי מה שהגדרת)")
+                Text("כ־\(minutes) דק׳, כפי שהגדרת")
                     .font(Theme.Fonts.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
             } else if pick.durationUnknown {
@@ -251,19 +245,11 @@ private struct NowPrimaryCard: View {
 
     private var contextBlock: some View {
         VStack(alignment: .leading, spacing: Theme.Space.l) {
-            if let marker {
-                VStack(alignment: .leading, spacing: Theme.Space.xs) {
-                    SectionLabel(title: marker.kind == .decision ? "מה החלטתי" : "איפה עצרתי",
-                                 systemImage: "bookmark")
-                    Text(marker.text)
-                        .font(Theme.Fonts.body)
-                        .foregroundStyle(Theme.Colors.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.leading, Theme.Space.m)
-                .overlay(alignment: .leading) {
-                    Capsule(style: .continuous).fill(Theme.Colors.lilac).frame(width: 4)
-                }
+            if let decision {
+                markerBlock(title: "מה החלטתי", systemImage: "checkmark.seal", text: decision.text)
+            }
+            if let stop {
+                markerBlock(title: "איפה עצרתי", systemImage: "bookmark", text: stop.text)
             }
             if let source {
                 VStack(alignment: .leading, spacing: Theme.Space.s) {
@@ -275,7 +261,21 @@ private struct NowPrimaryCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var toggleTitle: LocalizedStringKey { showContext ? "הסתר הקשר" : "הצג הקשר" }
+    private func markerBlock(title: LocalizedStringKey, systemImage: String, text: String) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Space.xs) {
+            SectionLabel(title: title, systemImage: systemImage)
+            Text(text)
+                .font(Theme.Fonts.body)
+                .foregroundStyle(Theme.Colors.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.leading, Theme.Space.m)
+        .overlay(alignment: .leading) {
+            Capsule(style: .continuous).fill(Theme.Colors.lilac).frame(width: 4)
+        }
+    }
+
+    private var toggleTitle: LocalizedStringKey { showContext ? "להסתיר" : "להציג איפה עצרתי" }
 
     private var contextToggle: some View {
         Button {
@@ -295,10 +295,7 @@ private struct NowPrimaryCard: View {
             Button("להמשיך מכאן") { model.open(item.id) }
                 .buttonStyle(PrimaryButtonStyle())
                 .accessibilityIdentifier("now.primaryAction")
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Theme.Space.s) { secondaryActions }
-                VStack(alignment: .leading, spacing: Theme.Space.s) { secondaryActions }
-            }
+            ItemFlowLayout(spacing: Theme.Space.s) { secondaryActions }
         }
     }
 
@@ -311,22 +308,15 @@ private struct NowPrimaryCard: View {
             }
             .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
         }
-        Menu {
-            Button { togglePin() } label: {
-                Label(pinTitle, systemImage: isPinned ? "pin.slash" : "pin")
-            }
-            Button { completeStep() } label: {
-                Label("סיימתי את הצעד", systemImage: "checkmark.circle")
-            }
-        } label: {
-            Label("עוד", systemImage: "ellipsis")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.Colors.textPrimary)
-                .padding(.horizontal, Theme.Space.l)
-                .padding(.vertical, Theme.Space.m)
-                .frame(minHeight: Theme.minTap)
-                .background(Theme.Colors.surface, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
+        Button { completeStep() } label: {
+            Label("סיימתי את הצעד", systemImage: "checkmark.circle")
         }
+        .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
+        .accessibilityIdentifier("now.completeStep")
+        Button { togglePin() } label: {
+            Label(pinTitle, systemImage: isPinned ? "pin.slash" : "pin")
+        }
+        .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
     }
 
     private var pinTitle: LocalizedStringKey { isPinned ? "הסרת נעיצה" : "נעיצה להיום" }
@@ -339,7 +329,10 @@ private struct NowPrimaryCard: View {
     private func completeStep() {
         let id = item.id
         model.attempt {
-            let undo = try model.store.completeStep(item)
+            guard let undo = try model.store.completeStep(item) else { return }
+            // The item screen picks these up and asks "what now?", with the undo at hand.
+            model.pendingAfterStepID = id
+            model.pendingAfterStepUndo = undo
             model.say(undo)
             model.hapticSuccess()
             model.open(id)
@@ -353,6 +346,8 @@ private struct NowAlternativeRow: View {
     let item: Item
     let pick: NowPick
     let open: () -> Void
+    /// The badge grows with the text so the symbol never outgrows its circle.
+    @ScaledMetric(relativeTo: .footnote) private var badge: CGFloat = 32
 
     var body: some View {
         Button(action: open) {
@@ -360,7 +355,7 @@ private struct NowAlternativeRow: View {
                 Image(systemName: reasonSymbol(pick.reason))
                     .font(.footnote)
                     .foregroundStyle(Theme.Colors.textPrimary)
-                    .frame(width: 32, height: 32)
+                    .frame(width: badge, height: badge)
                     .background(Theme.Colors.lilac, in: Circle())
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Theme.Space.xs) {

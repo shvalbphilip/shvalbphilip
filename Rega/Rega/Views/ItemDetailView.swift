@@ -84,7 +84,8 @@ struct ItemDetailContent: View {
     /// Set just before a permanent delete so the screen stops reading the item.
     @State private var isGone = false
     @State private var foundDate: Date?
-    @State private var dateHintDismissed = false
+    /// Dismissed date hints ("<item id>|<date>"), kept across visits so "לא עכשיו" is not asked again.
+    @AppStorage("dismissedDateHints") private var dismissedDateHints = ""
     @State private var lastStepUndo: UndoableAction?
 
     var body: some View {
@@ -132,6 +133,12 @@ struct ItemDetailContent: View {
         }
         .environment(player)
         .onDisappear { player.stop() }
+        .task {
+            // After the push has settled, so the sheet is not presented mid-transition.
+            guard model.pendingAfterStepID == item.id else { return }
+            try? await Task.sleep(for: .milliseconds(450))
+            showPendingAfterStep()
+        }
         .task(id: sourceText) {
             foundDate = TextHintParser.parse(sourceText).dates.first
         }
@@ -162,18 +169,34 @@ struct ItemDetailContent: View {
     // MARK: Date found by rules
 
     private var dateSuggestion: Date? {
-        guard let foundDate, !dateHintDismissed, item.reminderAt == nil, item.status != .done,
+        guard let foundDate, !isDateHintDismissed(foundDate), item.reminderAt == nil, item.status != .done,
               !item.isArchived, foundDate > Date.now else { return nil }
         return foundDate
     }
 
+    private func dateHintKey(_ date: Date) -> String {
+        "\(item.id.uuidString)|\(Int(date.timeIntervalSince1970))"
+    }
+
+    private func isDateHintDismissed(_ date: Date) -> Bool {
+        dismissedDateHints.split(separator: ",").map(String.init).contains(dateHintKey(date))
+    }
+
+    private func dismissDateHint(_ date: Date) {
+        // A short rolling list is enough; old entries fall off.
+        var keys = dismissedDateHints.split(separator: ",").map(String.init)
+        keys.append(dateHintKey(date))
+        dismissedDateHints = keys.suffix(200).joined(separator: ",")
+    }
+
+    /// Only the day is shown: the text may not have named an hour, and none is made up here.
     private func dateHint(_ date: Date) -> some View {
-        let formatted = date.formatted(date: .abbreviated, time: .shortened)
-        return CaptureHintChip(text: Text("נמצא תאריך בטקסט: \(formatted) — לקבוע תזכורת?"),
+        let formatted = date.formatted(date: .abbreviated, time: .omitted)
+        return CaptureHintChip(text: Text("הצעה: בטקסט מופיע התאריך \(formatted). לקבוע תזכורת?"),
                                acceptTitle: "לבחור זמן לתזכורת") {
             sheet = .reminder(date)
         } onDismiss: {
-            dateHintDismissed = true
+            dismissDateHint(date)
         }
     }
 
@@ -204,7 +227,7 @@ struct ItemDetailContent: View {
                     model.attempt { try model.store.reopen(item) }
                 }
             } else {
-                Button("סיום הפריט", systemImage: "checkmark.circle") { finish() }
+                Button("לסיים את הפריט", systemImage: "checkmark.circle") { finish() }
             }
             if item.isArchived {
                 Button("הוצאה מהארכיון", systemImage: "tray.and.arrow.up") {
@@ -223,6 +246,15 @@ struct ItemDetailContent: View {
 
     // MARK: Actions
 
+    /// A step completed from "עכשיו" lands here: offer the same "what now?" as completing it on this screen.
+    private func showPendingAfterStep() {
+        guard model.pendingAfterStepID == item.id else { return }
+        lastStepUndo = model.pendingAfterStepUndo
+        model.pendingAfterStepID = nil
+        model.pendingAfterStepUndo = nil
+        sheet = .afterStep
+    }
+
     private func completeStep() {
         do {
             let undo = try model.store.completeStep(item)
@@ -232,7 +264,7 @@ struct ItemDetailContent: View {
             model.say(undo)
             sheet = .afterStep
         } catch {
-            model.say(String(localized: "לא הצלחנו לשמור את השינוי. נסה שוב."), isError: true)
+            model.say(String(localized: "לא הצלחנו לשמור את השינוי. אפשר לנסות שוב."), isError: true)
         }
     }
 
@@ -243,7 +275,7 @@ struct ItemDetailContent: View {
             model.say(undo)
             dismiss()
         } catch {
-            model.say(String(localized: "לא הצלחנו לשמור את השינוי. נסה שוב."), isError: true)
+            model.say(String(localized: "לא הצלחנו לשמור את השינוי. אפשר לנסות שוב."), isError: true)
         }
     }
 
@@ -253,7 +285,7 @@ struct ItemDetailContent: View {
             model.say(undo)
             dismiss()
         } catch {
-            model.say(String(localized: "לא הצלחנו לשמור את השינוי. נסה שוב."), isError: true)
+            model.say(String(localized: "לא הצלחנו לשמור את השינוי. אפשר לנסות שוב."), isError: true)
         }
     }
 
@@ -266,7 +298,7 @@ struct ItemDetailContent: View {
             dismiss()
         } catch {
             isGone = false
-            model.say(String(localized: "לא הצלחנו למחוק. נסה שוב."), isError: true)
+            model.say(String(localized: "לא הצלחנו למחוק. אפשר לנסות שוב."), isError: true)
         }
     }
 }

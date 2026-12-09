@@ -12,6 +12,7 @@ struct InboxImporter {
     /// Returns how many new items were created.
     @discardableResult
     func importAll() -> Int {
+        inbox.removeStaleStaging()
         var created = 0
         for payload in inbox.pending() {
             if store.item(captureID: payload.id) != nil {
@@ -19,9 +20,9 @@ struct InboxImporter {
                 continue
             }
             do {
-                try importOne(payload)
+                let didCreate = try importOne(payload)
                 inbox.remove(payload.id)
-                created += 1
+                if didCreate { created += 1 }
             } catch {
                 // Leave the capture in place; it is retried on the next launch or foreground.
                 continue
@@ -30,7 +31,8 @@ struct InboxImporter {
         return created
     }
 
-    private func importOne(_ payload: CapturePayload) throws {
+    /// Returns false when the capture held nothing that could become an item (it is then dropped).
+    private func importOne(_ payload: CapturePayload) throws -> Bool {
         var sources: [NewSource] = []
         let text = payload.text.trimmed
         let link = payload.urlString.flatMap(URL.init(string:))
@@ -42,17 +44,21 @@ struct InboxImporter {
         for (index, attachment) in payload.attachments.enumerated() {
             let fileURL = inbox.fileURL(attachment.fileName, in: payload.id)
             // A missing file must not block the rest of the capture forever.
-            guard let data = try? Data(contentsOf: fileURL) else { continue }
+            guard FileManager.default.fileExists(atPath: fileURL.path) else { continue }
+            // A file that is there but cannot be read right now: keep the whole capture and try again later,
+            // instead of creating the item without it and deleting the only copy.
+            let data = try Data(contentsOf: fileURL)
             let ext = fileURL.pathExtension.isEmpty ? "jpg" : fileURL.pathExtension
             sources.append(.image(data, fileExtension: ext, caption: index == 0 && link == nil ? text : ""))
         }
         if sources.isEmpty, !text.isEmpty { sources.append(.text(text)) }
         guard !sources.isEmpty else {
             // Nothing readable is left (text-less capture whose files are gone): drop it instead of retrying forever.
-            return
+            return false
         }
         try store.create(title: Self.title(for: payload), sources: sources, nextStep: payload.nextStep,
                          captureID: payload.id, createdAt: payload.createdAt)
+        return true
     }
 
     /// A plain title from what was shared. No guessing: first line of the text, else the link's host, else a generic label.

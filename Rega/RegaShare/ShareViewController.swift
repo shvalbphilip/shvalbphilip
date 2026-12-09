@@ -6,17 +6,24 @@ import UIKit
 /// into the shared App Group container, which the app imports the next time it opens.
 final class ShareViewController: UIViewController {
     private var model: ShareViewModel?
+    /// True once the host was told the request is over (saved or cancelled). It must be told exactly once.
+    private var didFinish = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(Theme.Colors.bg)
+        // No swipe-to-dismiss: only "שמירה" or "ביטול" close the sheet, so a typed note is not lost by accident
+        // and the host always gets an answer.
+        isModalInPresentation = true
 
         let model = ShareViewModel(
             onDone: { [weak self] in
-                self?.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
+                guard let self, !self.didFinish else { return }
+                self.didFinish = true
+                self.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
             },
             onCancel: { [weak self] in
-                self?.extensionContext?.cancelRequest(withError: CocoaError(.userCancelled))
+                self?.cancelRequestIfNeeded()
             }
         )
         self.model = model
@@ -36,5 +43,17 @@ final class ShareViewController: UIViewController {
 
         let items = (extensionContext?.inputItems ?? []).compactMap { $0 as? NSExtensionItem }
         Task { await model.load(from: items) }
+    }
+
+    /// Safety net: if the sheet goes away by any other route, the request is still ended.
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        cancelRequestIfNeeded()
+    }
+
+    private func cancelRequestIfNeeded() {
+        guard !didFinish else { return }
+        didFinish = true
+        extensionContext?.cancelRequest(withError: CocoaError(.userCancelled))
     }
 }

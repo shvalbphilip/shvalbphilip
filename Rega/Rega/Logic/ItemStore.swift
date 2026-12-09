@@ -80,9 +80,10 @@ final class ItemStore {
         let item = Item(title: title.trimmed, isReference: isReference, captureID: captureID, now: stamp)
         context.insert(item)
         var writtenFiles: [String] = []
+        var adopted: [AdoptedFile] = []
         do {
             for source in sources {
-                let entry = try makeEntry(source, stamp: stamp)
+                let entry = try makeEntry(source, stamp: stamp, adopted: &adopted)
                 if let name = entry.fileName { writtenFiles.append(name) }
                 entry.item = item
                 context.insert(entry)
@@ -100,33 +101,63 @@ final class ItemStore {
             return item
         } catch {
             context.rollback()
-            writtenFiles.forEach(MediaStore.delete)
+            discardFiles(writtenFiles, adopted: adopted)
             throw error
         }
     }
 
+    /// Adds material to an existing item. If the save fails nothing stays behind: the new row is rolled back,
+    /// a written image is removed and a recording is put back where it came from, so a retry cannot duplicate.
     @discardableResult
     func addSource(_ source: NewSource, to item: Item) throws -> SourceEntry {
-        let entry = try makeEntry(source, stamp: now())
+        var adopted: [AdoptedFile] = []
+        let entry = try makeEntry(source, stamp: now(), adopted: &adopted)
+        // Read now: after a rollback the unsaved row must not be touched any more.
+        let writtenFiles: [String] = entry.fileName.map { [$0] } ?? []
         entry.item = item
         context.insert(entry)
         do {
             try touchAndSave(item)
         } catch {
-            if let name = entry.fileName { MediaStore.delete(name) }
+            discardFiles(writtenFiles, adopted: adopted)
             throw error
         }
         return entry
     }
 
+    /// The media file is removed only after the deletion is durable.
     func deleteSource(_ entry: SourceEntry) throws {
         let item = entry.item
-        if let name = entry.fileName { MediaStore.delete(name) }
+        let fileName = entry.fileName
         context.delete(entry)
-        if let item { try touchAndSave(item) } else { try context.save() }
+        if let item { try touchAndSave(item) } else { try saveOrRollback() }
+        if let fileName { MediaStore.delete(fileName) }
     }
 
-    private func makeEntry(_ source: NewSource, stamp: Date) throws -> SourceEntry {
+    /// A recording that was moved into the media folder, and where it came from.
+    private struct AdoptedFile {
+        let fileName: String
+        let source: URL
+    }
+
+    /// Cleans up after a failed save: recordings go back to their original place (the user's only copy),
+    /// files this store wrote itself are removed.
+    private func discardFiles(_ writtenFiles: [String], adopted: [AdoptedFile]) {
+        var restored: Set<String> = []
+        for file in adopted {
+            let stored = MediaStore.url(for: file.fileName)
+            if (try? FileManager.default.moveItem(at: stored, to: file.source)) != nil {
+                restored.insert(file.fileName)
+            }
+        }
+        for name in writtenFiles where !restored.contains(name) {
+            // A recording that could not be moved back is kept on disk rather than destroyed.
+            if adopted.contains(where: { $0.fileName == name }) { continue }
+            MediaStore.delete(name)
+        }
+    }
+
+    private func makeEntry(_ source: NewSource, stamp: Date, adopted: inout [AdoptedFile]) throws -> SourceEntry {
         switch source {
         case .text(let text):
             return SourceEntry(kind: .text, text: text, now: stamp)
@@ -138,6 +169,7 @@ final class ItemStore {
         case .audio(let fileURL, let duration, let caption):
             let ext = fileURL.pathExtension.isEmpty ? "m4a" : fileURL.pathExtension
             let name = try MediaStore.adopt(fileAt: fileURL, fileName: "\(UUID().uuidString).\(ext)")
+            adopted.append(AdoptedFile(fileName: name, source: fileURL))
             let entry = SourceEntry(kind: .audio, text: caption, fileName: name, now: stamp)
             entry.durationSeconds = duration
             return entry
@@ -177,7 +209,7 @@ final class ItemStore {
     func deleteNote(_ note: ProgressNote) throws {
         let item = note.item
         context.delete(note)
-        if let item { try touchAndSave(item) } else { try context.save() }
+        if let item { try touchAndSave(item) } else { try saveOrRollback() }
     }
 
     func setDueDate(_ item: Item, _ date: Date?) throws {
@@ -210,12 +242,15 @@ final class ItemStore {
         item.nextStep = ""
         item.nextStepMinutes = nil
         try touchAndSave(item)
+        let itemID = item.id
+        let noteID = note.id
         return UndoableAction(message: String(localized: "הצעד סומן כבוצע")) { [weak self] in
-            guard let self else { return }
-            self.context.delete(note)
-            item.nextStep = step
-            item.nextStepMinutes = minutes
-            try? self.touchAndSave(item)
+            // The item may have been deleted, or given a new step, while the toast was still showing.
+            guard let self, let live = self.item(id: itemID), !live.hasNextStep else { return }
+            if let done = self.note(id: noteID) { self.context.delete(done) }
+            live.nextStep = step
+            live.nextStepMinutes = minutes
+            try? self.touchAndSave(live)
         }
     }
 
@@ -223,6 +258,7 @@ final class ItemStore {
     @discardableResult
     func finish(_ item: Item) throws -> UndoableAction {
         let before = Snapshot(item)
+        let itemID = item.id
         item.status = .done
         item.completedAt = now()
         item.waitingUntil = nil
@@ -230,7 +266,7 @@ final class ItemStore {
         dropReminder(item)
         try touchAndSave(item)
         return UndoableAction(message: String(localized: "הפריט הושלם")) { [weak self] in
-            self?.restore(before, to: item)
+            self?.restore(before, toItemWithID: itemID)
         }
     }
 
@@ -244,12 +280,13 @@ final class ItemStore {
     @discardableResult
     func archive(_ item: Item) throws -> UndoableAction {
         let before = Snapshot(item)
+        let itemID = item.id
         item.isArchived = true
         item.pinnedDay = nil
         dropReminder(item)
         try touchAndSave(item)
         return UndoableAction(message: String(localized: "הועבר לארכיון")) { [weak self] in
-            self?.restore(before, to: item)
+            self?.restore(before, toItemWithID: itemID)
         }
     }
 
@@ -292,29 +329,58 @@ final class ItemStore {
 
     /// Schedules (or moves) the item's single reminder. Asks for permission the first time, in context.
     func setReminder(_ item: Item, at date: Date) async -> ReminderOutcome {
+        // Read before the first suspension: the item can be deleted while the system prompt is up.
+        let itemID = item.id
+        let identifier = item.reminderIdentifier
         var state = await reminders.authorizationState()
         if state == .notDetermined {
             state = await reminders.requestAuthorization() ? .authorized : .denied
         }
         guard state == .authorized else { return .denied }
+        guard self.item(id: itemID) != nil else { return .failed }
         do {
             // Same identifier replaces the pending request, so moving a reminder never leaves a stale one.
-            try await reminders.schedule(id: item.reminderIdentifier, title: item.title,
-                                         body: item.hasNextStep ? item.nextStep : "", at: date, itemID: item.id)
-            let previous = item.reminderAt
+            try await reminders.schedule(id: identifier, title: item.title,
+                                         body: item.hasNextStep ? item.nextStep : "", at: date, itemID: itemID)
+            guard self.item(id: itemID) != nil else {
+                reminders.cancel(id: identifier)
+                return .failed
+            }
             item.reminderAt = date
             do {
                 try touchAndSave(item)
             } catch {
+                // The failed save was rolled back, so the stored date is the old one again.
                 // Keep the notification and the stored date in agreement.
-                item.reminderAt = previous
-                reminders.cancel(id: item.reminderIdentifier)
+                reminders.cancel(id: identifier)
                 return .failed
             }
             return .scheduled
         } catch {
             return .failed
         }
+    }
+
+    /// Forgets reminders whose time has passed (the notification already fired), so no screen shows a stale bell.
+    /// Does not count as an edit: `updatedAt` stays as it was. Returns how many were cleared.
+    @discardableResult
+    func sweepFiredReminders() -> Int {
+        let descriptor = FetchDescriptor<Item>(predicate: #Predicate { $0.reminderAt != nil })
+        guard let candidates = try? context.fetch(descriptor) else { return 0 }
+        let moment = now()
+        var cleared = 0
+        for item in candidates {
+            guard let at = item.reminderAt, at <= moment else { continue }
+            item.reminderAt = nil
+            cleared += 1
+        }
+        guard cleared > 0 else { return 0 }
+        do {
+            try saveOrRollback()
+        } catch {
+            return 0
+        }
+        return cleared
     }
 
     func clearReminder(_ item: Item) throws {
@@ -348,6 +414,12 @@ final class ItemStore {
         return try? context.fetch(descriptor).first
     }
 
+    private func note(id: UUID) -> ProgressNote? {
+        var descriptor = FetchDescriptor<ProgressNote>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first
+    }
+
     func deleteDemoItems() throws {
         let demos = try context.fetch(FetchDescriptor<Item>(predicate: #Predicate { $0.isDemo }))
         for item in demos { try delete(item) }
@@ -355,9 +427,20 @@ final class ItemStore {
 
     // MARK: Private
 
+    /// A failed save is rolled back, so what the screen shows and what is stored never drift apart
+    /// (and autosave cannot quietly commit a change the user was told had failed).
     private func touchAndSave(_ item: Item) throws {
         item.updatedAt = now()
-        try context.save()
+        try saveOrRollback()
+    }
+
+    private func saveOrRollback() throws {
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
     }
 
     private struct Snapshot {
@@ -378,7 +461,9 @@ final class ItemStore {
         }
     }
 
-    private func restore(_ snapshot: Snapshot, to item: Item) {
+    private func restore(_ snapshot: Snapshot, toItemWithID itemID: UUID) {
+        // Undo can be tapped after the item was deleted elsewhere; then there is nothing to restore.
+        guard let item = self.item(id: itemID) else { return }
         item.statusRaw = snapshot.statusRaw
         item.isArchived = snapshot.isArchived
         item.completedAt = snapshot.completedAt

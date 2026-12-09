@@ -31,7 +31,10 @@ struct RegaApp: App {
                         .modelContainer(model.container)
                         .onAppear { connectNotifications(model) }
                         .onChange(of: scenePhase) { _, phase in
-                            if phase == .active { model.importSharedCaptures() }
+                            if phase == .active {
+                                model.store.sweepFiredReminders()
+                                model.importSharedCaptures()
+                            }
                         }
                 } else {
                     StorageFailureView()
@@ -45,6 +48,7 @@ struct RegaApp: App {
     private func connectNotifications(_ model: AppModel) {
         NotificationRouter.shared.onOpenItem = { id in model.openFromOutside(id) }
         if let pending = NotificationRouter.shared.consumePending() { model.openFromOutside(pending) }
+        model.store.sweepFiredReminders()
         model.importSharedCaptures()
     }
 
@@ -71,7 +75,7 @@ private struct StorageFailureView: View {
             Text("לא הצלחנו לפתוח את הנתונים השמורים")
                 .font(Theme.Fonts.hero)
                 .foregroundStyle(Theme.Colors.textPrimary)
-            Text("הנתונים שלך לא נמחקו. סגור את האפליקציה ופתח אותה שוב; אם זה חוזר, ודא שיש מקום פנוי במכשיר.")
+            Text("הנתונים שלך לא נמחקו. כדאי לסגור את האפליקציה ולפתוח שוב; אם זה חוזר, לבדוק שיש מקום פנוי במכשיר.")
                 .font(Theme.Fonts.body)
                 .foregroundStyle(Theme.Colors.textSecondary)
         }

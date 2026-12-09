@@ -45,11 +45,6 @@ struct ReminderSheet: View {
                 .datePickerStyle(.graphical)
                 .tint(Theme.Colors.action)
 
-            if pastDate {
-                Text("הזמן שנבחר כבר עבר. בחר זמן עתידי.")
-                    .font(Theme.Fonts.caption)
-                    .foregroundStyle(Theme.Colors.danger)
-            }
             if outcome == .denied {
                 VStack(alignment: .leading, spacing: Theme.Space.s) {
                     Text("ההתראות של רגע כבויות במכשיר, אז אי אפשר לקבוע תזכורת כרגע. הפריט עצמו שמור.")
@@ -64,12 +59,17 @@ struct ReminderSheet: View {
                 }
                 .regaCard(tint: Theme.Colors.peach)
             }
+        } bottomBar: {
+            if pastDate {
+                Text("הזמן הזה כבר עבר. אפשר לבחור זמן מאוחר יותר.")
+                    .font(Theme.Fonts.caption)
+                    .foregroundStyle(Theme.Colors.danger)
+            }
             if outcome == .failed {
                 Text("לא הצלחנו לקבוע את התזכורת. הפריט שמור — אפשר לנסות שוב.")
                     .font(Theme.Fonts.caption)
                     .foregroundStyle(Theme.Colors.danger)
             }
-
             Button(existing == nil ? "קביעת תזכורת" : "עדכון התזכורת") { schedule() }
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(isWorking)
@@ -136,7 +136,8 @@ struct WaitingSheet: View {
             DatePicker("תאריך חזרה", selection: $date, in: earliest..., displayedComponents: [.date])
                 .datePickerStyle(.graphical)
                 .tint(Theme.Colors.action)
-            ItemInlineError(isVisible: failed, message: "לא הצלחנו לשמור את השינוי. נסה שוב.")
+        } bottomBar: {
+            ItemInlineError(isVisible: failed, message: "לא הצלחנו לשמור את השינוי. אפשר לנסות שוב.")
             Button("להמתין עד התאריך הזה") { save(until: Calendar.current.startOfDay(for: date)) }
                 .buttonStyle(PrimaryButtonStyle())
                 .accessibilityIdentifier("waiting.save")
@@ -173,19 +174,20 @@ struct DueDateSheet: View {
 
     var body: some View {
         ItemSheetScaffold(title: "מועד", closeTitle: "ביטול") {
-            Text("מועד שאתה קובע בעצמך. הוא משפיע על מה שמוצע ב״עכשיו״.")
+            Text("מועד שבחרת בעצמך. הוא משפיע על מה שמוצע ב״עכשיו״.")
                 .font(Theme.Fonts.body)
                 .foregroundStyle(Theme.Colors.textSecondary)
             DatePicker("מועד", selection: $date, displayedComponents: [.date])
                 .datePickerStyle(.graphical)
                 .tint(Theme.Colors.action)
-            ItemInlineError(isVisible: failed, message: "לא הצלחנו לשמור את השינוי. נסה שוב.")
-            Button(item.dueDate == nil ? "קביעת המועד" : "עדכון המועד") { save(date) }
-                .buttonStyle(PrimaryButtonStyle())
             if item.dueDate != nil {
                 Button("הסרת המועד") { save(nil) }
                     .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface, foreground: Theme.Colors.danger))
             }
+        } bottomBar: {
+            ItemInlineError(isVisible: failed, message: "לא הצלחנו לשמור את השינוי. אפשר לנסות שוב.")
+            Button(item.dueDate == nil ? "קביעת המועד" : "עדכון המועד") { save(date) }
+                .buttonStyle(PrimaryButtonStyle())
         }
     }
 

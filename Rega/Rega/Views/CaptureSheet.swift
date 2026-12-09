@@ -76,18 +76,17 @@ struct CaptureSheet: View {
         }
         .interactiveDismissDisabled(draft.hasContent)
         .onAppear { focus = .text }
-        .onDisappear { if !didSave { draft.discard() } }
+        .onChange(of: draft.hasContent) { _, hasContent in model.hasOpenDraft = hasContent }
+        .onDisappear {
+            if !didSave { draft.discard() }
+            model.hasOpenDraft = false
+            model.routePendingOpen()
+        }
         .task(id: draft.text) {
             // Plain rules, checked a moment after typing stops.
             try? await Task.sleep(for: .milliseconds(350))
             if Task.isCancelled { return }
             hints = TextHintParser.parse(draft.text)
-        }
-        .onChange(of: isReference) { _, reference in
-            guard reference else { return }
-            nextStep = ""
-            minutes = nil
-            showStep = false
         }
     }
 
@@ -110,15 +109,18 @@ struct CaptureSheet: View {
                 decisionHintDismissed = true
             }
         }
-        if let decision = acceptedDecision {
+        if acceptedDecision != nil {
             HStack(alignment: .top, spacing: Theme.Space.s) {
                 VStack(alignment: .leading, spacing: Theme.Space.xs) {
                     SectionLabel(title: "יישמר כהחלטה", systemImage: "checkmark.seal")
-                    Text(decision)
+                    // Editable, like every accepted suggestion.
+                    TextField("ההחלטה", text: decisionBinding, axis: .vertical)
+                        .lineLimit(1...4)
                         .font(Theme.Fonts.body)
-                        .foregroundStyle(Theme.Colors.textPrimary)
+                        .regaField()
+                        .accessibilityIdentifier("capture.decision")
                 }
-                Spacer(minLength: Theme.Space.s)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 Button {
                     acceptedDecision = nil
                     decisionHintDismissed = true
@@ -134,6 +136,17 @@ struct CaptureSheet: View {
         }
     }
 
+    private var decisionBinding: Binding<String> {
+        Binding(get: { acceptedDecision ?? "" }, set: { acceptedDecision = $0 })
+    }
+
+    /// A typed step stays visible in the row's title even when the field is folded away.
+    private var stepToggleTitle: Text {
+        let step = nextStep.trimmed
+        if !showStep, !step.isEmpty { return Text("הצעד הבא: \(step)") }
+        return Text("להוסיף צעד הבא (לא חובה)")
+    }
+
     @ViewBuilder
     private var stepSection: some View {
         if !isReference {
@@ -146,7 +159,7 @@ struct CaptureSheet: View {
                         Image(systemName: showStep ? "chevron.down" : "plus.circle")
                             .foregroundStyle(Theme.Colors.action)
                             .accessibilityHidden(true)
-                        Text("להוסיף צעד הבא (לא חובה)")
+                        stepToggleTitle
                             .font(Theme.Fonts.label)
                             .foregroundStyle(Theme.Colors.textPrimary)
                             .multilineTextAlignment(.leading)
@@ -194,9 +207,16 @@ struct CaptureSheet: View {
         @Bindable var bound = draft
         return VStack(alignment: .leading, spacing: Theme.Space.s) {
             if saveFailed {
-                Text("לא הצלחנו לשמור. הטקסט שלך עדיין כאן — נסה שוב.")
+                Text("לא הצלחנו לשמור. הטקסט שלך עדיין כאן — אפשר לנסות שוב.")
                     .font(Theme.Fonts.caption)
                     .foregroundStyle(Theme.Colors.danger)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            if !draft.hasContent, !nextStep.trimmed.isEmpty {
+                // Says why saving is off, instead of a silent grey button.
+                Text("כדי לשמור צריך טקסט, תמונה או הקלטה.")
+                    .font(Theme.Fonts.caption)
+                    .foregroundStyle(Theme.Colors.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             RecordingControl(recorder: draft.recorder, player: draft.player, clip: $bound.clip)
@@ -284,15 +304,19 @@ struct CaptureHintChip: View {
                 .font(Theme.Fonts.body)
                 .foregroundStyle(Theme.Colors.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            HStack(spacing: Theme.Space.s) {
-                Button(acceptTitle, action: onAccept)
-                    .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
-                Button("לא עכשיו", action: onDismiss)
-                    .font(Theme.Fonts.label)
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                    .frame(minWidth: 44, minHeight: 44)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Theme.Space.s) { buttons }
+                VStack(alignment: .leading, spacing: Theme.Space.s) { buttons }
             }
         }
         .regaCard(tint: Theme.Colors.peach, padding: Theme.Space.m)
+    }
+
+    @ViewBuilder
+    private var buttons: some View {
+        Button(acceptTitle, action: onAccept)
+            .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
+        Button("לא עכשיו", action: onDismiss)
+            .buttonStyle(TextButtonStyle(foreground: Theme.Colors.textSecondary))
     }
 }

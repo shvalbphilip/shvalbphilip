@@ -113,19 +113,19 @@ struct ItemsListView: View {
                     Button { toggleDone(item) } label: {
                         Label(doneTitle(item), systemImage: doneSymbol(item))
                     }
-                    .tint(Theme.Colors.action)
+                    .tint(Theme.Colors.swipeAction)
                 }
                 Button { toggleArchive(item) } label: {
                     Label(archiveTitle(item), systemImage: archiveSymbol(item))
                 }
-                .tint(Theme.Colors.textSecondary)
+                .tint(Theme.Colors.swipeNeutral)
             }
             .swipeActions(edge: .leading, allowsFullSwipe: false) {
                 if canPin(item) {
                     Button { togglePin(item) } label: {
                         Label(pinTitle(item), systemImage: pinSymbol(item))
                     }
-                    .tint(Theme.Colors.action)
+                    .tint(Theme.Colors.swipeAction)
                 }
             }
             .contextMenu { actions(for: item) }
@@ -166,7 +166,7 @@ struct ItemsListView: View {
     }
 
     private func doneTitle(_ item: Item) -> LocalizedStringKey {
-        item.status == .done ? "פתיחה מחדש" : "סיום"
+        item.status == .done ? "פתיחה מחדש" : "לסיים את הפריט"
     }
 
     private func doneSymbol(_ item: Item) -> String {
@@ -239,16 +239,16 @@ struct ItemsListView: View {
     // MARK: Filters
 
     private var filterChips: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Theme.Space.s) {
-                ForEach(ItemFilter.allCases) { option in
-                    ChipButton(title: option.title, isSelected: filter == option) { filter = option }
-                        .accessibilityIdentifier("items.filter.\(option.rawValue)")
-                }
+        // Wraps instead of scrolling sideways, so every filter (and the selected one) is always visible.
+        ItemFlowLayout(spacing: Theme.Space.s) {
+            ForEach(ItemFilter.allCases) { option in
+                ChipButton(title: option.title, isSelected: filter == option) { filter = option }
+                    .accessibilityIdentifier("items.filter.\(option.rawValue)")
             }
-            .padding(.horizontal, Theme.Space.l)
-            .padding(.vertical, Theme.Space.s)
         }
+        .padding(.horizontal, Theme.Space.l)
+        .padding(.vertical, Theme.Space.s)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: Empty states

@@ -2,6 +2,23 @@ import AVFoundation
 import Foundation
 import Observation
 
+/// Recording and playback share one audio session. This keeps them from pulling it away from each other:
+/// playback stops before a recording starts, and a player never reconfigures or releases the session
+/// while a recording is running.
+@MainActor
+enum AudioSessionActivity {
+    private(set) static var isRecording = false
+    private static let players = NSHashTable<AudioPlayer>.weakObjects()
+
+    static func register(_ player: AudioPlayer) { players.add(player) }
+
+    static func recordingWillStart() {
+        for player in players.allObjects { player.stop() }
+    }
+
+    static func setRecording(_ recording: Bool) { isRecording = recording }
+}
+
 /// Records one voice note to a temporary .m4a file. The caller moves the file into the media store.
 /// Microphone permission is requested only inside `start()` (first use, in context).
 @MainActor @Observable
@@ -33,6 +50,8 @@ final class AudioRecorder {
 
         // A leftover file from a failed/interrupted attempt that was never collected.
         discardFile()
+        // A recording that is playing elsewhere would otherwise take the session down when it ends.
+        AudioSessionActivity.recordingWillStart()
 
         let granted = await AVAudioApplication.requestRecordPermission()
         guard granted else {
@@ -68,6 +87,7 @@ final class AudioRecorder {
             finishedDuration = 0
             elapsed = 0
             state = .recording
+            AudioSessionActivity.setRecording(true)
             startTimer()
             observeInterruptions()
         } catch {
@@ -122,6 +142,7 @@ final class AudioRecorder {
         recorder.stop()
         self.recorder = nil
         delegateProxy = nil
+        AudioSessionActivity.setRecording(false)
         deactivateSession()
     }
 
@@ -211,10 +232,14 @@ final class AudioPlayer {
     @ObservationIgnored private var delegateProxy: PlayerDelegateProxy?
     @ObservationIgnored private var timer: Timer?
 
-    init() {}
+    init() {
+        AudioSessionActivity.register(self)
+    }
 
     /// Play/pause this file; switching file stops the previous one.
+    /// Does nothing while a recording is running: changing the session's category would break the recording.
     func toggle(_ url: URL) {
+        guard !AudioSessionActivity.isRecording else { return }
         if let player, playingURL == url {
             if player.isPlaying {
                 player.pause()
@@ -240,7 +265,9 @@ final class AudioPlayer {
             }
             newPlayer.delegate = proxy
             guard newPlayer.prepareToPlay(), newPlayer.play() else {
-                try? session.setActive(false, options: [.notifyOthersOnDeactivation])
+                if !AudioSessionActivity.isRecording {
+                    try? session.setActive(false, options: [.notifyOthersOnDeactivation])
+                }
                 return
             }
             player = newPlayer
@@ -264,7 +291,7 @@ final class AudioPlayer {
         isPlaying = false
         progress = 0
         playingURL = nil
-        if hadPlayer {
+        if hadPlayer, !AudioSessionActivity.isRecording {
             try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
         }
     }

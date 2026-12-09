@@ -69,7 +69,7 @@ struct CaptureInbox {
             || payload.urlString != nil || !payload.attachments.isEmpty
         guard hasContent else { throw CaptureInboxError.nothingToSave }
         try fm.createDirectory(at: root, withIntermediateDirectories: true)
-        let staging = root.appendingPathComponent(".staging-\(payload.id)", isDirectory: true)
+        let staging = root.appendingPathComponent(Self.stagingPrefix + payload.id, isDirectory: true)
         let final = folder(for: payload.id)
         try? fm.removeItem(at: staging)
         try fm.createDirectory(at: staging, withIntermediateDirectories: true)
@@ -101,6 +101,24 @@ struct CaptureInbox {
                 return try? decoder.decode(CapturePayload.self, from: data)
             }
             .sorted { $0.createdAt < $1.createdAt }
+    }
+
+    static let stagingPrefix = ".staging-"
+
+    /// Removes staging folders left behind by a write that never finished (the extension was killed).
+    /// Only folders older than `age` go, so a write in progress is never touched. Returns how many were removed.
+    @discardableResult
+    func removeStaleStaging(olderThan age: TimeInterval = 600, now: Date = Date()) -> Int {
+        guard let names = try? fm.contentsOfDirectory(atPath: root.path) else { return 0 }
+        var removed = 0
+        for name in names where name.hasPrefix(Self.stagingPrefix) {
+            let url = root.appendingPathComponent(name, isDirectory: true)
+            guard let attributes = try? fm.attributesOfItem(atPath: url.path),
+                  let modified = attributes[.modificationDate] as? Date,
+                  now.timeIntervalSince(modified) > age else { continue }
+            if (try? fm.removeItem(at: url)) != nil { removed += 1 }
+        }
+        return removed
     }
 
     func folder(for id: String) -> URL { root.appendingPathComponent(id, isDirectory: true) }

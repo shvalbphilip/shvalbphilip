@@ -37,7 +37,12 @@ final class LocalReminderScheduler: ReminderScheduling {
         content.body = body
         content.sound = .default
         content.userInfo = [Self.itemIDKey: itemID.uuidString]
-        let parts = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        // Calendar and time zone travel with the components, so the reminder fires at the chosen moment
+        // even if the device's calendar or time zone changes before then.
+        let calendar = Calendar.current
+        var parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        parts.calendar = calendar
+        parts.timeZone = calendar.timeZone
         let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
         try await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
@@ -49,6 +54,8 @@ final class LocalReminderScheduler: ReminderScheduling {
 }
 
 /// Routes a tapped notification to its item and lets reminders show while the app is open.
+/// Main-actor isolated: the system's completion handlers must be called on the main thread.
+@MainActor
 final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
     static let shared = NotificationRouter()
     /// Set by the app at launch; called on the main actor with the item to open.
@@ -72,8 +79,6 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
                                 didReceive response: UNNotificationResponse) async {
         guard let raw = response.notification.request.content.userInfo[LocalReminderScheduler.itemIDKey] as? String,
               let id = UUID(uuidString: raw) else { return }
-        await MainActor.run {
-            if let onOpenItem { onOpenItem(id) } else { pendingItemID = id }
-        }
+        if let onOpenItem { onOpenItem(id) } else { pendingItemID = id }
     }
 }

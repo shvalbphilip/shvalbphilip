@@ -71,12 +71,9 @@ struct ItemHeaderSection: View {
                             commit()
                         }
                     }
-                HStack(spacing: Theme.Space.s) {
-                    Button("שמירת הכותרת") { commit() }
-                        .buttonStyle(QuietButtonStyle())
-                        .disabled(draft.trimmed.isEmpty)
-                    Button("ביטול") { isEditing = false }
-                        .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Theme.Space.s) { editButtons }
+                    VStack(alignment: .leading, spacing: Theme.Space.s) { editButtons }
                 }
             } else {
                 HStack(alignment: .top, spacing: Theme.Space.s) {
@@ -115,14 +112,30 @@ struct ItemHeaderSection: View {
         }
     }
 
+    @ViewBuilder
+    private var editButtons: some View {
+        Button("שמירת הכותרת") { commit() }
+            .buttonStyle(QuietButtonStyle())
+            .disabled(draft.trimmed.isEmpty)
+        Button("ביטול") { isEditing = false }
+            .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
+    }
+
+    /// The field closes only after the title was really saved; on failure what was typed stays.
     private func commit() {
         let title = draft.trimmed
         guard !title.isEmpty else { return }
-        if title != item.title {
-            model.attempt { try model.store.rename(item, to: title) }
-            Task { await model.store.refreshReminderText(item) }
+        guard title != item.title else {
+            isEditing = false
+            return
         }
-        isEditing = false
+        do {
+            try model.store.rename(item, to: title)
+            isEditing = false
+            Task { await model.store.refreshReminderText(item) }
+        } catch {
+            model.say(String(localized: "לא הצלחנו לשמור. מה שכתבת עדיין כאן — אפשר לנסות שוב."), isError: true)
+        }
     }
 }
 
@@ -135,32 +148,27 @@ struct ItemMarkerSection: View {
     @State private var showHistory = false
     @State private var isEditingHistory = false
     @State private var noteToDelete: ProgressNote?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let notes = item.sortedNotes
+        // The decision stays in view even after later "where I stopped" lines were added.
+        let decision = item.latestDecision
+        let stop = item.latestStop
         VStack(alignment: .leading, spacing: Theme.Space.m) {
-            if let marker = item.latestMarker {
-                VStack(alignment: .leading, spacing: Theme.Space.s) {
-                    SectionLabel(title: marker.kind == .decision ? "החלטתי" : "איפה עצרתי",
-                                 systemImage: marker.kind == .decision ? "checkmark.seal" : "bookmark")
-                    Text(marker.text)
-                        .font(Theme.Fonts.body)
-                        .foregroundStyle(Theme.Colors.textPrimary)
-                        .textSelection(.enabled)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityIdentifier("detail.marker")
-                    Text(marker.createdAt, format: .relative(presentation: .named))
-                        .font(Theme.Fonts.caption)
-                        .foregroundStyle(Theme.Colors.textSecondary)
-                }
-                .regaCard(tint: Theme.Colors.lilac)
-            } else {
+            if let decision {
+                markerCard(decision, title: "מה החלטתי", systemImage: "checkmark.seal", isIdentified: true)
+            }
+            if let stop {
+                markerCard(stop, title: "איפה עצרתי", systemImage: "bookmark", isIdentified: decision == nil)
+            }
+            if decision == nil && stop == nil {
                 SectionLabel(title: "איפה עצרתי", systemImage: "bookmark")
             }
 
             if item.status != .done {
-                Button(item.latestMarker == nil ? "להשאיר לעצמי משפט" : "לשמור איפה עצרתי", action: onLeaveNote)
-                    .buttonStyle(QuietButtonStyle(tint: item.latestMarker == nil ? Theme.Colors.lilac : Theme.Colors.surface))
+                Button("לכתוב איפה עצרתי", action: onLeaveNote)
+                    .buttonStyle(QuietButtonStyle(tint: decision == nil && stop == nil ? Theme.Colors.lilac : Theme.Colors.surface))
                     .accessibilityIdentifier("detail.stopNote")
             }
 
@@ -182,8 +190,36 @@ struct ItemMarkerSection: View {
         }
     }
 
+    @ViewBuilder
+    private func markerCard(_ note: ProgressNote, title: LocalizedStringKey, systemImage: String,
+                            isIdentified: Bool) -> some View {
+        VStack(alignment: .leading, spacing: Theme.Space.s) {
+            SectionLabel(title: title, systemImage: systemImage)
+            Text(note.text)
+                .font(Theme.Fonts.body)
+                .foregroundStyle(Theme.Colors.textPrimary)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityIdentifier(isIdentified ? "detail.marker" : "detail.marker.stop")
+            Text(note.createdAt, format: .relative(presentation: .named))
+                .font(Theme.Fonts.caption)
+                .foregroundStyle(Theme.Colors.textSecondary)
+        }
+        .regaCard(tint: Theme.Colors.lilac)
+    }
+
+    /// Same chevron toggle as the context on "עכשיו", instead of the stock disclosure control.
+    @ViewBuilder
     private func history(_ notes: [ProgressNote]) -> some View {
-        DisclosureGroup(isExpanded: $showHistory) {
+        Button {
+            withAnimation(Theme.motion(reduce: reduceMotion)) { showHistory.toggle() }
+        } label: {
+            Label("כל ההיסטוריה", systemImage: showHistory ? "chevron.up" : "chevron.down")
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(TextButtonStyle())
+        .accessibilityValue(showHistory ? Text("פתוח") : Text("סגור"))
+        if showHistory {
             VStack(alignment: .leading, spacing: Theme.Space.m) {
                 ForEach(notes) { note in
                     HStack(alignment: .top, spacing: Theme.Space.s) {
@@ -212,18 +248,10 @@ struct ItemMarkerSection: View {
                         Button("מחיקה", systemImage: "trash", role: .destructive) { noteToDelete = note }
                     }
                 }
-                Button(isEditingHistory ? "סיום עריכה" : "עריכת הרשימה") { isEditingHistory.toggle() }
-                    .font(Theme.Fonts.label)
-                    .frame(minHeight: 44)
+                Button(isEditingHistory ? "סיום עריכה" : "עריכת ההיסטוריה") { isEditingHistory.toggle() }
+                    .buttonStyle(TextButtonStyle())
             }
-            .padding(.top, Theme.Space.s)
-        } label: {
-            Text("כל נקודות ההתקדמות")
-                .font(Theme.Fonts.label)
-                .foregroundStyle(Theme.Colors.textPrimary)
-                .frame(minHeight: 44)
         }
-        .tint(Theme.Colors.textSecondary)
     }
 
     private func noteText(_ note: ProgressNote) -> Text {

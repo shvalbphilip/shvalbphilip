@@ -14,6 +14,7 @@ struct AudioSourceView: View {
     @State private var confirmSend = false
     @State private var isEditingTranscript = false
     @State private var transcriptDraft = ""
+    @State private var transcriptSaveFailed = false
 
     private var player: AudioPlayer? { sharedPlayer ?? ownPlayer }
     private var fileURL: URL? {
@@ -114,15 +115,10 @@ struct AudioSourceView: View {
                 TextField("transcript.placeholder", text: $transcriptDraft, axis: .vertical)
                     .lineLimit(2...)
                     .regaField()
-                HStack(spacing: Theme.Space.s) {
-                    Button("שמירת התמלול") {
-                        entry.transcript = transcriptDraft.trimmed.isEmpty ? nil : transcriptDraft.trimmed
-                        try? entry.modelContext?.save()
-                        isEditingTranscript = false
-                    }
-                    .buttonStyle(QuietButtonStyle())
-                    Button("ביטול") { isEditingTranscript = false }
-                        .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
+                ItemInlineError(isVisible: transcriptSaveFailed)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: Theme.Space.s) { transcriptEditButtons }
+                    VStack(alignment: .leading, spacing: Theme.Space.s) { transcriptEditButtons }
                 }
             }
         } else if !transcript.isEmpty {
@@ -134,10 +130,10 @@ struct AudioSourceView: View {
                     .textSelection(.enabled)
                 Button("עריכת התמלול") {
                     transcriptDraft = transcript
+                    transcriptSaveFailed = false
                     isEditingTranscript = true
                 }
-                .font(Theme.Fonts.label)
-                .frame(minHeight: 44)
+                .buttonStyle(TextButtonStyle())
             }
         } else if isTranscribing {
             HStack(spacing: Theme.Space.s) {
@@ -156,6 +152,29 @@ struct AudioSourceView: View {
                 }
                 .buttonStyle(QuietButtonStyle(tint: Theme.Colors.lilac))
             }
+        }
+    }
+
+    @ViewBuilder
+    private var transcriptEditButtons: some View {
+        Button("שמירת התמלול") { saveTranscript() }
+            .buttonStyle(QuietButtonStyle())
+        Button("ביטול") { isEditingTranscript = false }
+            .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
+    }
+
+    /// The editor closes only after the save went through; on failure the typed text stays.
+    private func saveTranscript() {
+        let previous = entry.transcript
+        let edited = transcriptDraft.trimmed
+        entry.transcript = edited.isEmpty ? nil : edited
+        do {
+            try entry.modelContext?.save()
+            transcriptSaveFailed = false
+            isEditingTranscript = false
+        } catch {
+            entry.transcript = previous
+            transcriptSaveFailed = true
         }
     }
 

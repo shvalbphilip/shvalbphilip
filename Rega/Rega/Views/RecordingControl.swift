@@ -98,8 +98,7 @@ struct RecordingControl: View {
                     UIApplication.shared.open(url)
                 }
             }
-            .font(Theme.Fonts.label)
-            .frame(minHeight: 44)
+            .buttonStyle(TextButtonStyle())
         }
     }
 

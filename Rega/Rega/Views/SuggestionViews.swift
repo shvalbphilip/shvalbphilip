@@ -30,7 +30,7 @@ struct SuggestionSheet: View {
     }
 
     var body: some View {
-        ItemSheetScaffold(title: "הצעה לצעד הבא", closeTitle: "סגירה") {
+        ItemSheetScaffold(title: "הצעה לצעד הבא", closeTitle: "סגירה", largeOnly: false) {
             switch phase {
             case .loading:
                 loadingBody
@@ -54,7 +54,7 @@ struct SuggestionSheet: View {
         VStack(alignment: .leading, spacing: Theme.Space.m) {
             HStack(spacing: Theme.Space.s) {
                 ProgressView()
-                Text("חושב…")
+                Text("מכין הצעה…")
                     .font(Theme.Fonts.body)
                     .foregroundStyle(Theme.Colors.textPrimary)
             }
@@ -77,7 +77,7 @@ struct SuggestionSheet: View {
                 SectionLabel(title: provider == .onDevice ? "הצעה (נוצרה על ידי AI במכשיר)"
                                                            : "הצעה (נוצרה על ידי AI בשירות חיצוני)",
                              systemImage: "sparkles")
-                Text("זו הצעה בלבד. המקור שלך נשאר כמו שהוא, ושום דבר לא משתנה עד שתבחר לאמץ.")
+                Text("זו הצעה בלבד. המקור שלך נשאר כמו שהוא, ושום דבר לא משתנה עד שבוחרים להשתמש בהצעה.")
                     .font(Theme.Fonts.caption)
                     .foregroundStyle(Theme.Colors.textSecondary)
             }
@@ -93,7 +93,7 @@ struct SuggestionSheet: View {
 
             if !breakdown.isEmpty {
                 suggestionCard(label: "פירוק לצעדים קטנים") {
-                    Text("הפריט מחזיק צעד אחד בכל פעם. אפשר לאמץ אחד מהם כצעד הבא.")
+                    Text("הפריט מחזיק צעד אחד בכל פעם. אפשר לבחור אחד מהם כצעד הבא.")
                         .font(Theme.Fonts.caption)
                         .foregroundStyle(Theme.Colors.textSecondary)
                     ForEach($breakdown) { $line in
@@ -113,16 +113,16 @@ struct SuggestionSheet: View {
                         .lineLimit(1...3)
                         .regaField()
                     if titleAdopted {
-                        adoptedLabel
+                        adoptedLabel("הכותרת עודכנה")
                     } else {
-                        Button("לאמץ ככותרת") { adoptTitle() }
+                        Button("להשתמש בזה ככותרת") { adoptTitle() }
                             .buttonStyle(QuietButtonStyle())
                             .disabled(title.trimmed.isEmpty)
                     }
                 }
             }
 
-            ItemInlineError(isVisible: saveFailed, message: "לא הצלחנו לשמור את השינוי. נסה שוב.")
+            ItemInlineError(isVisible: saveFailed, message: "לא הצלחנו לשמור את השינוי. אפשר לנסות שוב.")
         }
     }
 
@@ -137,16 +137,16 @@ struct SuggestionSheet: View {
     @ViewBuilder
     private func adoptStepButton(for text: String) -> some View {
         if let adoptedStep, adoptedStep == text.trimmed {
-            adoptedLabel
+            adoptedLabel("נקבע כצעד הבא")
         } else {
-            Button("לאמץ כצעד הבא") { adoptStep(text) }
+            Button("להשתמש בזה כצעד הבא") { adoptStep(text) }
                 .buttonStyle(QuietButtonStyle())
                 .disabled(text.trimmed.isEmpty)
         }
     }
 
-    private var adoptedLabel: some View {
-        Label("אומץ", systemImage: "checkmark")
+    private func adoptedLabel(_ title: LocalizedStringKey) -> some View {
+        Label(title, systemImage: "checkmark")
             .font(Theme.Fonts.label)
             .foregroundStyle(Theme.Colors.textPrimary)
             .frame(minHeight: 44)

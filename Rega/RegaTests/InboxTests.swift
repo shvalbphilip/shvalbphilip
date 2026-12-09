@@ -400,6 +400,62 @@ final class InboxTests: StoreTestCase {
     }
 
     @MainActor
+    func testCaptureWithNothingReadableIsDroppedAndNotCounted() throws {
+        let (store, _) = try makeTestStore()
+        let inbox = makeInbox()
+        // An image-only capture whose file never arrived: there is nothing to turn into an item.
+        let payload = imagePayload()
+        try inbox.write(payload, files: [:])
+
+        let created = InboxImporter(store: store, inbox: inbox).importAll()
+
+        XCTAssertEqual(created, 0, "only real items are counted")
+        XCTAssertNil(store.item(captureID: payload.id))
+        XCTAssertFalse(folderExists(inbox, payload.id), "an empty capture is not retried forever")
+    }
+
+    @MainActor
+    func testUnreadableAttachmentKeepsTheCaptureForARetry() throws {
+        let (store, _) = try makeTestStore()
+        let inbox = makeInbox()
+        let payload = imagePayload(text: "תמונה שאי אפשר לקרוא כרגע")
+        try inbox.write(payload, files: [:])
+        // Something is there under the attachment's name, but it cannot be read as a file.
+        try FileManager.default.createDirectory(at: inbox.fileURL("image-0.jpg", in: payload.id),
+                                                withIntermediateDirectories: true)
+        let importer = InboxImporter(store: store, inbox: inbox)
+
+        XCTAssertEqual(importer.importAll(), 0)
+        XCTAssertNil(store.item(captureID: payload.id), "no item is created without the attachment")
+        XCTAssertTrue(folderExists(inbox, payload.id), "the capture stays for the next try")
+
+        // Once the file is readable the capture is imported in full.
+        try FileManager.default.removeItem(at: inbox.fileURL("image-0.jpg", in: payload.id))
+        try imageData.write(to: inbox.fileURL("image-0.jpg", in: payload.id))
+
+        XCTAssertEqual(importer.importAll(), 1)
+        let item = try XCTUnwrap(store.item(captureID: payload.id))
+        XCTAssertEqual(item.sources.map(\.kind), [.image])
+        XCTAssertFalse(folderExists(inbox, payload.id))
+    }
+
+    func testStaleStagingFoldersAreRemovedAndFreshOnesKept() throws {
+        let inbox = makeInbox()
+        try inbox.write(textPayload(id: "complete"), files: [:])
+        let stale = inbox.root.appendingPathComponent(".staging-old", isDirectory: true)
+        let fresh = inbox.root.appendingPathComponent(".staging-new", isDirectory: true)
+        try FileManager.default.createDirectory(at: stale, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: fresh, withIntermediateDirectories: true)
+        let now = Date()
+        try FileManager.default.setAttributes([.modificationDate: now.addingTimeInterval(-3600)], ofItemAtPath: stale.path)
+
+        let removed = inbox.removeStaleStaging(olderThan: 600, now: now)
+
+        XCTAssertEqual(removed, 1)
+        XCTAssertEqual(TestFiles.fileNames(in: inbox.root), [".staging-new", "complete"])
+    }
+
+    @MainActor
     func testImportSchedulesNoReminder() throws {
         let (store, reminders) = try makeTestStore(authorization: .notDetermined)
         let inbox = makeInbox()

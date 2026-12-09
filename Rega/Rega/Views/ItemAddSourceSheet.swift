@@ -13,13 +13,14 @@ struct AddSourceSheet: View {
 
     var body: some View {
         @Bindable var bound = draft
-        ItemSheetScaffold(title: "להוסיף חומר", closeTitle: "ביטול") {
+        ItemSheetScaffold(title: "להוסיף חומר", closeTitle: "ביטול", hasUnsavedInput: draft.hasContent) {
             TextField("טקסט או קישור", text: $bound.text, axis: .vertical)
                 .lineLimit(3...)
                 .focused($focused)
                 .regaField()
                 .accessibilityIdentifier("addSource.text")
             CapturePhotoStrip(draft: draft)
+        } bottomBar: {
             RecordingControl(recorder: draft.recorder, player: draft.player, clip: $bound.clip)
             ItemInlineError(isVisible: failed)
             HStack(spacing: Theme.Space.m) {
@@ -32,7 +33,12 @@ struct AddSourceSheet: View {
             }
         }
         .onAppear { focused = true }
-        .onDisappear { if !didFinish { draft.discard() } }
+        .onChange(of: draft.hasContent) { _, hasContent in model.hasOpenDraft = hasContent }
+        .onDisappear {
+            if !didFinish { draft.discard() }
+            model.hasOpenDraft = false
+            model.routePendingOpen()
+        }
     }
 
     private func add(_ source: NewSource, into added: inout [SourceEntry]) throws {

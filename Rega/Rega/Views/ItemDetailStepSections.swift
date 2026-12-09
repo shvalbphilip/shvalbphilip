@@ -62,7 +62,7 @@ struct ItemNextStepSection: View {
 
     private var stepBody: some View {
         Group {
-            SectionLabel(title: "צעד הבא", systemImage: "arrow.forward.circle")
+            SectionLabel(title: "הצעד הבא", systemImage: "arrow.forward.circle")
             Text(item.nextStep)
                 .font(Theme.Fonts.hero)
                 .foregroundStyle(Theme.Colors.textPrimary)
@@ -81,7 +81,7 @@ struct ItemNextStepSection: View {
                     .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
                     .accessibilityIdentifier("detail.editStep")
                 if let link = sourceLink {
-                    Button("לפתוח את המקור") { openURL(link) }
+                    Button("לפתוח את הקישור") { openURL(link) }
                         .buttonStyle(QuietButtonStyle(tint: Theme.Colors.surface))
                 }
             }
@@ -90,7 +90,7 @@ struct ItemNextStepSection: View {
 
     private var emptyBody: some View {
         Group {
-            SectionLabel(title: "צעד הבא", systemImage: "arrow.forward.circle")
+            SectionLabel(title: "הצעד הבא", systemImage: "arrow.forward.circle")
             Button(action: onEdit) {
                 HStack {
                     Text("מה הצעד הבא?")

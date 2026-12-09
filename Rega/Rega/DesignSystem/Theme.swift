@@ -17,6 +17,11 @@ enum Theme {
         static let peach = Color("SurfacePeach")
         static let danger = Color("Danger")
         static let border = Color("Border")
+        /// Edge of inputs and unselected controls: at least 3:1 against paper and raised surfaces.
+        static let borderStrong = Color("BorderStrong")
+        /// Swipe-action fills. The system draws their labels in white, so these stay dark in both appearances.
+        static let swipeAction = Color("SwipeAction")
+        static let swipeNeutral = Color("SwipeNeutral")
     }
 
     enum Space {
@@ -91,12 +96,14 @@ struct PrimaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.headline)
             .multilineTextAlignment(.center)
-            .foregroundStyle(Theme.Colors.onAction)
+            .foregroundStyle(isEnabled ? Theme.Colors.onAction : Theme.Colors.textSecondary)
             .padding(.horizontal, Theme.Space.l)
             .padding(.vertical, Theme.Space.m)
             .frame(maxWidth: .infinity, minHeight: Theme.minTap)
-            .background(Theme.Colors.action, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
-            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.45)
+            // Disabled stays readable: a quiet fill with secondary text, not a faded copy of the action.
+            .background(isEnabled ? Theme.Colors.action : Theme.Colors.border,
+                        in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
+            .opacity(configuration.isPressed ? 0.85 : 1)
     }
 }
 
@@ -119,6 +126,22 @@ struct QuietButtonStyle: ButtonStyle {
     }
 }
 
+/// Text-only action ("אחר כך", "עריכת ההיסטוריה"): action colour, full-size touch target.
+struct TextButtonStyle: ButtonStyle {
+    var foreground: Color = Theme.Colors.action
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(Theme.Fonts.label)
+            .multilineTextAlignment(.leading)
+            .foregroundStyle(foreground)
+            .frame(minWidth: 44, minHeight: Theme.minTap, alignment: .leading)
+            .contentShape(Rectangle())
+            .opacity(isEnabled ? (configuration.isPressed ? 0.6 : 1) : 0.45)
+    }
+}
+
 /// Selectable chip (time budget, filters). Selection is shown by fill and by a checkmark trait for VoiceOver.
 struct ChipButton: View {
     let title: LocalizedStringKey
@@ -134,7 +157,7 @@ struct ChipButton: View {
                 .frame(minHeight: 44)
                 .background(isSelected ? Theme.Colors.action : Theme.Colors.surface,
                             in: Capsule(style: .continuous))
-                .overlay(Capsule(style: .continuous).strokeBorder(Theme.Colors.border, lineWidth: isSelected ? 0 : 1))
+                .overlay(Capsule(style: .continuous).strokeBorder(Theme.Colors.borderStrong, lineWidth: isSelected ? 0 : 1))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -164,7 +187,7 @@ struct RegaFieldBackground: ViewModifier {
             .padding(Theme.Space.m)
             .background(Theme.Colors.surface, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous)
-                .strokeBorder(Theme.Colors.border, lineWidth: 1))
+                .strokeBorder(Theme.Colors.borderStrong, lineWidth: 1))
     }
 }
 

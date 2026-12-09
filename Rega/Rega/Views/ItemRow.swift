@@ -52,7 +52,7 @@ struct ItemRow<MenuContent: View>: View {
                 Image(systemName: "ellipsis")
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Theme.Colors.textSecondary)
-                    .frame(width: Theme.minTap, height: Theme.minTap)
+                    .frame(minWidth: Theme.minTap, minHeight: Theme.minTap)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)

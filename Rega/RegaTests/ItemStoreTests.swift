@@ -300,6 +300,151 @@ final class ItemStoreTests: StoreTestCase {
         XCTAssertFalse(try allItems(store).contains { $0.title == "לא נשמר" })
     }
 
+    @MainActor
+    func testFailedCreateGivesTheRecordingBack() throws {
+        let (store, _) = try makeTestStore()
+        let folder = makeTempDirectory("Rec")
+        let recording = folder.appendingPathComponent("take.m4a")
+        try Data([1, 2, 3, 4]).write(to: recording)
+        let missing = folder.appendingPathComponent("missing.m4a")
+
+        // The first recording is moved into the media folder, then the second source fails.
+        XCTAssertThrowsError(try store.create(title: "לא נשמר", sources: [
+            .audio(fileURL: recording, duration: 3, caption: ""),
+            .audio(fileURL: missing, duration: 1, caption: ""),
+        ]))
+
+        XCTAssertEqual(try Data(contentsOf: recording), Data([1, 2, 3, 4]), "the user's only copy is back in place")
+        XCTAssertTrue(TestFiles.fileNames(in: MediaStore.directory).isEmpty)
+        XCTAssertFalse(try allItems(store).contains { $0.title == "לא נשמר" })
+    }
+
+    // MARK: Undo after the item is gone
+
+    @MainActor
+    func testUndoFinishAfterDeleteDoesNothing() async throws {
+        let (store, reminders) = try makeTestStore()
+        let item = try makeItem(store, nextStep: step)
+        let id = item.id
+        _ = await store.setReminder(item, at: TestClock.now.addingTimeInterval(2 * 3600))
+        let undo = try store.finish(item)
+        try store.delete(item)
+        let callsBefore = reminders.scheduleCalls
+
+        undo.undo()
+        await waitUntil(timeout: 0.2) { reminders.scheduleCalls != callsBefore }
+
+        XCTAssertNil(store.item(id: id))
+        XCTAssertEqual(reminders.scheduleCalls, callsBefore, "nothing is rescheduled for a deleted item")
+        XCTAssertTrue(reminders.scheduled.isEmpty)
+    }
+
+    @MainActor
+    func testUndoArchiveAfterDeleteDoesNothing() throws {
+        let (store, _) = try makeTestStore()
+        let item = try makeItem(store)
+        let id = item.id
+        let undo = try store.archive(item)
+        try store.delete(item)
+
+        undo.undo()
+
+        XCTAssertNil(store.item(id: id))
+        XCTAssertTrue(try allItems(store).isEmpty)
+    }
+
+    @MainActor
+    func testUndoCompleteStepAfterDeleteDoesNothing() throws {
+        let (store, _) = try makeTestStore()
+        let item = try makeItem(store, nextStep: step, minutes: 10)
+        let id = item.id
+        let undo = try XCTUnwrap(try store.completeStep(item))
+        try store.delete(item)
+
+        undo.undo()
+
+        XCTAssertNil(store.item(id: id))
+        XCTAssertTrue(try allItems(store).isEmpty)
+    }
+
+    @MainActor
+    func testUndoCompleteStepDoesNotOverwriteANewerStep() throws {
+        let (store, _) = try makeTestStore()
+        let item = try makeItem(store, nextStep: step, minutes: 10)
+        let undo = try XCTUnwrap(try store.completeStep(item))
+        try store.setNextStep(item, text: "צעד חדש", minutes: 5)
+
+        undo.undo()
+
+        XCTAssertEqual(item.nextStep, "צעד חדש")
+        XCTAssertEqual(item.nextStepMinutes, 5)
+        XCTAssertEqual(item.notes.filter { $0.kind == .stepDone }.count, 1, "the completed step stays in the history")
+    }
+
+    // MARK: Reminders that already fired
+
+    @MainActor
+    func testSweepClearsOnlyRemindersThatPassed() async throws {
+        let (store, reminders) = try makeTestStore()
+        let past = try makeItem(store, title: "עבר")
+        let future = try makeItem(store, title: "עתידי")
+        let none = try makeItem(store, title: "בלי")
+        _ = await store.setReminder(past, at: TestClock.now.addingTimeInterval(600))
+        _ = await store.setReminder(future, at: TestClock.now.addingTimeInterval(3 * 3600))
+        let updatedBefore = past.updatedAt
+
+        // One hour later the first reminder has fired.
+        store.now = { TestClock.now.addingTimeInterval(3600) }
+        let cleared = store.sweepFiredReminders()
+
+        XCTAssertEqual(cleared, 1)
+        XCTAssertNil(past.reminderAt)
+        XCTAssertEqual(past.updatedAt, updatedBefore, "sweeping is not an edit")
+        XCTAssertEqual(future.reminderAt, TestClock.now.addingTimeInterval(3 * 3600))
+        XCTAssertNil(none.reminderAt)
+        XCTAssertNotNil(reminders.scheduled[future.reminderIdentifier], "a pending reminder is left alone")
+        XCTAssertEqual(store.sweepFiredReminders(), 0)
+    }
+
+    @MainActor
+    func testSweepWithNoRemindersDoesNothing() throws {
+        let (store, _) = try makeTestStore()
+        _ = try makeItem(store)
+
+        XCTAssertEqual(store.sweepFiredReminders(), 0)
+    }
+
+    // MARK: Recognised text that can be trusted
+
+    func testRecognisedTextIsKeptWhenHebrewIsSupported() {
+        let lines: [(text: String, confidence: Float)] = [(text: "שלום", confidence: 0.3), (text: "עולם", confidence: 0.9)]
+
+        XCTAssertEqual(TextRecognizer.trustedText(from: lines, hebrewSupported: true), "שלום\nעולם")
+    }
+
+    func testLowConfidenceImageGivesNoTextWithoutHebrewSupport() {
+        let lines: [(text: String, confidence: Float)] = [(text: "DI7W", confidence: 0.2), (text: "D71y", confidence: 0.3)]
+
+        XCTAssertNil(TextRecognizer.trustedText(from: lines, hebrewSupported: false))
+    }
+
+    func testOnlyConfidentLinesAreKeptWithoutHebrewSupport() {
+        let lines: [(text: String, confidence: Float)] = [
+            (text: "Invoice 2031", confidence: 0.95), (text: "n1nn", confidence: 0.3), (text: "Total 40", confidence: 0.9),
+        ]
+
+        XCTAssertEqual(TextRecognizer.trustedText(from: lines, hebrewSupported: false), "Invoice 2031\nTotal 40")
+        XCTAssertNil(TextRecognizer.trustedText(from: [], hebrewSupported: false))
+    }
+
+    func testHebrewLanguageIdentifiers() {
+        XCTAssertTrue(Transcriber.isHebrew("he"))
+        XCTAssertTrue(Transcriber.isHebrew("he-IL"))
+        XCTAssertTrue(Transcriber.isHebrew("iw_IL"))
+        XCTAssertFalse(Transcriber.isHebrew("en-US"))
+        XCTAssertFalse(Transcriber.isHebrew("hed"))
+    }
+
     // MARK: Editing
 
     @MainActor

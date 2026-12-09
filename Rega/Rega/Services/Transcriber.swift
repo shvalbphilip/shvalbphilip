@@ -16,6 +16,23 @@ enum Transcriber {
         return Capability(isSupported: true, onDevice: recognizer.supportsOnDeviceRecognition)
     }
 
+    /// The language to transcribe in when the caller has nothing better to go on. Hebrew whenever the person
+    /// uses Hebrew at all (one of the device's preferred languages, or the app's language), because a Hebrew
+    /// speaker with an English phone still records in Hebrew; otherwise the current locale.
+    static func preferredLocale() -> Locale {
+        let hebrew = Locale(identifier: "he-IL")
+        let usesHebrew = Locale.preferredLanguages.contains { isHebrew($0) }
+            || isHebrew(Bundle.main.preferredLocalizations.first ?? "")
+        return usesHebrew ? hebrew : Locale.current
+    }
+
+    /// "he", "he-IL", "he_IL" and the legacy code "iw".
+    static func isHebrew(_ identifier: String) -> Bool {
+        let lower = identifier.lowercased()
+        return lower == "he" || lower.hasPrefix("he-") || lower.hasPrefix("he_")
+            || lower == "iw" || lower.hasPrefix("iw-") || lower.hasPrefix("iw_")
+    }
+
     enum Failure: Error { case notAuthorized, unavailable, failed }
 
     /// Requests speech authorization in context. If capability.onDevice is false the audio goes to Apple's

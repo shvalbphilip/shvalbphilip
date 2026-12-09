@@ -81,7 +81,12 @@ final class ShareViewModel {
             // Only now is it true.
             phase = .saved
             UINotificationFeedbackGenerator().notificationOccurred(.success)
-            try? await Task.sleep(nanoseconds: 700_000_000)
+            // The confirmation is on screen for a moment only; with VoiceOver it is spoken and given time.
+            let voiceOver = UIAccessibility.isVoiceOverRunning
+            if voiceOver {
+                UIAccessibility.post(notification: .announcement, argument: String(localized: "נשמר"))
+            }
+            try? await Task.sleep(nanoseconds: voiceOver ? 2_000_000_000 : 700_000_000)
             onDone()
         }
     }
@@ -95,7 +100,7 @@ final class ShareViewModel {
                 return String(localized: "אין כאן משהו לשמור.")
             }
         }
-        return String(localized: "לא הצלחנו לשמור. נסה שוב.")
+        return String(localized: "לא הצלחנו לשמור. אפשר לנסות שוב.")
     }
 }
 
@@ -257,7 +262,7 @@ struct ShareView: View {
         } label: {
             if model.phase == .saving {
                 ProgressView()
-                    .tint(Theme.Colors.onAction)
+                    .tint(Theme.Colors.textSecondary)
                     .accessibilityLabel(Text("שומר…"))
             } else {
                 Text("שמירה")
@@ -284,7 +289,7 @@ struct ShareView: View {
             Theme.Colors.bg.opacity(0.92).ignoresSafeArea()
             VStack(spacing: Theme.Space.m) {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 52))
+                    .font(.largeTitle)
                     .foregroundStyle(Theme.Colors.action)
                     .accessibilityHidden(true)
                 Text("נשמר")
