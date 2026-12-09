@@ -1,0 +1,3118 @@
+{
+  "sourceLanguage": "he",
+  "version": "1.0",
+  "strings": {
+    "%lld דק׳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld פריטים ששיתפת נוספו לדברים שלי": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item you shared was added to My Things"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items you shared were added to My Things"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld צעדים ארוכים יותר מהזמן שבחרת": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld step is longer than the time you chose"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld steps are longer than the time you chose"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "10 דק׳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 min"
+          }
+        }
+      }
+    },
+    "25 דק׳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 min"
+          }
+        }
+      }
+    },
+    "5 דק׳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 min"
+          }
+        }
+      }
+    },
+    "Apple Intelligence כבוי במכשיר הזה. אפשר להפעיל אותו בהגדרות המכשיר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is off on this device. You can turn it on in device Settings."
+          }
+        }
+      }
+    },
+    "Apple Intelligence עדיין לא תומך בעברית, ולכן אין כרגע הצעות במכשיר בעברית.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence doesn't support Hebrew yet, so on-device suggestions in Hebrew aren't available right now."
+          }
+        }
+      }
+    },
+    "או אולי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or maybe"
+          }
+        }
+      }
+    },
+    "אומץ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adopted"
+          }
+        }
+      }
+    },
+    "אחר כך": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later"
+          }
+        }
+      }
+    },
+    "אין בפריט טקסט שאפשר להציע לפיו. אפשר להגדיר צעד ידנית.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This item has no text to base a suggestion on. You can set a step yourself."
+          }
+        }
+      }
+    },
+    "אין גישה למיקרופון. אפשר להמשיך לכתוב, או לאפשר גישה בהגדרות.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No microphone access. You can keep writing, or allow access in Settings."
+          }
+        }
+      }
+    },
+    "אין חיבור כרגע. אפשר להגדיר צעד ידנית.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection right now. You can set a step yourself."
+          }
+        }
+      }
+    },
+    "אין כאן חומר לעיון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reference material here"
+          }
+        }
+      }
+    },
+    "אין כאן חומר מקור.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No source material here."
+          }
+        }
+      }
+    },
+    "אין כאן משהו לשמור.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to save here."
+          }
+        }
+      }
+    },
+    "אין כרגע דברים פעילים": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing active right now"
+          }
+        }
+      }
+    },
+    "אין כרגע צעד פתוח": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No open step right now"
+          }
+        }
+      }
+    },
+    "אין צעד שמתאים לזמן הזה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No step fits this time"
+          }
+        }
+      }
+    },
+    "איפה עצרת? מה חשוב לזכור?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where did you stop? What's worth remembering?"
+          }
+        }
+      }
+    },
+    "איפה עצרתי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where I stopped"
+          }
+        }
+      }
+    },
+    "אני מסכים לשלוח את הטקסט שאבחר לשירות החיצוני": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I agree to send the text I choose to the external service"
+          }
+        }
+      }
+    },
+    "אפשר להגדיר צעד הבא לאחד הדברים שלך, והוא יופיע כאן.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a next step for one of your things and it'll show up here."
+          }
+        }
+      }
+    },
+    "אפשר לחבר שירות חיצוני (Claude של Anthropic) עם מפתח API משלך. כשתבקש הצעה, הטקסט שתבחר יישלח לשרתים של Anthropic. בלי מפתח ובלי הסכמה, שום דבר לא נשלח.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can connect an external service (Claude by Anthropic) with your own API key. When you ask for a suggestion, the text you choose is sent to Anthropic's servers. Without a key and your consent, nothing is sent."
+          }
+        }
+      }
+    },
+    "ארכיון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive"
+          }
+        }
+      }
+    },
+    "בארכיון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archived"
+          }
+        }
+      }
+    },
+    "בהיר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "בהמתנה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting"
+          }
+        }
+      }
+    },
+    "בהמתנה עד %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting until %@"
+          }
+        }
+      }
+    },
+    "בהמתנה…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting…"
+          }
+        }
+      }
+    },
+    "בודק את מצב ההתראות…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking notification status…"
+          }
+        }
+      }
+    },
+    "בוצע: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done: %@"
+          }
+        }
+      }
+    },
+    "ביטול": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "ביטול התזכורת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel reminder"
+          }
+        }
+      }
+    },
+    "בלי הגבלה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No limit"
+          }
+        }
+      }
+    },
+    "בלי משך": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No duration"
+          }
+        }
+      }
+    },
+    "בלי תאריך": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No date"
+          }
+        }
+      }
+    },
+    "במכשיר הזה אין תמלול מקומי לשפה הזאת. ההקלטה עצמה נשארת שמורה אצלך.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device has no on-device transcription for this language. The recording itself stays saved with you."
+          }
+        }
+      }
+    },
+    "גרסה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "דבר חדש שתשמור יופיע כאן.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anything new you save will show up here."
+          }
+        }
+      }
+    },
+    "דברים שתסיים יישמרו כאן, ותמיד אפשר לפתוח אותם מחדש.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things you finish are kept here, and you can always reopen them."
+          }
+        }
+      }
+    },
+    "דברים שתעביר לארכיון יישמרו כאן, מחוץ לדרך.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things you archive are kept here, out of the way."
+          }
+        }
+      }
+    },
+    "דברים שתשמור ״לעיון בלבד״ יופיעו כאן, בלי צעד הבא.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Things you save as “Reference only” will show up here, with no next step."
+          }
+        }
+      }
+    },
+    "דוגמאות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examples"
+          }
+        }
+      }
+    },
+    "דוגמה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example"
+          }
+        }
+      }
+    },
+    "דוגמה לסידור קטן: החבילה ליד הדלת, צריך לארוז ולהדביק מדבקת החזרה.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example of a small errand: the package is by the door; it needs packing and a return label."
+          }
+        }
+      }
+    },
+    "דוגמה לפריט בלי צעד הבא: אפשר להוסיף צעד כשיודעים מה הוא.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example of an item with no next step: you can add one once you know what it is."
+          }
+        }
+      }
+    },
+    "דוגמה לקישור ששמרת לעיון בלבד.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example of a link you saved for reference only."
+          }
+        }
+      }
+    },
+    "דוגמה לרעיון ששמרת: ריל קצר שמתחיל בהכנת קפה ועובר לשולחן העבודה.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example of an idea you saved: a short reel that starts with making coffee and moves to the desk."
+          }
+        }
+      }
+    },
+    "דוגמה: להחזיר חבילה בדואר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example: Return a package at the post office"
+          }
+        }
+      }
+    },
+    "דוגמה: קישור לקרוא אחר כך": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example: A link to read later"
+          }
+        }
+      }
+    },
+    "דוגמה: רעיון לריל על קפה של בוקר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example: Idea for a reel about morning coffee"
+          }
+        }
+      }
+    },
+    "דוגמה: רשימת שאלות לפגישה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example: List of questions for a meeting"
+          }
+        }
+      }
+    },
+    "דילוג": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "האפליקציה עובדת במלואה גם בלי הצעות חכמות. כל הצעה מסומנת כהצעה, ונכנסת רק אם תאשר אותה.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app works fully without smart suggestions. Every suggestion is labeled as one and is applied only if you approve it."
+          }
+        }
+      }
+    },
+    "האפליקציה תבקש רשות להתראות רק כשתקבע תזכורת.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app will ask for notification permission only when you set a reminder."
+          }
+        }
+      }
+    },
+    "הארכיון ריק": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The archive is empty"
+          }
+        }
+      }
+    },
+    "הגדרות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "הגיע המועד שקבעת לחזור לזה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The date you set to come back to this is here"
+          }
+        }
+      }
+    },
+    "הדברים שלי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Things"
+          }
+        }
+      }
+    },
+    "הדוגמאות מסומנות ״דוגמה״ ונמחקות בלי לגעת בדברים שלך.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examples are labeled “Example” and can be deleted without touching your own things."
+          }
+        }
+      }
+    },
+    "ההקלטה לא הצליחה. אפשר לנסות שוב או להמשיך לכתוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording didn't work. You can try again or keep writing."
+          }
+        }
+      }
+    },
+    "ההקלטה לא נמצאה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording not found"
+          }
+        }
+      }
+    },
+    "ההקלטה תישלח ל־Apple לצורך תמלול": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The recording will be sent to Apple for transcription"
+          }
+        }
+      }
+    },
+    "ההתראות כבויות, ולכן תזכורות לא יופיעו. כל השאר עובד כרגיל. אם תרצה תזכורות, אפשר להפעיל אותן בהגדרות המכשיר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are off, so reminders won't appear. Everything else works as usual. If you'd like reminders, you can turn them on in device Settings."
+          }
+        }
+      }
+    },
+    "ההתראות של רגע כבויות במכשיר, אז אי אפשר לקבוע תזכורת כרגע. הפריט עצמו שמור.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications for Rega are off on this device, so a reminder can't be set right now. The item itself is saved."
+          }
+        }
+      }
+    },
+    "הוספה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "הוספת תמונה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photo"
+          }
+        }
+      }
+    },
+    "הועבר לארכיון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved to archive"
+          }
+        }
+      }
+    },
+    "הועבר להמתנה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moved to Waiting"
+          }
+        }
+      }
+    },
+    "הוצאה מהארכיון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unarchive"
+          }
+        }
+      }
+    },
+    "הושלם": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "הושלמו": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "הזמן שנבחר כבר עבר. בחר זמן עתידי.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That time has already passed. Pick a future time."
+          }
+        }
+      }
+    },
+    "החזרה לפעילים": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move back to Active"
+          }
+        }
+      }
+    },
+    "החלטתי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decided"
+          }
+        }
+      }
+    },
+    "החלטתי: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decided: %@"
+          }
+        }
+      }
+    },
+    "הטקסט של הפריט נשלח לשירות החיצוני שהגדרת בהגדרות.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The item's text is being sent to the external service you set up in Settings."
+          }
+        }
+      }
+    },
+    "המודל שבמכשיר עדיין לא מוכן. אפשר לנסות שוב מאוחר יותר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The on-device model isn't ready yet. You can try again later."
+          }
+        }
+      }
+    },
+    "המועד הוסר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due date removed"
+          }
+        }
+      }
+    },
+    "המועד נשמר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due date saved"
+          }
+        }
+      }
+    },
+    "המועד שקבעת מתקרב": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The due date you set is coming up"
+          }
+        }
+      }
+    },
+    "המועד שקבעת עבר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The due date you set has passed"
+          }
+        }
+      }
+    },
+    "המכשיר הזה לא תומך ב־Apple Intelligence, ולכן אין הצעות במכשיר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device doesn't support Apple Intelligence, so on-device suggestions aren't available."
+          }
+        }
+      }
+    },
+    "המפתח נשמר ב־Keychain של המכשיר. אפשר להסיר אותו או לבטל את ההסכמה בכל רגע.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key is stored in the device Keychain. You can remove it or withdraw consent at any time."
+          }
+        }
+      }
+    },
+    "המפתח של השירות החיצוני לא התקבל. אפשר לעדכן אותו בהגדרות.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The external service didn't accept the key. You can update it in Settings."
+          }
+        }
+      }
+    },
+    "המקור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source"
+          }
+        }
+      }
+    },
+    "המשפט נשמר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note saved"
+          }
+        }
+      }
+    },
+    "הנתונים שלך לא נמחקו. סגור את האפליקציה ופתח אותה שוב; אם זה חוזר, ודא שיש מקום פנוי במכשיר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data wasn't deleted. Close the app and open it again; if this keeps happening, make sure your device has free space."
+          }
+        }
+      }
+    },
+    "הסרת ההקלטה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove recording"
+          }
+        }
+      }
+    },
+    "הסרת המועד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove due date"
+          }
+        }
+      }
+    },
+    "הסרת המפתח": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove key"
+          }
+        }
+      }
+    },
+    "הסרת הצעד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove step"
+          }
+        }
+      }
+    },
+    "הסרת התמונה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove photo"
+          }
+        }
+      }
+    },
+    "הסרת נעיצה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unpin"
+          }
+        }
+      }
+    },
+    "הסתר הקשר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide context"
+          }
+        }
+      }
+    },
+    "הערה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "הפריט הוצא מהארכיון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item unarchived"
+          }
+        }
+      }
+    },
+    "הפריט הושלם": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item completed"
+          }
+        }
+      }
+    },
+    "הפריט הזה כבר לא קיים": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This item no longer exists"
+          }
+        }
+      }
+    },
+    "הפריט מחזיק צעד אחד בכל פעם. אפשר לאמץ אחד מהם כצעד הבא.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An item holds one step at a time. You can adopt one of these as the next step."
+          }
+        }
+      }
+    },
+    "הפריט נמחק": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item deleted"
+          }
+        }
+      }
+    },
+    "הפריט נפתח מחדש": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item reopened"
+          }
+        }
+      }
+    },
+    "הצג הקשר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show context"
+          }
+        }
+      }
+    },
+    "הצגה במסך מלא": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show full screen"
+          }
+        }
+      }
+    },
+    "הצעד הבא": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next step"
+          }
+        }
+      }
+    },
+    "הצעד הבא נשמר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next step saved"
+          }
+        }
+      }
+    },
+    "הצעד הוסר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step removed"
+          }
+        }
+      }
+    },
+    "הצעד סומן כבוצע": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step marked as done"
+          }
+        }
+      }
+    },
+    "הצעדים הפתוחים שלך ארוכים יותר מהזמן שבחרת. אפשר לבחור זמן אחר או להסיר את ההגבלה.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your open steps are longer than the time you chose. You can pick a different time or remove the limit."
+          }
+        }
+      }
+    },
+    "הצעה (נוצרה על ידי AI במכשיר)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion (generated by on-device AI)"
+          }
+        }
+      }
+    },
+    "הצעה (נוצרה על ידי AI בשירות חיצוני)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion (generated by AI in an external service)"
+          }
+        }
+      }
+    },
+    "הצעה לצעד הבא": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest a next step"
+          }
+        }
+      }
+    },
+    "הצעה: להגדיר כצעד הבא — ״%@״": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion: set as next step — “%@”"
+          }
+        }
+      }
+    },
+    "הצעה: לשמור כהחלטה — ״%@״": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion: save as a decision — “%@”"
+          }
+        }
+      }
+    },
+    "הצעות AI לא זמינות כרגע. אפשר להפעיל אותן בהגדרות, או להגדיר צעד ידנית.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI suggestions aren't available right now. You can turn them on in Settings, or set a step yourself."
+          }
+        }
+      }
+    },
+    "הצעות במכשיר דורשות גרסת iOS חדשה יותר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device suggestions require a newer version of iOS."
+          }
+        }
+      }
+    },
+    "הצעות במכשיר זמינות. הטקסט מעובד במכשיר ולא יוצא ממנו.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On-device suggestions are available. Text is processed on the device and never leaves it."
+          }
+        }
+      }
+    },
+    "הצעות חכמות (AI)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart suggestions (AI)"
+          }
+        }
+      }
+    },
+    "הקלטה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording"
+          }
+        }
+      }
+    },
+    "הקלטה %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording %@"
+          }
+        }
+      }
+    },
+    "השהיה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "השמעת ההקלטה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play recording"
+          }
+        }
+      }
+    },
+    "התזכורת בוטלה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder canceled"
+          }
+        }
+      }
+    },
+    "התמונה לא נמצאה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo not found"
+          }
+        }
+      }
+    },
+    "התמלול לא הצליח. ההקלטה שמורה ואפשר להשמיע אותה או להוסיף טקסט.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcription didn't work. The recording is saved; you can play it or add text."
+          }
+        }
+      }
+    },
+    "התראות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "התראות מופעלות. תזכורת נשלחת רק כשאתה קובע אותה לפריט.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are on. A reminder is sent only when you set one for an item."
+          }
+        }
+      }
+    },
+    "זו הצעה בלבד. המקור שלך נשאר כמו שהוא, ושום דבר לא משתנה עד שתבחר לאמץ.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is only a suggestion. Your source stays as it is, and nothing changes until you choose to adopt it."
+          }
+        }
+      }
+    },
+    "חושב…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinking…"
+          }
+        }
+      }
+    },
+    "חיפוש": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "טוען…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        }
+      }
+    },
+    "טקסט": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        }
+      }
+    },
+    "טקסט או קישור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text or link"
+          }
+        }
+      }
+    },
+    "טקסט שזוהה בתמונה (אוטומטי)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text recognized in the photo (automatic)"
+          }
+        }
+      }
+    },
+    "יישמר כהחלטה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will be saved as a decision"
+          }
+        }
+      }
+    },
+    "יפה. מה עכשיו?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nice. What now?"
+          }
+        }
+      }
+    },
+    "יש לי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have"
+          }
+        }
+      }
+    },
+    "כ־%lld דק׳": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld min"
+          }
+        }
+      }
+    },
+    "כ־%lld דק׳ (לפי מה שהגדרת)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About %lld min (as you set)"
+          }
+        }
+      }
+    },
+    "כאן יישמרו הדברים שלך": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your things will be kept here"
+          }
+        }
+      }
+    },
+    "כהה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
+    "כותרת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
+          }
+        }
+      }
+    },
+    "כותרת מוצעת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested title"
+          }
+        }
+      }
+    },
+    "כל מה שאתה שומר נשאר במכשיר הזה. אין חשבון ואין סנכרון. הקלטה מתומללת רק כשאתה מבקש.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything you save stays on this device. No account, no sync. A recording is transcribed only when you ask."
+          }
+        }
+      }
+    },
+    "כל נקודות ההתקדמות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All progress points"
+          }
+        }
+      }
+    },
+    "כמה זמן זה בערך? רק אם ידוע לך.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roughly how long will it take? Only if you know."
+          }
+        }
+      }
+    },
+    "כשתעביר משהו להמתנה מהמסך שלו, הוא יחכה כאן עד המועד שתבחר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you move something to Waiting from its screen, it'll wait here until the date you choose."
+          }
+        }
+      }
+    },
+    "לא הוגדר משך": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No duration set"
+          }
+        }
+      }
+    },
+    "לא הוגדר משך לצעד הזה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No duration set for this step"
+          }
+        }
+      }
+    },
+    "לא הצלחנו לטעון תמונה אחת או יותר. אפשר לנסות לבחור שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load one or more photos. You can try choosing again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו למחוק את הדוגמאות. נסה שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't delete the examples. Try again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו למחוק. נסה שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't delete. Try again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו לפתוח את הנתונים השמורים": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open your saved data"
+          }
+        }
+      }
+    },
+    "לא הצלחנו לקבוע את התזכורת. הפריט שמור — אפשר לנסות שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't set the reminder. The item is saved — you can try again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו לקבל הצעה. אפשר לנסות שוב או להגדיר צעד ידנית.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't get a suggestion. You can try again or set a step yourself."
+          }
+        }
+      }
+    },
+    "לא הצלחנו לשמור את המפתח. בדוק אותו ונסה שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the key. Check it and try again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו לשמור את השינוי. נסה שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save the change. Try again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו לשמור. הטקסט שלך עדיין כאן — נסה שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save. Your text is still here — try again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו לשמור. מה שכתבת עדיין כאן — נסה שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save. What you wrote is still here — try again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו לשמור. נסה שוב.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save. Try again."
+          }
+        }
+      }
+    },
+    "לא הצלחנו לשמור: אין גישה לאחסון המשותף של רגע.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save: no access to Rega's shared storage."
+          }
+        }
+      }
+    },
+    "לא כל דבר צריך להפוך למשימה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not everything has to become a task"
+          }
+        }
+      }
+    },
+    "לא לשמור כהחלטה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't save as a decision"
+          }
+        }
+      }
+    },
+    "לא מצאנו את ״%@״ בכותרות, בצעדים, במקורות או בהערות.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't find “%@” in titles, steps, sources, or notes."
+          }
+        }
+      }
+    },
+    "לא נמצאה הצעה מתאימה. אפשר להגדיר צעד ידנית.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No fitting suggestion was found. You can set a step yourself."
+          }
+        }
+      }
+    },
+    "לא נמצאו תוצאות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No results"
+          }
+        }
+      }
+    },
+    "לא סיימתי, לבטל את הסימון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not done yet, unmark it"
+          }
+        }
+      }
+    },
+    "לא עכשיו": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "לא רק לעיון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not just reference"
+          }
+        }
+      }
+    },
+    "לאמץ ככותרת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use as title"
+          }
+        }
+      }
+    },
+    "לאמץ כצעד הבא": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use as next step"
+          }
+        }
+      }
+    },
+    "לארוז את החבילה ולהדביק את המדבקה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pack the package and stick on the label"
+          }
+        }
+      }
+    },
+    "לבחור זמן לתזכורת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a reminder time"
+          }
+        }
+      }
+    },
+    "לדברים שלי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to My Things"
+          }
+        }
+      }
+    },
+    "להגדיר כצעד הבא": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set as next step"
+          }
+        }
+      }
+    },
+    "להוסיף דוגמאות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add examples"
+          }
+        }
+      }
+    },
+    "להוסיף חומר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add material"
+          }
+        }
+      }
+    },
+    "להוסיף צעד הבא (לא חובה)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a next step (optional)"
+          }
+        }
+      }
+    },
+    "להמשיך לכתוב": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep writing"
+          }
+        }
+      }
+    },
+    "להמשיך מכאן": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue from here"
+          }
+        }
+      }
+    },
+    "להמתין עד התאריך הזה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait until this date"
+          }
+        }
+      }
+    },
+    "להפוך לפריט עם צעד הבא": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn into an item with a next step"
+          }
+        }
+      }
+    },
+    "להשאיר לעצמי משפט": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave myself a note"
+          }
+        }
+      }
+    },
+    "להשאיר משפט לפעם הבאה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave a note for next time"
+          }
+        }
+      }
+    },
+    "למחוק את הדוגמאות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete examples"
+          }
+        }
+      }
+    },
+    "למחוק את המקור הזה? אי אפשר לבטל מחיקה.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this source? This can't be undone."
+          }
+        }
+      }
+    },
+    "למחוק את השורה הזאת?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this line?"
+          }
+        }
+      }
+    },
+    "למחוק לצמיתות? אי אפשר לבטל מחיקה.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete permanently? This can't be undone."
+          }
+        }
+      }
+    },
+    "למשל: נשאר לבדוק את המחיר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E.g. still need to check the price"
+          }
+        }
+      }
+    },
+    "לנסות שוב": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "לנסות שוב לתמלל": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try transcribing again"
+          }
+        }
+      }
+    },
+    "לסגור בלי לשמור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close without saving"
+          }
+        }
+      }
+    },
+    "לסגור בלי לשמור?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close without saving?"
+          }
+        }
+      }
+    },
+    "לסיים את הפריט": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish item"
+          }
+        }
+      }
+    },
+    "לעיון": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reference"
+          }
+        }
+      }
+    },
+    "לעיון בלבד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reference only"
+          }
+        }
+      }
+    },
+    "לפי המכשיר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match device"
+          }
+        }
+      }
+    },
+    "לפתוח את המקור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open source"
+          }
+        }
+      }
+    },
+    "לפתוח את הקישור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open link"
+          }
+        }
+      }
+    },
+    "לפתוח את הריל בהכנת קפה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the reel with making coffee"
+          }
+        }
+      }
+    },
+    "לצלם שלוש פתיחות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Film three openings"
+          }
+        }
+      }
+    },
+    "לשלוח ולתמלל": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send and transcribe"
+          }
+        }
+      }
+    },
+    "לשמור איפה עצרתי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save where I stopped"
+          }
+        }
+      }
+    },
+    "לשמור כהחלטה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as decision"
+          }
+        }
+      }
+    },
+    "לשמור משהו": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save something"
+          }
+        }
+      }
+    },
+    "מה החלטתי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What I decided"
+          }
+        }
+      }
+    },
+    "מה היית רוצה להמשיך?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What would you like to continue?"
+          }
+        }
+      }
+    },
+    "מה הצעד הבא?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's the next step?"
+          }
+        }
+      }
+    },
+    "מה הצעד הקטן הבא?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's the next small step?"
+          }
+        }
+      }
+    },
+    "מה חשוב לזכור מזה? (לא חובה)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's worth remembering from this? (optional)"
+          }
+        }
+      }
+    },
+    "מה לשמור?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What to save?"
+          }
+        }
+      }
+    },
+    "מה שכתבת או צירפת כאן לא יישמר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you wrote or attached here won't be saved."
+          }
+        }
+      }
+    },
+    "מועד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due date"
+          }
+        }
+      }
+    },
+    "מועד שאתה קובע בעצמך. הוא משפיע על מה שמוצע ב״עכשיו״.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A date you set yourself. It affects what's suggested in “Now”."
+          }
+        }
+      }
+    },
+    "מועד: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due: %@"
+          }
+        }
+      }
+    },
+    "מועד…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due date…"
+          }
+        }
+      }
+    },
+    "מחיקה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "מחיקת המקור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete source"
+          }
+        }
+      }
+    },
+    "מחיקת השורה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete line"
+          }
+        }
+      }
+    },
+    "מחשבה, קישור, משהו להמשיך…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A thought, a link, something to continue…"
+          }
+        }
+      }
+    },
+    "מחשבה, קישור, צילום או הקלטה — כל מה שתרצה לחזור אליו, עם הצעד הבא אם יש כזה.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A thought, a link, a photo, or a recording — anything you want to come back to, with a next step if there is one."
+          }
+        }
+      }
+    },
+    "מפתח API": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key"
+          }
+        }
+      }
+    },
+    "מפתח שמור במכשיר הזה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key saved on this device"
+          }
+        }
+      }
+    },
+    "מקליט %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording %@"
+          }
+        }
+      }
+    },
+    "מראה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        }
+      }
+    },
+    "משפט קצר לעצמך לפעם הבאה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short note to yourself for next time"
+          }
+        }
+      }
+    },
+    "מתי להזכיר?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When should we remind you?"
+          }
+        }
+      }
+    },
+    "מתמלל…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribing…"
+          }
+        }
+      }
+    },
+    "נגעת בזה לאחרונה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You touched this recently"
+          }
+        }
+      }
+    },
+    "נוסף לפריט": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to item"
+          }
+        }
+      }
+    },
+    "נמצא תאריך בטקסט: %@ — לקבוע תזכורת?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found a date in the text: %@ — set a reminder?"
+          }
+        }
+      }
+    },
+    "נעוץ להיום": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned for today"
+          }
+        }
+      }
+    },
+    "נעיצה להיום": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin for today"
+          }
+        }
+      }
+    },
+    "נעצת להיום": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You pinned this for today"
+          }
+        }
+      }
+    },
+    "נפתח בדפדפן": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens in browser"
+          }
+        }
+      }
+    },
+    "נשמר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "נשמר לפעם הבאה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved for next time"
+          }
+        }
+      }
+    },
+    "סגור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collapsed"
+          }
+        }
+      }
+    },
+    "סגירה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "סיום": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "סיום הפריט": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish item"
+          }
+        }
+      }
+    },
+    "סיום עריכה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done editing"
+          }
+        }
+      }
+    },
+    "סיימתי את הצעד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step done"
+          }
+        }
+      }
+    },
+    "עד מתי להמתין?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait until when?"
+          }
+        }
+      }
+    },
+    "עדכון המועד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update due date"
+          }
+        }
+      }
+    },
+    "עדכון התזכורת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update reminder"
+          }
+        }
+      }
+    },
+    "עוד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "עוד לא הושלם כאן דבר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing completed here yet"
+          }
+        }
+      }
+    },
+    "עכשיו": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now"
+          }
+        }
+      }
+    },
+    "עצירה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "עצירת ההקלטה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop recording"
+          }
+        }
+      }
+    },
+    "עצרתי: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped at: %@"
+          }
+        }
+      }
+    },
+    "עריכה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "עריכת הכותרת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit title"
+          }
+        }
+      }
+    },
+    "עריכת הרשימה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit list"
+          }
+        }
+      }
+    },
+    "עריכת התמלול": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit transcript"
+          }
+        }
+      }
+    },
+    "פירוק לצעדים קטנים": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breakdown into small steps"
+          }
+        }
+      }
+    },
+    "פעולות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions"
+          }
+        }
+      }
+    },
+    "פעולות על המקור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source actions"
+          }
+        }
+      }
+    },
+    "פעיל": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
+    "פעילים": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
+    "פרטיות": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "פריט בהמתנה לא יוצע ב״עכשיו״ עד התאריך שתבחר. אפשר גם בלי תאריך.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A waiting item won't be suggested in “Now” until the date you choose. No date is fine too."
+          }
+        }
+      }
+    },
+    "פריט ששותף": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared item"
+          }
+        }
+      }
+    },
+    "פריט ששיתפת נוסף לדברים שלי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An item you shared was added to My Things"
+          }
+        }
+      }
+    },
+    "פתוח": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expanded"
+          }
+        }
+      }
+    },
+    "פתיחה מחדש": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen"
+          }
+        }
+      }
+    },
+    "פתיחת הגדרות המכשיר": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open device Settings"
+          }
+        }
+      }
+    },
+    "צעד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step"
+          }
+        }
+      }
+    },
+    "צעד אחד ארוך יותר מהזמן שבחרת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One step is longer than the time you chose"
+          }
+        }
+      }
+    },
+    "צעד הבא": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next step"
+          }
+        }
+      }
+    },
+    "צעד הבא (לא חובה)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next step (optional)"
+          }
+        }
+      }
+    },
+    "צעד הבא מוצע": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested next step"
+          }
+        }
+      }
+    },
+    "צעד חדש": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New step"
+          }
+        }
+      }
+    },
+    "קביעת המועד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set due date"
+          }
+        }
+      }
+    },
+    "קביעת תזכורת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set reminder"
+          }
+        }
+      }
+    },
+    "קבעת את זה להיום": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You set this for today"
+          }
+        }
+      }
+    },
+    "קישור": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link"
+          }
+        }
+      }
+    },
+    "שום דבר לא ממתין": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is waiting"
+          }
+        }
+      }
+    },
+    "שומר…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving…"
+          }
+        }
+      }
+    },
+    "שירות חיצוני (לא חובה)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "External service (optional)"
+          }
+        }
+      }
+    },
+    "שיתוף": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "שמור כאן דבר אחד אמיתי שחשוב לך לחזור אליו — מחשבה, קישור, צילום או הקלטה. כשיהיה לך רגע פנוי, הוא יחכה כאן עם ההקשר.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save one real thing here that you care about coming back to — a thought, a link, a photo, or a recording. When you have a free moment, it'll be waiting here with its context."
+          }
+        }
+      }
+    },
+    "שמור כדי לחזור ולקרוא. לא צריך צעד הבא.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to come back and read. No next step needed."
+          }
+        }
+      }
+    },
+    "שמירה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "שמירה ברגע": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Rega"
+          }
+        }
+      }
+    },
+    "שמירת הכותרת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save title"
+          }
+        }
+      }
+    },
+    "שמירת המפתח": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save key"
+          }
+        }
+      }
+    },
+    "שמירת המשפט": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save note"
+          }
+        }
+      }
+    },
+    "שמירת הצעד": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save step"
+          }
+        }
+      }
+    },
+    "שמירת התמלול": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save transcript"
+          }
+        }
+      }
+    },
+    "תאריך חזרה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return date"
+          }
+        }
+      }
+    },
+    "תזכורת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder"
+          }
+        }
+      }
+    },
+    "תזכורת נקבעה ל־%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder set for %@"
+          }
+        }
+      }
+    },
+    "תזכורת קיימת": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current reminder"
+          }
+        }
+      }
+    },
+    "תזכורת: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder: %@"
+          }
+        }
+      }
+    },
+    "תזכורת…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder…"
+          }
+        }
+      }
+    },
+    "תמונה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "תמונה %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo %@"
+          }
+        }
+      }
+    },
+    "תמונה ששותפה": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared photo"
+          }
+        }
+      }
+    },
+    "תמלול": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcribe"
+          }
+        }
+      }
+    },
+    "תמלול אוטומטי": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic transcript"
+          }
+        }
+      }
+    },
+    "action.undo": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביטול"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "transcript.placeholder": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמלול"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transcript"
+          }
+        }
+      }
+    },
+    "record.label": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הקלטה"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record"
+          }
+        }
+      }
+    }
+  }
+}

@@ -34,7 +34,7 @@ struct RecordingTrigger: View {
         .buttonStyle(.plain)
         .disabled(clip != nil && !isRecording)
         .opacity(clip != nil && !isRecording ? 0.45 : 1)
-        .accessibilityLabel(isRecording ? Text("עצירת ההקלטה") : Text("הקלטה"))
+        .accessibilityLabel(isRecording ? Text("עצירת ההקלטה") : Text("record.label"))
         .accessibilityIdentifier("capture.record")
     }
 }

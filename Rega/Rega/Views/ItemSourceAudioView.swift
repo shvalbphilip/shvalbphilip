@@ -111,7 +111,7 @@ struct AudioSourceView: View {
         if isEditingTranscript {
             VStack(alignment: .leading, spacing: Theme.Space.s) {
                 SectionLabel(title: "תמלול אוטומטי", systemImage: "text.quote")
-                TextField("תמלול", text: $transcriptDraft, axis: .vertical)
+                TextField("transcript.placeholder", text: $transcriptDraft, axis: .vertical)
                     .lineLimit(2...)
                     .regaField()
                 HStack(spacing: Theme.Space.s) {

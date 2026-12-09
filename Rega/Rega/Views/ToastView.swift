@@ -57,7 +57,7 @@ struct ToastView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if toast.undo != nil {
-                Button("ביטול", action: onUndo)
+                Button("action.undo", action: onUndo)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.Colors.action)
                     .padding(.horizontal, Theme.Space.s)
