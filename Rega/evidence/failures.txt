@@ -1,2 +1,0 @@
-RegaUITests/FlowUITests.swift:15: error: -[RegaUITests.FlowUITests testCaptureRelaunchContinueAndFinish] : Failed to get background assertion for target app with pid 22340: Timed out while acquiring background assertion.
-RegaTests/ItemStoreTests.swift:983: error: -[RegaTests.ItemStoreTests testUndoFinishReschedulesFutureReminder] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(2030-06-12 11:00:00 +0000)")
